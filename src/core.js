@@ -38,7 +38,7 @@ export function parseScripton(source){
   function parseExpr(depth=0){
     if(depth>100||++count>20000)fail("Limite estrutural experimental");
     ws();const mods={};let m; const techniques=[];
-    while(true){const tail=source.slice(i);m=/^ix(\d+)(?=\s|\(|\[)/.exec(tail);if(m){mods.i=mods.x=Number(m[1]);i+=m[0].length;ws();continue}m=/^([ix])(\d+|[idmc lsbferagptnhoux])(?=\s|\(|\[)/.exec(tail);if(m){mods[m[1]]=/^\d+$/.test(m[2])?Number(m[2]):m[2];i+=m[0].length;ws();continue}m=/^t([0-9svtSlpamn grhP]+)(?=\s|\(|\[|\{)/.exec(tail);if(m){techniques.push(...m[1].match(/\d+|[a-zA-Z]/g));i+=m[0].length;ws();continue}break}
+    while(true){const tail=source.slice(i);m=/^ix(\d+)(?=\s|\(|\[)/.exec(tail);if(m){mods.i=mods.x=Number(m[1]);i+=m[0].length;ws();continue}m=/^([ix])(\d+|[idmclsbferagptnhoux])(?=\s|\(|\[)/.exec(tail);if(m){mods[m[1]]=/^\d+$/.test(m[2])?Number(m[2]):m[2];i+=m[0].length;ws();continue}m=/^t([0-9svtSlpamngrhP]+)(?=\s|\(|\[|\{)/.exec(tail);if(m){techniques.push(...m[1].match(/\d+|[a-zA-Z]/g));i+=m[0].length;ws();continue}break}
     const start=i;
     const prefix=/^([+-]?)(\d*)/.exec(source.slice(i));const sign=prefix[1]==="-"?-1:prefix[1]==="+"?1:null;
     const magnitude=prefix[2]?integer(prefix[2],"Temporizador"):null;
@@ -125,3 +125,35 @@ export function parseScripton(source){
 }
 
 export const parseNotam=parseScripton;
+
+export function expandScripton(source, normalized=false){
+ const r=parseScripton(source), g=r.declarations;
+ const header=[];
+ if(r.bpm)header.push("BPM"+r.bpm);
+ if(normalized||r.upm)header.push("UPM"+(normalized?r.normalizedUpm:r.upm));
+ const figure=g.R?.figure;let fig="";
+ if(figure){const [a,b="1"]=figure.split("/");fig=a==="3"?String(BigInt(b)/2n)+".":b}
+ if(normalized&&r.normalizedRatio)header.push(fig+"R"+r.normalizedRatio);
+ else if(!normalized&&g.R)header.push(fig+"R"+(g.R.sign<0?"-":"")+g.R.value);
+ if(r.key)header.push((r.key.mode==="major"?"K":"k")+r.key.numerator+r.key.tonic+r.key.denominator);
+ for(const k of ["I","X","T"])if(g[k])header.push(k+"("+g[k].join(",")+")");
+ let cursor=0;
+ function emit(n,env){
+  const e={sign:n.sign??env.sign,magnitude:n.magnitude??env.magnitude,octave:n.octave??env.octave};
+  const mods=Object.entries(n.mods||{}).map(([k,v])=>k+v);
+  const tech=n.techniques?.length?"t"+n.techniques.join(""):"";
+  const output=[];
+  for(let j=0;j<(n.repeat??1);j++){
+   let v;
+   if(n.kind==="ref")v=emit(r.definitions[n.index-1],e);
+   else if(n.kind==="seq"||n.kind==="par")v=(n.kind==="seq"?"(":"[")+n.children.map(c=>emit(c,e)).join(" ")+(n.kind==="seq"?")":"]");
+   else {const event=r.events[cursor++];const duration=normalized?"+"+event.length:(e.sign<0?"-":"+")+e.magnitude;v=duration+(n.kind==="pause"?"p":n.groups.map(p=>p.tones+(p.octave??e.octave)).join(""));}
+   if(tech)v=tech+(v.startsWith("(")||v.startsWith("[")?v:"("+v+")");
+   if(mods.length)v=mods.join(" ")+" "+v;
+   output.push(v);
+  }
+  return output.length===1?output[0]:"("+output.join(" ")+")";
+ }
+ return header.join(";")+";"+r.ast.map(n=>emit(n,{sign:r.domain,magnitude:null,octave:null})).join(" ");
+}
+export const normalizeScripton=source=>expandScripton(source,true);
