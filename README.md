@@ -257,6 +257,12 @@ Estado: decisão estrutural e perfil inicial t/T aprovados; semântica temporal 
 Em `tS{4e4 4g4 4a4}` e `tS{4(e g a)4}`, o domínio de transição produz as relações E4→G4→A4, preservando a diferença de árvore e de fonte. Com BPM120 R4 cada estado possui referência nominal de 1/2 s e a soma de referência é 3/2 s; essa soma não determina duração acústica, reataques ou curva. A reprodução experimental pode escolher uma realização desde que a identifique como escolha do motor e preserve a representação. A regra geral de transições, pausa, acorde e paralelos continua aberta.
 
 
+### Vocabulários oficiais e autorais das famílias I/X/T
+
+Cada família de modificadores possui dois espaços de referência independentes: índices alfabéticos convencionados pela especificação do Scripton e índices numéricos positivos definidos pelo autor na lista I, X ou T do documento musical. O prefixo minúsculo identifica a família; a caixa do índice alfabético é significativa. O índice numérico zero mantém a função de supressão da família e não referencia um item.
+
+O catálogo inicial oficial T/t já aprovado inclui ts (staccato), tv (vibrato), tt (tremolo) e tS (slide). As famílias I/i e X/x adotarão seus próprios catálogos oficiais segundo o uso musical. As formas ii, im, xs e xi ilustram a convenção alfabética, sem atribuir significados nem aprovar esses códigos antecipadamente. Códigos oficiais não exigem declaração autoral; índices positivos referenciam exclusivamente a lista autoral correspondente. Ambos respeitam as mesmas regras de objeto, escopo e supressão da família. A integração lexical dos catálogos futuros deve preservar as abreviações existentes, incluindo ix, e evitar ambiguidades. A lista S permanece numérica, pois referencia estruturas musicais autorais, não um catálogo de modificadores.
+
 ### Esclarecimentos autorais e de interpretação
 
 Todo modificador abrange o objeto delimitado e seus descendentes, conforme a natureza da influência e do delimitador. Aninhamento não interrompe influência externa. I/X preservam suas regras de substituição por escopo; técnicas acumulam qualificações, sem presumir compatibilidade ou ordem acústica. Em `ts(tS{8a4 8c4} 8d4 8f4)`, staccato abrange os quatro eventos e slide relaciona A4→C4. `i0`, `x0` e `t0` suprimem apenas a própria família, restaurando o contexto superior imediato ao sair. Relações que cruzam regiões de supressão ainda exigem definição.
