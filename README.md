@@ -240,7 +240,7 @@ tS{4(e g a)4}
 ```
 Ambas resolvem Mi4, Sol4, Lá4 com duração nominal individual de 1/2 s e relações dirigidas E4→G4 e G4→A4. A herança de duração, domínio e oitava segue as regras existentes; o agrupamento sequencial interno fornece os estados na ordem resolvida. Preservar a fonte, a hierarquia e a proveniência; equivalência relacional não implica identidade da árvore.
 
-A duração nominal de referência dos três estados é 3/2 s, pela soma das durações de origem; esta referência não estabelece ataques efetivos, momento de interpolação ou duração sonora. A definição geral de D(transição), a semântica de chaves desacompanhadas de técnica, ataques/reataques, sustentação final, curvas, pausas, acordes, paralelos, estados de mesma altura e relações com pontos de controle continuam pendentes de decisão. Não interpretar chaves como sequência comum nem assumir interpolação linear. Não inferir pareamentos de vozes ou alturas de acordes. A normalização deve preservar relações e escopos, não apenas eventos achatados.
+A duração nominal dos três estados é 3/2 s. Por decisão autoral de 18/12/2026, D({A1 ... An}) = soma de D(Ai), com os estados posicionados nominalmente em ordem cumulativa. A transição não acrescenta duração à composição e sua realização deve caber na janela nominal disponível da nota de origem, sem atrasar os estados seguintes. A regra vale também para chaves desacompanhadas de técnica e estados compostos, respeitando recursivamente a natureza de cada delimitador. Ataques efetivos, curvas, sustentação final e pareamento de vozes não são deduzidos dessa aritmética. Não interpretar chaves como sequência comum nem assumir interpolação linear. Não inferir pareamentos de vozes ou alturas de acordes. A normalização deve preservar relações e escopos, não apenas eventos achatados.
 
 O perfil inicial aprovado utiliza ts (staccato), tv (vibrato), tt (tremolo), tS (slide) e tN (referência ao item N de T). Aplicações individuais, contínuas e relacionais são semanticamente distintas; composições simultâneas e aninhadas, inclusive tSv{4e4 4g4 4a4}, são admitidas estruturalmente segundo a natureza dos alvos; compatibilidade e realização podem permanecer não resolvidas. Aglutinação de índices e letras segue a regra lexical registrada abaixo; extensões de parâmetros, catálogo e compatibilidade ainda exigem formalização. A forma tS(...) da proposta anterior deve ser revista em relação a tS{...}; não se estabelece equivalência automática.
 
@@ -254,7 +254,7 @@ Estado: decisão estrutural e perfil inicial t/T aprovados; semântica temporal 
 
 `T(staccato,vibrato)` declara itens referenciáveis por `t1`, `t2`; a declaração é global, independente de posição, e referências antecipadas resolvíveis são aceitas. Declarações conflitantes não redefinem silenciosamente os índices. O perfil inclui a forma `T(vibrato(rate=5Hz,depth=20ct))`. A técnica de uma referência é preservada mesmo quando o executor não a suporta; capacidade de instrumento e motor é distinta de validade da fonte. Técnica e nome de um descritor X são independentes.
 
-Em `tS{4e4 4g4 4a4}` e `tS{4(e g a)4}`, o domínio de transição produz as relações E4→G4→A4, preservando a diferença de árvore e de fonte. Com BPM120 R4 cada estado possui referência nominal de 1/2 s e a soma de referência é 3/2 s; essa soma não determina duração acústica, reataques ou curva. A reprodução experimental pode escolher uma realização desde que a identifique como escolha do motor e preserve a representação. A regra geral de transições, pausa, acorde e paralelos continua aberta.
+Em `tS{4e4 4g4 4a4}` e `tS{4(e g a)4}`, o domínio de transição produz as relações E4→G4→A4, preservando a diferença de árvore e de fonte. Com BPM120 R4 cada estado possui referência nominal de 1/2 s e a duração nominal é 3/2 s; essa soma não determina duração acústica, reataques ou curva. A reprodução experimental pode escolher uma realização desde que a identifique como escolha do motor e preserve a representação. A duração nominal segue as regras gerais; a realização relacional de pausas, acordes e paralelos não implica pareamento automático.
 
 
 ### Vocabulários oficiais e autorais das famílias I/X/T
@@ -327,7 +327,7 @@ Exemplos: `ib xa ts(4(e f g a)4)`, `ic xn tl(4(a g f e)4)`, `im xh tv(8(c e g)4)
 
 Todo modificador abrange o objeto delimitado e seus descendentes, conforme a natureza da influência e do delimitador. Aninhamento não interrompe influência externa. I/X preservam suas regras de substituição por escopo; técnicas acumulam qualificações, sem presumir compatibilidade ou ordem acústica. Em `ts(tS{8a4 8c4} 8d4 8f4)`, staccato abrange os quatro eventos e slide relaciona A4→C4. `i0`, `x0` e `t0` suprimem apenas a própria família, restaurando o contexto superior imediato ao sair. Relações que cruzam regiões de supressão ainda exigem definição.
 
-- `t1(...)` aplica a primeira técnica de T sobre uma sucessão; `t1[...]` sobre um paralelo; `t1{...}` sobre um domínio relacional. Somar durações de filhos de uma sucessão e tomar o máximo dos ramos paralelos continua válido mesmo quando há qualificação técnica. Não estender pendências de D(transição) a todos os seletores t. Não se infere a compatibilidade musical de qualquer técnica com qualquer objeto só pela forma sintática.
+- `t1(...)` aplica a primeira técnica de T sobre uma sucessão; `t1[...]` sobre um paralelo; `t1{...}` sobre um domínio relacional. Somar durações de filhos de uma sucessão e tomar o máximo dos ramos paralelos continua válido mesmo quando há qualificação técnica. Chaves também somam durações nominais, sem perder sua natureza relacional. Não se infere a compatibilidade musical de qualquer técnica com qualquer objeto só pela forma sintática.
 - A duração nominal não equivale à duração sonora efetiva; afinação acústica, envelopes, reataques e realização instrumental não devem ser confundidos com a estrutura. Uma técnica reconhecida mas sem perfil de realização não autoriza inventar regra normativa. `T(legato)` pode declarar a identidade musical legato, mas seu perfil detalhado não está definido nesta revisão.
 - I descreve intenção musical e X descreve expressão musical; os itens devem ter significado musical compatível com a família. `X(alegre,sereno)` é exemplo; `X(mf,p,mp)` não é declaração válida de expressão: abreviações de dinâmica não são expressões. Não converter intensidade em emoção nem inventar indicações ausentes da fonte. T declara técnicas, não intenções ou expressões. Os catálogos oficiais iniciais I/i, X/x e T/t constam da seção de vocabulários; novas extensões dependem de aprovação.
 - Listas I/X/T/S seguem a mesma forma parentetizada da §6.3; itens podem ser compostos. Vírgulas separam itens; ponto e vírgula ou quebra de linha separam estruturas completas no nível externo.
@@ -338,6 +338,10 @@ Todo modificador abrange o objeto delimitado e seus descendentes, conforme a nat
 ### Estados da representação
 
 Autoral: escrita original, com temporizadores, escopos, heranças e referências. Resolvida: atributos efetivos, identidades semânticas, relações e durações racionais exatas onde determinadas. Explícita: escrita Scripton que materializa atributos herdados e, quando possível sem perda, referências e repetições. Normalizada: grade temporal comum e temporizadores inteiros positivos onde a semântica permite. São estados da mesma expressão musical, não novos formatos normativos. Preservar fonte, árvore, relações e proveniência; uma representação computacional interna não constitui outra linguagem musical.
+
+## Composição das regras gerais
+
+As regras do Scripton são composicionais: construções válidas podem ser combinadas recursivamente sempre que respeitem suas fronteiras, tipos de objeto, escopos e demais restrições gerais. Não se exige uma autorização individual para cada combinação. Uma combinação não deve ser rejeitada apenas por não constar dos exemplos ou do corpus de testes. Contradições normativas devem ser diagnosticadas; lacunas de realização acústica não invalidam a estrutura ou os valores nominais determináveis. Limitações de implementação devem ser identificadas como tais, não como proibições da linguagem. Testes de combinações verificam a aplicação das regras gerais, não criam uma lista fechada de construções autorizadas.
 
 ## Algoritmo de referência para resolução e normalização
 
@@ -366,7 +370,7 @@ Para um objeto com origem nominal a:
 - Sucessão: cada filho começa na origem a mais a soma das durações dos filhos anteriores; duração do bloco é a soma.
 - Paralelo: todos os ramos começam em a; duração do bloco é o máximo das durações dos ramos, quando determinado.
 - Repetição de um objeto B por N: a ocorrência j (0 a N−1) começa em a+j×D(B), quando D(B) determinado; duração total N×D(B).
-- Transição: preservar estados, durações individuais de referência, ordem relacional e técnicas associadas. Não aplicar automaticamente a regra da sucessão às chaves. A duração geral de transição e posições/ataques que dela dependam permanecem indeterminados quando não definidos. Um subtotal de referência não é duração acústica nem estabelece uma posição subsequente absoluta. Resolver as demais partes que não dependem dessa lacuna.
+- Transição: somar as durações nominais dos estados ordenados e posicioná-los cumulativamente, tal como na sucessão quanto à aritmética, preservando a árvore relacional e as técnicas. A realização não acrescenta tempo e cabe na janela nominal da nota de origem; não inferir curva, ataques efetivos ou pareamento de vozes.
 
 Um valor absoluto é uma propriedade deduzida sem dependência de herança ainda não resolvida; não implica medição acústica ou horário civil. Em particular, oitava e tom absolutos não determinam frequência em Hz sem afinação. Intensidade em dB, envelopes, duração sonora efetiva, curvas e interpretação emocional quantitativa não são inferidos. A ausência de intenção, expressão ou técnica explícita ou herdada não equivale a um descritor emocional neutro; conservar a distinção entre ausência e supressão explícita.
 
@@ -407,7 +411,7 @@ BPM120;UPM960;4R8;ts(+2e4 +2f4 +1d4 +1a4)
 
 As formas têm quatro eventos com as mesmas alturas, qualificações, posições e durações nominais; duração total 3/8 s. A árvore original e a fonte permanecem disponíveis. A equivalência não afirma identidade acústica entre executores.
 
-Segundo exemplo de preservação estrutural: `BPM120;4R-1;ts(tS{8a4 8c4} 8d4 8f4)`. Os quatro estados têm duração individual de referência 1/16 s, domínio divisivo, oitava 4 e staccato; slide relaciona A4→C4. A duração geral da transição não é deduzida por soma; posições dependentes desse valor não são preenchidas por inferência. Uma forma explícita preserva as chaves: `BPM120;4R-1;ts(tS{-8a4 -8c4} -8d4 -8f4)`.
+Segundo exemplo de preservação estrutural: `BPM120;4R-1;ts(tS{8a4 8c4} 8d4 8f4)`. Os quatro estados têm duração individual de referência 1/16 s, domínio divisivo, oitava 4 e staccato; slide relaciona A4→C4. A duração nominal da transição é 1/8 s e a do trecho completo é 1/4 s. Os inícios nominais são 0, 1/16, 1/8 e 3/16 s; não são necessariamente ataques acústicos. Uma forma explícita preserva as chaves: `BPM120;4R-1;ts(tS{-8a4 -8c4} -8d4 -8f4)`.
 
 ### Operações de referência e critérios de verificação
 
@@ -682,7 +686,7 @@ Com BPM120 R4:
 | `tS{4a4 4g4 4e4}` | Direção inversa |
 | `tS{4e4 4g4` | Delimitador não fechado: erro |
 
-A soma nominal de referência é 3/2 s nos três exemplos completos; não é medição de áudio nem definição geral da duração de transição. Testar ainda composição com técnicas individuais, aninhamento e referências S; decisões sobre ataques, curvas e pareamento de vozes permanecem pendentes. Ver a seção de transições deste documento.
+A duração nominal é 3/2 s nos três exemplos completos, pela regra geral de soma; não é medição de áudio. Testar ainda composição com técnicas individuais, aninhamento e referências S; decisões sobre ataques, curvas e pareamento de vozes permanecem pendentes. Ver a seção de transições deste documento.
 
 ### Perfil alpha de técnicas e transições
 
@@ -741,11 +745,20 @@ Comparar também escrita compacta e expandida, espaços opcionais junto a delimi
 | `tS{4c4 4d4}` | Slide; não confundir com ts |
 | `I(suave) X(sereno) ix1(4c4)` | Abreviação dupla numérica preservada |
 
+### Conformidade temporal das transições
+
+| Entrada (BPM120;4R-1) | Resultado nominal |
+|---|---|
+| `tS{4e4 4g4} 4a4` | 3/8 s; A4 inicia em 1/4 s |
+| `ts(tS{8a4 8c4} 8d4 8f4)` | 1/4 s; relação A4→C4 preservada |
+| `{[4c4 8e4] 4g4}` | 1/4 s; paralelo interno conserva máximo |
+| `tS{4e4 4g4}^2` | 1/2 s; duas ocorrências relacionais |
+
 ## Questões abertas e evolução
 
 - Gramática integrada inequívoca e texto livre/escapes; limites computacionais de representação e expansão, versão de intercâmbio e diagnósticos.
 - Fechamento de compassos, anacruse, agrupamento métrico, acentos, mudanças de andamento, tonalidade e referência.
-- Afinação de referência, distinção enarmônica, ligaduras e legato, intensidade/dinâmica, significado geral e duração de transições, curvas, reataques, sustentação final, pausas e pareamento de vozes.
+- Afinação de referência, distinção enarmônica, ligaduras e legato, intensidade/dinâmica, realização acústica de transições, curvas, reataques, sustentação final, pausas e pareamento de vozes.
 - Ampliação dos catálogos oficiais I/X/T, códigos e parâmetros adicionais, compatibilidade de técnicas, supressão seletiva, multiplicidades, extensibilidade; proposta M/m não adotada. Letras, fonética, alinhamento silábico, coral, ruído e percussão.
 - Associação/serialização de metadados; conformidade interoperável, representações intermediárias, preservação da fonte; licença e governança ainda não escolhidas.
 
