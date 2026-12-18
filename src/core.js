@@ -86,7 +86,7 @@ export function parseScripton(source){
   if(r){if(bpm&&upm&&cmp(mul(bpm,r),upm)!==0n)fail("BPM, UPM e R inconsistentes");if(bpm&&!upm)upm=mul(bpm,r);if(upm&&!bpm)bpm=div(upm,r)}
   if(!bpm&&!upm)fail("Referência física ausente");
   const defaultSign=ratio?ratio.sign:upm&&!bpm?1:bpm&&!upm?-1:null;
-  const events=[];let expanded=0;
+  const events=[], relations=[];let expanded=0;
   const zero=q(0n);
   function run(n,at,env,path,depth=0){
     if(depth>120||++expanded>20000)fail("Limite de expansão experimental");
@@ -97,8 +97,10 @@ export function parseScripton(source){
       if(++expanded>20000)fail("Limite de expansão experimental");
       const start=add(at,duration);let d=zero;
       if(n.kind==="ref")d=run(defs[n.index-1],start,e,path,depth+1);
-      else if(n.kind==="relation")fail("Semântica temporal de transição ainda não especificada neste perfil");
-      else if(n.kind==="seq"){for(const child of n.children)d=add(d,run(child,add(start,d),e,path,depth+1))}
+      else if(n.kind==="relation"||n.kind==="seq"){
+        const states=[];for(const child of n.children){const origin=add(start,d), first=events.length;const length=run(child,origin,e,path,depth+1);states.push({at:fmt(origin),duration:fmt(length),eventIndices:Array.from({length:events.length-first},(_,k)=>first+k)});d=add(d,length)}
+        if(n.kind==="relation")relations.push({kind:"transition",at:fmt(start),duration:fmt(d),states,techniques:e.techniques.map(techIdentity),techniqueCodes:e.techniques.slice()});
+      }
       else if(n.kind==="par"){for(let k=0;k<n.children.length;k++){const a=run(n.children[k],start,e,path+"."+(k+1),depth+1);if(cmp(a,d)>0n)d=a}}
       else{
         if(!e.magnitude)fail("Temporizador ausente");if(!e.sign)fail("Domínio temporal indeterminado");
@@ -121,7 +123,7 @@ export function parseScripton(source){
   const exact=e=>({...e,at:fmt(e.at),duration:fmt(e.duration),seconds:num(e.at),durationSeconds:num(e.duration),step:fmt(div(e.at,mdum)),length:fmt(div(e.duration,mdum))});
   const key=globals.get("K")||null,figure=ratio?.figure||null;
   const measure=key&&figure&&bpm?div(mul(q(BigInt(key.numerator),BigInt(key.denominator)),div(q(60n),bpm)),rational(figure)):null;
-  return {bpm:bpm?fmt(bpm):null,upm:upm?fmt(upm):null,ratio:r?fmt(r):null,domain:defaultSign,figure,key,measure:measure?fmt(measure):null,total:fmt(total),totalSeconds:num(total),mdum:fmt(mdum),normalizedUpm:fmt(normalizedUpm),normalizedRatio:bpm?fmt(div(normalizedUpm,bpm)):null,events:events.map(exact),source:original,ast:JSON.parse(JSON.stringify(body,(_,v)=>typeof v==="bigint"?String(v):v)),definitions:JSON.parse(JSON.stringify(defs,(_,v)=>typeof v==="bigint"?String(v):v)),declarations:Object.fromEntries(globals)};
+  return {bpm:bpm?fmt(bpm):null,upm:upm?fmt(upm):null,ratio:r?fmt(r):null,domain:defaultSign,figure,key,measure:measure?fmt(measure):null,total:fmt(total),totalSeconds:num(total),mdum:fmt(mdum),normalizedUpm:fmt(normalizedUpm),normalizedRatio:bpm?fmt(div(normalizedUpm,bpm)):null,events:events.map(exact),relations,source:original,ast:JSON.parse(JSON.stringify(body,(_,v)=>typeof v==="bigint"?String(v):v)),definitions:JSON.parse(JSON.stringify(defs,(_,v)=>typeof v==="bigint"?String(v):v)),declarations:Object.fromEntries(globals)};
 }
 
 export const parseNotam=parseScripton;
@@ -146,9 +148,9 @@ export function expandScripton(source, normalized=false){
   for(let j=0;j<(n.repeat??1);j++){
    let v;
    if(n.kind==="ref")v=emit(r.definitions[n.index-1],e);
-   else if(n.kind==="seq"||n.kind==="par")v=(n.kind==="seq"?"(":"[")+n.children.map(c=>emit(c,e)).join(" ")+(n.kind==="seq"?")":"]");
+   else if(n.kind==="seq"||n.kind==="par"||n.kind==="relation")v=(n.kind==="seq"?"(":n.kind==="par"?"[":"{")+n.children.map(c=>emit(c,e)).join(" ")+(n.kind==="seq"?")":n.kind==="par"?"]":"}");
    else {const event=r.events[cursor++];const duration=normalized?"+"+event.length:(e.sign<0?"-":"+")+e.magnitude;v=duration+(n.kind==="pause"?"p":n.groups.map(p=>p.tones+(p.octave??e.octave)).join(""));}
-   if(tech)v=tech+(v.startsWith("(")||v.startsWith("[")?v:"("+v+")");
+   if(tech)v=tech+(v.startsWith("(")||v.startsWith("[")||v.startsWith("{")?v:"("+v+")");
    if(mods.length)v=mods.join(" ")+" "+v;
    output.push(v);
   }
