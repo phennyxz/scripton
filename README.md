@@ -98,15 +98,15 @@ Total 37/24 s. Uma composição BPM120 com 4c4 4d4 2e4 1f4 equivale a UPM480 R4 
 
 A declaração compacta K6c8 reúne modo maior (K), numerador 6, tônica c (Dó) e denominador 8. k6c8 indica modo menor. A tônica usa o alfabeto cromático sensível à caixa; K4F4 indica Fá sustenido maior em 4/4. A tonalidade é contexto harmônico, não proibição de cromatismos. K/k não é um evento nem altera alturas ou durações. A forma conjunta está consolidada; declarações parciais e mudanças locais permanecem em estudo.
 
-A razão pode receber figura de pulsação como prefixo opcional: 4R12 indica semínima e razão positiva 12; 4.R-12 indica semínima pontuada e razão negativa de magnitude 12. O ponto após a figura é musical, não separador. A figura simples de denominador f vale 1/f de uma semibreve; com um ponto vale 3/(2f). O prefixo não altera |R|=UPM/BPM, a seleção de domínio ou a resolução dos temporizadores. R sem prefixo continua válido e não determina por si uma figura musical.
+A razão pode receber figura de pulsação como prefixo opcional. A figura é uma fração exata positiva n/d da semibreve, com numerador e denominador inteiros positivos, sem restrição a potências de dois. Quando n=1, admite-se suprimir o numerador e a barra: 4R12 equivale a 1/4R12. A forma 3/8R-12 indica pulsação de semínima pontuada e razão negativa de magnitude 12. 12R4 indica 1/12 da semibreve; 7/32R4 indica colcheia duplamente pontuada. Frações equivalentes têm o mesmo valor; na normalização, reduzir a fração e omitir numerador e barra se o numerador reduzido for 1. Zero, denominador zero, sinais e notação decimal ou pontuada no prefixo da figura não são admitidos. O ponto de aumento deixa de ser sintaxe do Scripton; pontos decimais em valores de frequência e razão permanecem independentes. O prefixo não altera |R|=UPM/BPM, a seleção de domínio ou a resolução dos temporizadores. R sem prefixo continua válido e não determina por si uma figura musical.
 
 Para compasso N/d e figura de pulsação de valor v em semibreves, o número de pulsações por compasso é h=(N/d)/v. Sua duração nominal é h×60/BPM segundos; quando UPM e BPM coexistem, o comprimento na grade multiplicativa é h×|R|. Esses valores podem ser racionais; alinhamento inteiro e fechamento de ciclos são validações distintas. A indicação de figura não determina sozinha acentuação nem agrupamentos irregulares. Sem figura explícita, a duração do compasso não é obrigatoriamente inferida; convenções métricas implícitas ainda precisam de formalização.
 
-Exemplo: BPM48 4.R3 K6c8 determina pulsação de semínima pontuada (3/8), duas pulsações por compasso, UPM=144, unidade=5/12 s, seis unidades por compasso e 2,5 s por compasso. BPM120 4R12 K6c8 determina pulsação de semínima, três pulsações por compasso, 36 unidades e 1,5 s por compasso; isso não equivale ao agrupamento composto usual do 6/8. Preservar a figura de pulsação e K/k ao normalizar, quando declarados, alterando apenas a razão e os temporizadores necessários. Clave e instrumentação não recebem novos identificadores nesta revisão.
+Exemplo: BPM48 3/8R3 K6c8 determina pulsação de semínima pontuada (3/8), duas pulsações por compasso, UPM=144, unidade=5/12 s, seis unidades por compasso e 2,5 s por compasso. BPM120 4R12 K6c8 determina pulsação de semínima, três pulsações por compasso, 36 unidades e 1,5 s por compasso; isso não equivale ao agrupamento composto usual do 6/8. Preservar a figura de pulsação e K/k ao normalizar, quando declarados, alterando apenas a razão e os temporizadores necessários. Clave e instrumentação não recebem novos identificadores nesta revisão.
 
 ## 6.3 Cabeçalho compacto e flexibilidade lexical
 
-Identificadores com complemento de estrutura conhecida admitem justaposição: BPM48, UPM480, R3, 4.R3, K6c8. Dois-pontos são introdutores auxiliares opcionais entre o identificador e seu complemento; ponto e vírgula é terminador explícito opcional quando a estrutura já determina o fim da declaração. Assim BPM120, BPM:120, BPM120; e BPM:120; são equivalentes. A presença de espaço em branco nas fronteiras entre elementos é significativa; a quantidade e a escolha entre espaço, tabulação e quebra de linha são indiferentes onde cumprem a mesma função. Junto a delimitadores inequívocos, o espaço é dispensável. A capitalização é significativa. As declarações globais podem ocorrer em qualquer posição externa inequívoca do documento; cabeçalho é um conjunto lógico, não uma posição obrigatória. Não confundir ponto de figura pontuada, ponto decimal ou barra de razão com separadores auxiliares.
+Identificadores com complemento de estrutura conhecida admitem justaposição: BPM48, UPM480, R3, 3/8R3, K6c8. Dois-pontos são introdutores auxiliares opcionais entre o identificador e seu complemento; ponto e vírgula é terminador explícito opcional quando a estrutura já determina o fim da declaração. Assim BPM120, BPM:120, BPM120; e BPM:120; são equivalentes. A presença de espaço em branco nas fronteiras entre elementos é significativa; a quantidade e a escolha entre espaço, tabulação e quebra de linha são indiferentes onde cumprem a mesma função. Junto a delimitadores inequívocos, o espaço é dispensável. A capitalização é significativa. As declarações globais podem ocorrer em qualquer posição externa inequívoca do documento; cabeçalho é um conjunto lógico, não uma posição obrigatória. Não confundir a barra da figura de pulsação, a barra de razão ou o ponto decimal com separadores auxiliares.
 
 I, X, T e S usam universalmente listas não vazias delimitadas por parênteses, com vírgulas entre itens no nível da lista. Dois-pontos após o identificador são auxiliares opcionais; não substituem os parênteses. Cada item pode ser composto: em S, uma sequência de expressões separadas por espaços pode constituir um item; vírgulas internas a agrupamentos não separam itens externos. Ponto e vírgula equivale à quebra de linha como separador de estruturas completas no nível externo. Dentro de listas e blocos, a quebra de linha é formatação ou separação de elementos, não encerramento da estrutura. A indentação não define escopo. Formas abertas históricas sem parênteses não integram esta revisão.
 
@@ -464,7 +464,8 @@ fronteira = espaco | ? fronteira inequívoca por delimitador, sem separar compon
 
 racional = inteiro, [ ( "." | "/" ), inteiro ] ;
 frequencia = ( "BPM" | "UPM" ), racional ;
-figura = inteiro, [ "." ] ;
+figura = inteiro_positivo, [ "/", inteiro_positivo ] ;
+(* Sem barra: 1/d; com barra: n/d. Ambos os termos positivos. *)
 razao = [ figura ], "R", [ sinal ], racional ;
 ton_metrica = ( "K" | "k" ), inteiro, tom, inteiro ;
 declaracao_fixa = frequencia | razao | ton_metrica ;
@@ -582,15 +583,15 @@ Grade preliminar P_N=180, B=120: alinhamento métrico refina P_N para 360, R=3. 
 
 | Entrada | Resultado esperado |
 |---|---|
-| `BPM48 4.R3 K6c8` | UPM144; domínio +; Dó maior; 6/8; 2 pulsações, 6 unidades e 5/2 s por compasso |
+| `BPM48 3/8R3 K6c8` | UPM144; domínio +; Dó maior; 6/8; 2 pulsações, 6 unidades e 5/2 s por compasso |
 | `BPM120 4R12 K6c8` | UPM1440; domínio +; 3 pulsações, 36 unidades e 3/2 s por compasso |
-| `BPM120 4.R-12 k6c8` | UPM1440; domínio −; Dó menor; 2 pulsações, 24 unidades e 1 s por compasso |
+| `BPM120 3/8R-12 k6c8` | UPM1440; domínio −; Dó menor; 2 pulsações, 24 unidades e 1 s por compasso |
 | `UPM480 R4 K4F4` | BPM120; Fá sustenido maior; 4/4; figura da pulsação não determinada |
 | `BPM120 K4c4` | domínio −; figura e duração do compasso não determinadas sem convenção adicional |
 | `BPM0`, `R0`, `0R3`, `K0c8`, `K6c0` | inválidos |
 | `BPM:48;` | equivalente a BPM48 |
 
-A figura de pulsação não altera a resolução física de eventos: com BPM48 4.R3, 1c4 dura 5/12 s e -1c4 dura 5/4 s. Com BPM48 4.R-3, 1c4 dura 5/4 s. A métrica não implica automaticamente acentos, limites de compassos ou validação de anacruse. Preservar K/k e figura ao normalizar. O exemplo de cabeçalho não valida por si uma transcrição musical completa.
+A figura de pulsação não altera a resolução física de eventos: com BPM48 3/8R3, 1c4 dura 5/12 s e -1c4 dura 5/4 s. Com BPM48 3/8R-3, 1c4 dura 5/4 s. A métrica não implica automaticamente acentos, limites de compassos ou validação de anacruse. Preservar K/k e figura ao normalizar. O exemplo de cabeçalho não valida por si uma transcrição musical completa.
 
 ### Flexibilidade lexical e escrita linear
 
@@ -610,7 +611,7 @@ X:(alegre, sereno)
 S:(4(c d e)4, 2(g f e)4)
 i1 x2 (s1 s2)
 ```
-As três entradas devem gerar a mesma estrutura semântica: BPM120, razão +4, semínima, Dó maior, 4/4, dois descritores I, dois X, dois S e corpo com s1 seguido de s2. Duração nominal de 18 unidades (9/4 s). Comparar árvores após normalização lexical, não apenas duração. Testar também BPM120, BPM:120, BPM120; e BPM:120; como equivalentes; listas parentetizadas distribuídas em múltiplas linhas; vírgulas e agrupamentos internos. Rejeitar listas abertas sem parênteses, S; antes de conteúdo e delimitadores desequilibrados. Preservar o ponto de 4.R3 e o sinal de R-3. Casos propostos, não executados.
+As três entradas devem gerar a mesma estrutura semântica: BPM120, razão +4, semínima, Dó maior, 4/4, dois descritores I, dois X, dois S e corpo com s1 seguido de s2. Duração nominal de 18 unidades (9/4 s). Comparar árvores após normalização lexical, não apenas duração. Testar também BPM120, BPM:120, BPM120; e BPM:120; como equivalentes; listas parentetizadas distribuídas em múltiplas linhas; vírgulas e agrupamentos internos. Rejeitar listas abertas sem parênteses, S; antes de conteúdo e delimitadores desequilibrados. Preservar o valor racional de 3/8R3 e o sinal de R-3. Casos propostos, não executados.
 
 ### Independência posicional declarativa
 
@@ -753,6 +754,21 @@ Comparar também escrita compacta e expandida, espaços opcionais junto a delimi
 | `ts(tS{8a4 8c4} 8d4 8f4)` | 1/4 s; relação A4→C4 preservada |
 | `{[4c4 8e4] 4g4}` | 1/4 s; paralelo interno conserva máximo |
 | `tS{4e4 4g4}^2` | 1/2 s; duas ocorrências relacionais |
+
+### Conformidade da figura racional de pulsação
+
+| Declaração | Figura em semibreves |
+|---|---|
+| `4R4`, `1/4R4`, `2/8R4` | 1/4, equivalentes |
+| `3/8R4` | 3/8, semínima pontuada |
+| `3/16R4` | 3/16, colcheia pontuada |
+| `7/32R4` | 7/32, colcheia duplamente pontuada |
+| `12R4`, `1/12R4` | 1/12, equivalentes |
+| `20R4`, `40R4` | 1/20, 1/40 |
+| `3/8R-4` | 3/8; domínio divisivo |
+| `4.R4`, `0R4`, `0/8R4`, `3/0R4`, `-3/8R4` | Inválidas |
+
+A figura é metadado métrico exato, não altera a aritmética dos temporizadores nem impõe agrupamentos. Casos de expectativa normativa.
 
 ## Questões abertas e evolução
 
