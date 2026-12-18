@@ -24,11 +24,15 @@ p representa pausa, sem altura.
 Um evento contém temporizador frontal em relação à referência do domínio, um ou mais grupos de tons e respectivas oitavas posteriores. 1e4 é Mi na quarta oitava com duração de uma unidade da referência do domínio. 5p é cinco unidades temporais de silêncio no domínio multiplicativo. Não se emprega posicionamento absoluto @ no núcleo sequencial. A posição resulta da composição.
 Os temporizadores escritos são inteiros não nulos. O domínio selecionado determina multiplicação da unidade UPM ou divisão da pulsação BPM; as durações nominais resolvidas são positivas. Salvo indicação contrária, os exemplos desta especificação usam explicitamente ou por contexto demonstrativo o domínio multiplicativo; as regras de seleção estão na seção 6.1.
 
+A oitava é um índice inteiro absoluto, incluindo zero e valores negativos, segundo a numeração científica (Dó a Si). O sinal posterior pertence à oitava, não à transposição relativa nem ao domínio temporal: `4c-1`, `4(c d e)-2`, `-4c-1`. Em temperamento igual com Lá4=440 Hz, as oitavas negativas ficam abaixo da referência auditiva convencional de 20 Hz (oitava -1: aproximadamente 8,18–15,43 Hz); a audibilidade não é critério de validade nem fixa afinação normativa. Não há teto normativo de registro. Zero é oitava explícita, não ausência.
+
+A magnitude do temporizador é inteira estritamente positiva, sem teto normativo. Com referências físicas positivas e finitas, a duração resolvida é racional, positiva e finita. Não há duração máxima universal nem menor duração positiva universal; zero e infinito não são durações válidas. Pausas longas não encerram a composição. Limites de precisão, expansão, memória ou reprodução são da implementação e devem ser diagnosticados, sem alteração silenciosa da fonte.
+
 ## 2. Acordes
 A justaposição tonal é simultaneidade elementar: 1ceg4 é um acorde de uma unidade. Cada oitava encerra o grupo tonal anterior: 1ceg3ce4 é o Dó maior aberto do violão em afinação padrão (C3 E3 G3 C4 E4). A duração frontal vale para todos os grupos. A ordem textual não altera o conjunto de alturas simultâneas; a organização do acorde decorre das alturas efetivas. A multiplicidade de vozes, duplicações e atributos individuais permanecem abertas.
 
 ## 3. Blocos e árvores
-Espaço separa eventos/expressões. Parênteses agrupam sucessivamente: (1c4 1e4) dura 2 unidades. Colchetes agrupam em paralelo: [2c3 (1e4 1g4)] dura 2 unidades. Filhos podem ser eventos ou blocos. Acordes elementares não exigem colchetes. Blocos paralelos têm origem temporal comum; sua duração nominal é o máximo das durações dos ramos. O comportamento acústico após o término nominal não integra esse cálculo.
+Entre elementos musicais distintos, espaço em branco (espaço, tabulação ou quebra de linha) é fronteira obrigatória quando não há delimitador explícito. Junto a delimitadores, espaço é dispensável quando a fronteira é inequívoca, sem separar componentes que devem ser contíguos (temporizador, tons, oitava, prefixos e sufixos). A justaposição tonal forma um único evento simultâneo; dígitos após tons são oitava, não temporizador de outro evento. `4(e f)4` é sucessão; `4(ef)4` é acorde; `4(e8d)4` é acorde E8 D4. Não inferir fronteiras ausentes. Parênteses agrupam sucessivamente: (1c4 1e4) dura 2 unidades. Colchetes agrupam em paralelo: [2c3 (1e4 1g4)] dura 2 unidades. Filhos podem ser eventos ou blocos. Acordes elementares não exigem colchetes. Blocos paralelos têm origem temporal comum; sua duração nominal é o máximo das durações dos ramos. O comportamento acústico após o término nominal não integra esse cálculo.
 
 ## 4. Herança
 Magnitude do temporizador antes e oitava depois do bloco fornecem atributos aos descendentes que não os explicitam. 1(c d e)4 equivale a 1c4 1d4 1e4; 2(ceg)4 equivale a 2ceg4. 1(c d 2e f5)4 equivale a 1c4 1d4 2e4 1f5. O valor explícito prevalece; na herança aninhada, o ancestral mais próximo prevalece. Magnitude e domínio são herdados independentemente, conforme a seção 6.1. Pausas ignoram oitava. Sem atributos suficientes, um evento tonal não pode ser resolvido.
@@ -64,7 +68,7 @@ Para magnitude inteira n>0, D(+n)=n U+=60n/P; D(-n)=U-/n=60/(Bn). Zero é invál
 
 ### Escopo temporal e herança
 
-Os sinais + e - são seletores absolutos, não inversores relativos. O escopo explícito mais próximo prevalece; fechar o bloco restaura o domínio exterior. Um sinal em evento vale para ele; um sinal em temporizador de bloco seleciona o domínio do bloco e fornece a magnitude herdável. Magnitude e domínio são resolvidos independentemente: o temporizador local substitui a magnitude herdada; sem sinal local, herda-se o domínio vigente, inclusive quando o temporizador vem de ancestral com sinal. A magnitude é distribuída antes da resolução física. Sinais não afetam oitavas, índices ou repetições.
+Os sinais + e - são seletores absolutos, não inversores relativos. O escopo explícito mais próximo prevalece; fechar o bloco restaura o domínio exterior. Um sinal em evento vale para ele; um sinal em temporizador de bloco seleciona o domínio do bloco e fornece a magnitude herdável. Magnitude e domínio são resolvidos independentemente: o temporizador local substitui a magnitude herdada; sem sinal local, herda-se o domínio vigente, inclusive quando o temporizador vem de ancestral com sinal. A magnitude é distribuída antes da resolução física. Sinais temporais não afetam oitavas, índices ou repetições; o sinal posterior de oitava tem função própria.
 
 Com BPM120 R1, 4(c -(d e) f)4 tem durações 4U+, U-/4, U-/4, 4U+ (total 8,5 U+). Com qualquer cabeçalho que resolva B, -(4(c d e)4), -4(c d e)4 e (-4c4 -4d4 -4e4) são equivalentes. Predefinições S são estruturas simbólicas: temporizadores sem sinal são resolvidos no domínio da invocação; sinais explícitos internos prevalecem nos seus escopos. Não há inversão relativa automática nem sintaxe *-1.
 
@@ -88,7 +92,7 @@ R12
 
 3c4 4d4 6e4 24f4
 ```
-Total 37/24 s. Uma composição BPM120 com 4c4 4d4 2e4 1f4 equivale a UPM480 R4 com 1c4 1d4 2e4 4f4 (1 s). A fonte autoral permanece preservada. Limites numéricos e crescimento do MMC exigem política explícita; nunca arredondar silenciosamente.
+Total 37/24 s. Uma composição BPM120 com 4c4 4d4 2e4 1f4 equivale a UPM480 R4 com 1c4 1d4 2e4 4f4 (1 s). A fonte autoral permanece preservada. Limites computacionais de representação e crescimento do MMC exigem política explícita; nunca arredondar silenciosamente.
 
 ## 6.2 Tonalidade, compasso e figura da pulsação
 
@@ -102,29 +106,35 @@ Exemplo: BPM48 4.R3 K6c8 determina pulsação de semínima pontuada (3/8), duas 
 
 ## 6.3 Cabeçalho compacto e flexibilidade lexical
 
-Identificadores com complemento de estrutura conhecida admitem justaposição: BPM48, UPM480, R3, 4.R3, K6c8. Dois-pontos são introdutores auxiliares opcionais entre o identificador e seu complemento; ponto e vírgula é terminador explícito opcional quando a estrutura já determina o fim da declaração. Assim BPM120, BPM:120, BPM120; e BPM:120; são equivalentes. Espaços, tabulações e quebras de linha separam unidades lexicais; não alteram a estrutura musical. A capitalização é significativa. As declarações globais podem ocorrer em qualquer posição externa inequívoca do documento; cabeçalho é um conjunto lógico, não uma posição obrigatória. Não confundir ponto de figura pontuada, ponto decimal ou barra de razão com separadores auxiliares.
+Identificadores com complemento de estrutura conhecida admitem justaposição: BPM48, UPM480, R3, 4.R3, K6c8. Dois-pontos são introdutores auxiliares opcionais entre o identificador e seu complemento; ponto e vírgula é terminador explícito opcional quando a estrutura já determina o fim da declaração. Assim BPM120, BPM:120, BPM120; e BPM:120; são equivalentes. A presença de espaço em branco nas fronteiras entre elementos é significativa; a quantidade e a escolha entre espaço, tabulação e quebra de linha são indiferentes onde cumprem a mesma função. Junto a delimitadores inequívocos, o espaço é dispensável. A capitalização é significativa. As declarações globais podem ocorrer em qualquer posição externa inequívoca do documento; cabeçalho é um conjunto lógico, não uma posição obrigatória. Não confundir ponto de figura pontuada, ponto decimal ou barra de razão com separadores auxiliares.
 
-Listas I, X e S admitem duas formas: conteúdo delimitado por parênteses externos, ou conteúdo aberto terminado explicitamente por ponto e vírgula ou quebra de linha no nível externo. Dois-pontos após o identificador são opcionais em ambas. Vírgulas separam itens no nível da lista; agrupamentos internos mantêm sua função musical. Na forma aberta, quebras de linha dentro de agrupamentos balanceados ou imediatamente após vírgula são continuação, não término. A forma delimitada por parênteses permite distribuir livremente o texto em uma ou várias linhas. Não é necessária linha em branco entre cabeçalho e corpo. Não se admite uma lista aberta sem limite inequívoco.
+I, X, T e S usam universalmente listas não vazias delimitadas por parênteses, com vírgulas entre itens no nível da lista. Dois-pontos após o identificador são auxiliares opcionais; não substituem os parênteses. Cada item pode ser composto: em S, uma sequência de expressões separadas por espaços pode constituir um item; vírgulas internas a agrupamentos não separam itens externos. Ponto e vírgula equivale à quebra de linha como separador de estruturas completas no nível externo. Dentro de listas e blocos, a quebra de linha é formatação ou separação de elementos, não encerramento da estrutura. A indentação não define escopo. Formas abertas históricas sem parênteses não integram esta revisão.
 
 Exemplos equivalentes:
 ```text
 BPM120 4R4 K4c4 I(suave,intenso) X(alegre,sereno) S(4(c d e)4,2(g f e)4) i1 x2 (s1 s2)
 ```
 ```text
-BPM120; 4R4; K4c4; I suave, intenso; X alegre, sereno; S 4(c d e)4, 2(g f e)4; i1 x2 (s1 s2)
+BPM120;4R4;K4c4;I(suave,intenso);X(alegre,sereno);S(4(c d e)4,2(g f e)4);i1 x2 (s1 s2)
 ```
 ```text
-BPM120 4R4 K4c4 I: suave, intenso; X: alegre, sereno; S: 4(c d e)4, 2(g f e)4; i1 x2 (s1 s2)
+BPM120
+4R4
+K4c4
+I:(suave, intenso)
+X:(alegre, sereno)
+S:(4(c d e)4, 2(g f e)4)
+i1 x2 (s1 s2)
 ```
-A forma parentetizada é candidata à representação sintática canônica, não uma obrigação autoral.
+A forma parentetizada é obrigatória para as quatro famílias; a apresentação compacta ou expandida é livre.
 
-Um parser especializado pode normalizar ':' para separação por espaço e ';' para um marcador de fim de declaração, representável por quebra de linha. A transformação deve ser contextual: reconhecer primeiro o identificador, os níveis de agrupamento e a posição do delimitador, preservando o término de listas abertas antes de reduzir espaços. Não substituir caracteres dentro de futuros textos literais ou de outros contextos em que tenham significado próprio. Dois-pontos não autorizam separar componentes arbitrários de um evento. A pontuação auxiliar não introduz operações algébricas. A normalização lexical/sintática preserva a estrutura; a normalização temporal opera depois da resolução semântica. A gramática de textos livres e escapes permanece aberta.
+Um parser especializado pode normalizar ':' para separação por espaço e ';' para um marcador de fim de declaração, representável por quebra de linha. A transformação deve ser contextual: reconhecer primeiro o identificador, os níveis de agrupamento e a posição do delimitador, preservando as fronteiras obrigatórias e os agrupamentos antes de reduzir espaços. Não substituir caracteres dentro de futuros textos literais ou de outros contextos em que tenham significado próprio. Dois-pontos não autorizam separar componentes arbitrários de um evento. A pontuação auxiliar não introduz operações algébricas. A normalização lexical/sintática preserva a estrutura; a normalização temporal opera depois da resolução semântica. A gramática de textos livres e escapes permanece aberta.
 
 ## 6.4 Independência posicional declarativa
 
-A posição de uma declaração global não interfere na resolução da expressão musical, desde que suas dependências sejam determináveis, consistentes e acíclicas. BPM, UPM, R (incluindo figura de pulsação), K/k, I, X, S e T são declarações globais desta revisão: podem aparecer antes, depois ou entre expressões completas no nível externo do documento. O termo cabeçalho designa o conjunto lógico dessas declarações, não uma região textual obrigatória. Não se admitem declarações globais dentro de blocos musicais ou listas S, nem entre um modificador e seu objeto ou dentro de uma unidade lexical. Mudanças locais de contexto musical são questão distinta, ainda aberta.
+A posição de uma declaração global não interfere na resolução da expressão musical, desde que suas dependências sejam determináveis, consistentes e acíclicas. BPM, UPM, R (incluindo figura de pulsação), K/k, I, X, S e T são declarações globais desta revisão: podem aparecer antes, depois ou entre expressões completas no nível externo do documento. O termo cabeçalho designa o conjunto lógico dessas declarações, não uma região textual obrigatória. Não se admitem declarações globais dentro de blocos musicais ou listas declarativas, nem entre um modificador e seu objeto ou dentro de uma unidade lexical. Mudanças locais de contexto musical são questão distinta, ainda aberta.
 
-O analisador reconhece as declarações e expressões preservando os limites sintáticos, coleta as declarações globais do documento inteiro e mantém a ordem relativa das expressões musicais. Depois valida a consistência das declarações, resolve índices e dependências, aplica heranças e domínios e calcula a composição. Não se exige execução durante a leitura. Referências i, x, t e s podem anteceder as respectivas definições; referências internas a S podem apontar para itens posteriores ou anteriores, desde que não haja ciclos diretos ou indiretos nem índices inexistentes. A ordem dos itens dentro de cada lista permanece significativa: índices iniciam em 1. A posição e o escopo de aplicação de i/x, a ordem sequencial dos eventos e a hierarquia dos blocos continuam significativos. Declarações não possuem duração e não interrompem a sequência musical.
+O analisador reconhece as declarações e expressões preservando os limites sintáticos, coleta as declarações globais do documento inteiro e mantém a ordem relativa das expressões musicais. Depois valida a consistência das declarações, resolve índices e dependências, aplica heranças e domínios e calcula a composição. Não se exige execução durante a leitura. Referências i, x, t e s podem anteceder as respectivas definições; referências internas a S podem apontar para itens posteriores ou anteriores, desde que não haja ciclos diretos ou indiretos nem índices inexistentes. A ordem dos itens dentro de cada lista permanece significativa: índices iniciam em 1. A posição e o escopo de aplicação de i/x/t, a ordem sequencial dos eventos e a hierarquia dos blocos continuam significativos. Declarações não possuem duração e não interrompem a sequência musical.
 
 Declarações globais redundantes devem ser consistentes, nunca prevalecer por serem as últimas. Como regra conservadora desta revisão, declarações repetidas da mesma família só são aceitas quando semanticamente idênticas (inclusive ordem dos itens nas listas); não concatenar listas nem redefinir índices implicitamente. BPM, UPM e R devem satisfazer sua relação matemática quando coexistentes. Conflitos são erros, não mudanças locais de andamento ou tonalidade.
 
@@ -138,13 +148,13 @@ i1 x2 (s1 s2) S(4(c d e)4,2(g f e)4) X(alegre,sereno) I(suave,intenso) K4c4 4R4 
 A ordenação declarativa é livre; a ordenação composicional é significativa. A normalização sintática pode reunir declarações no início sem alterar a semântica. A fonte autoral permanece preservada.
 
 ## 7. Predefinições
-Identificadores de declaração são distintos do alfabeto tonal por contexto. As listas I, X e S seguem a formas equivalentes da seção 6.3.
+Identificadores de declaração são distintos do alfabeto tonal por contexto. As listas I, X, T e S seguem as formas equivalentes da seção 6.3.
 ```text
 BPM120
 R4
-I ataque,intenso
-X alegre,eufórico
-S 4(gfa)4,4(ae)4
+I(ataque,intenso)
+X(alegre,eufórico)
+S(4(gfa)4,4(ae)4)
 
 i2 x1 (4e4 s1 s2 8f4 8g4)
 ```
@@ -232,7 +242,7 @@ Ambas resolvem Mi4, Sol4, Lá4 com duração nominal individual de 1/2 s e rela�
 
 A duração nominal de referência dos três estados é 3/2 s, pela soma das durações de origem; esta referência não estabelece ataques efetivos, momento de interpolação ou duração sonora. A definição geral de D(transição), a semântica de chaves desacompanhadas de técnica, ataques/reataques, sustentação final, curvas, pausas, acordes, paralelos, estados de mesma altura e relações com pontos de controle continuam pendentes de decisão. Não interpretar chaves como sequência comum nem assumir interpolação linear. Não inferir pareamentos de vozes ou alturas de acordes. A normalização deve preservar relações e escopos, não apenas eventos achatados.
 
-O perfil inicial aprovado utiliza ts (staccato), tv (vibrato), tt (tremolo), tS (slide) e tN (referência ao item N de T). Aplicações individuais, contínuas e relacionais são semanticamente distintas; composições simultâneas e aninhadas, inclusive tSv{4e4 4g4 4a4}, devem ser investigadas sem rejeitar apenas por diferença de natureza dos alvos. Aglutinação de índices e letras segue a regra lexical registrada abaixo; extensões de parâmetros, catálogo e compatibilidade ainda exigem formalização. A forma tS(...) da proposta anterior deve ser revista em relação a tS{...}; não se estabelece equivalência automática.
+O perfil inicial aprovado utiliza ts (staccato), tv (vibrato), tt (tremolo), tS (slide) e tN (referência ao item N de T). Aplicações individuais, contínuas e relacionais são semanticamente distintas; composições simultâneas e aninhadas, inclusive tSv{4e4 4g4 4a4}, são admitidas estruturalmente segundo a natureza dos alvos; compatibilidade e realização podem permanecer não resolvidas. Aglutinação de índices e letras segue a regra lexical registrada abaixo; extensões de parâmetros, catálogo e compatibilidade ainda exigem formalização. A forma tS(...) da proposta anterior deve ser revista em relação a tS{...}; não se estabelece equivalência automática.
 
 I/i e X/x permanecem descritores autorais independentes. Técnicas pertencem à própria notação musical (Code); a organização visual é responsabilidade das aplicações. Metadados instrumentais permanecem externos. Capacidade acústica não determina validade estrutural; preservar informação e diagnosticar incompatibilidades.
 
@@ -240,19 +250,21 @@ Estado: decisão estrutural e perfil inicial t/T aprovados; semântica temporal 
 
 ### Seletores e declarações de técnicas: perfil inicial aprovado
 
-`t` introduz uma aplicação técnica; `s`, `v`, `t` e `S` selecionam, respectivamente, staccato, vibrato, tremolo e slide. A caixa é significativa. `tN` referencia o item positivo N de T. O seletor pode aglutinar letras e índices: uma sequência contígua máxima de dígitos forma um único índice positivo e cada letra é uma técnica. Assim `tsv` = [s,v], `t1v` = [1,v], `tv1` = [v,1], `t12v` = [12,v], `t1s2` = [1,s,2]. O delimitador musical encerra o seletor. A ordem textual e o aninhamento são preservados; aglutinação significa qualificações simultâneas, sem precedência acústica universal. Os escopos de I/X permanecem independentes. Por esclarecimento autoral posterior, `t0` suprime a aplicação de técnica no objeto delimitado, com restauração do contexto superior ao sair, como nas famílias I/X. Zero não referencia item de T. Supressão seletiva de uma técnica entre várias, combinação de t0 com qualificações positivas no mesmo prefixo e índice implícito de t permanecem em estudo; índices negativos não são adotados.
+`t` introduz uma aplicação técnica; `s`, `v`, `t` e `S` selecionam, respectivamente, staccato, vibrato, tremolo e slide. A caixa é significativa. `tN` referencia o item positivo N de T. O seletor pode aglutinar letras e índices: uma sequência contígua máxima de dígitos forma um único índice positivo e cada letra é uma técnica. Assim `tsv` = [s,v], `t1v` = [1,v], `tv1` = [v,1], `t12v` = [12,v], `t1s2` = [1,s,2]. O delimitador musical encerra o seletor. A ordem textual e o aninhamento são preservados; aglutinação significa qualificações simultâneas, sem precedência acústica universal. Os escopos de I/X permanecem independentes. Por esclarecimento autoral posterior, `t0` suprime todas as técnicas herdadas (convencionadas ou indexadas) no objeto delimitado, mesmo sem declaração T; uma aplicação interna explícita pode restabelecer influência, com restauração do contexto superior ao sair, como nas famílias I/X. Zero não referencia item de T. Supressão seletiva de uma técnica entre várias, combinação de t0 com qualificações positivas no mesmo prefixo e índice implícito de t permanecem em estudo; índices negativos não são adotados.
 
-`T: staccato,vibrato;` declara itens referenciáveis por `t1`, `t2`; a declaração é global, independente de posição, e referências antecipadas resolvíveis são aceitas. Declarações conflitantes não redefinem silenciosamente os índices. O perfil inclui a forma `T: vibrato(rate=5Hz,depth=20ct);`. A técnica de uma referência é preservada mesmo quando o executor não a suporta; capacidade de instrumento e motor é distinta de validade da fonte. Técnica e nome de um descritor X são independentes.
+`T(staccato,vibrato)` declara itens referenciáveis por `t1`, `t2`; a declaração é global, independente de posição, e referências antecipadas resolvíveis são aceitas. Declarações conflitantes não redefinem silenciosamente os índices. O perfil inclui a forma `T(vibrato(rate=5Hz,depth=20ct))`. A técnica de uma referência é preservada mesmo quando o executor não a suporta; capacidade de instrumento e motor é distinta de validade da fonte. Técnica e nome de um descritor X são independentes.
 
 Em `tS{4e4 4g4 4a4}` e `tS{4(e g a)4}`, o domínio de transição produz as relações E4→G4→A4, preservando a diferença de árvore e de fonte. Com BPM120 R4 cada estado possui referência nominal de 1/2 s e a soma de referência é 3/2 s; essa soma não determina duração acústica, reataques ou curva. A reprodução experimental pode escolher uma realização desde que a identifique como escolha do motor e preserve a representação. A regra geral de transições, pausa, acorde e paralelos continua aberta.
 
 
 ### Esclarecimentos autorais e de interpretação
 
+Todo modificador abrange o objeto delimitado e seus descendentes, conforme a natureza da influência e do delimitador. Aninhamento não interrompe influência externa. I/X preservam suas regras de substituição por escopo; técnicas acumulam qualificações, sem presumir compatibilidade ou ordem acústica. Em `ts(tS{8a4 8c4} 8d4 8f4)`, staccato abrange os quatro eventos e slide relaciona A4→C4. `i0`, `x0` e `t0` suprimem apenas a própria família, restaurando o contexto superior imediato ao sair. Relações que cruzam regiões de supressão ainda exigem definição.
+
 - `t1(...)` aplica a primeira técnica de T sobre uma sucessão; `t1[...]` sobre um paralelo; `t1{...}` sobre um domínio relacional. Somar durações de filhos de uma sucessão e tomar o máximo dos ramos paralelos continua válido mesmo quando há qualificação técnica. Não estender pendências de D(transição) a todos os seletores t. Não se infere a compatibilidade musical de qualquer técnica com qualquer objeto só pela forma sintática.
-- A duração nominal não equivale à duração sonora efetiva; afinação acústica, envelopes, reataques e realização instrumental não devem ser confundidos com a estrutura. Uma técnica reconhecida mas sem perfil de realização não autoriza inventar regra normativa. `T: legato;` pode declarar a identidade musical legato, mas seu perfil detalhado não está definido nesta revisão.
+- A duração nominal não equivale à duração sonora efetiva; afinação acústica, envelopes, reataques e realização instrumental não devem ser confundidos com a estrutura. Uma técnica reconhecida mas sem perfil de realização não autoriza inventar regra normativa. `T(legato)` pode declarar a identidade musical legato, mas seu perfil detalhado não está definido nesta revisão.
 - I descreve intenção musical e X descreve expressão musical; os itens devem ter significado musical compatível com a família. `X(alegre,sereno)` é exemplo; `X(mf,p,mp)` não é declaração válida de expressão: abreviações de dinâmica não são expressões. Não converter intensidade em emoção nem inventar indicações ausentes da fonte. T declara técnicas, não intenções ou expressões. Catálogos convencionais pré-aprovados para I/i, X/x e T/t serão ampliados futuramente; nenhum código novo é reservado aqui.
-- Em listas declarativas os itens podem ser compostos; a vírgula separa os itens no nível da lista, e a quebra de linha ou ponto e vírgula delimita estruturas externas conforme §6.3. A indentação facilita a leitura humana; não muda a música. A forma compacta preserva a estrutura. Para T, a forma explicitamente aprovada `T: staccato,vibrato;` é suficiente; aplicação da flexibilidade lexical às demais formas de T fica sujeita à formalização da gramática.
+- Listas I/X/T/S seguem a mesma forma parentetizada da §6.3; itens podem ser compostos. Vírgulas separam itens; ponto e vírgula ou quebra de linha separam estruturas completas no nível externo.
 - Não tratar convenções importadas de linguagens de programação (por exemplo comentários `//`) como sintaxe aprovada. A ausência de implementação em NOTAL não torna uma construção inválida.
 - Para facilitar a conferência do alfabeto: `c C d D e f F g G a A b` = Dó, Dó♯/Ré♭, Ré, Ré♯/Mi♭, Mi, Fá, Fá♯/Sol♭, Sol, Sol♯/Lá♭, Lá, Lá♯/Si♭, Si. `K2A4` indica modo maior, tônica Lá♯/Si♭ (segundo contexto musical), 2/4; `1(A A c)4` são três ataques sucessivos, não acorde.
 - Com `BPM120 4R2`, uma unidade é uma colcheia (0,25 s), uma semínima tem 2 unidades e um compasso 2/4 tem 4. Para semicolcheias inteiras, `4R4` fornece uma unidade de 0,125 s. A escolha da grade deve preservar as durações reais da fonte.
@@ -262,7 +274,7 @@ Autoral: temporizadores, escopos, heranças e referências. Resolvida: relaçõe
 
 ## Gramática de referência — esboço não normativo
 
-A EBNF abaixo consolida as produções preliminares históricas, não é uma gramática completa nem executável. As regras em prosa prevalecem; descritores, separadores, parâmetros, fronteiras lexicais, oitavas negativas e integração completa das técnicas ainda precisam ser formalizados. `espaco`, `separacao_externa`, `itens`, `fim_linha_externo` e `letra_ascii` são categorias auxiliares ainda não completamente definidas. As formas de transição e parâmetros não prometem realização acústica. A sequência máxima de dígitos é um índice único (t12, nunca t1 seguido de t2); agrupar tons contíguos maximamente até oitava ou fim do evento. Não inferir equivalência entre árvores distintas só pela duração. 
+A EBNF abaixo consolida as produções preliminares históricas, não é uma gramática completa nem executável. As regras em prosa prevalecem; descritores, parâmetros e integração completa das técnicas ainda precisam ser formalizados; as regras de oitavas e fronteiras estão decididas na prosa. `separacao_externa`, `descritor_ix` e `letra_ascii` são categorias auxiliares ainda não completamente definidas. As formas de transição e parâmetros não prometem realização acústica. A sequência máxima de dígitos é um índice único (t12, nunca t1 seguido de t2); agrupar tons contíguos maximamente até oitava ou fim do evento. Não inferir equivalência entre árvores distintas só pela duração. 
 
 ```ebnf
 tom = "c" | "C" | "d" | "D" | "e" | "f" | "F" | "g" | "G" | "a" | "A" | "b" ;
@@ -270,7 +282,7 @@ digito = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
 inteiro = digito, { digito } ;
 sinal = "+" | "-" ;
 duracao = [ sinal ], inteiro ;
-oitava = inteiro ;
+oitava = [ "-" ], inteiro ;
 grupo = tom, { tom }, [ oitava ] ;
 evento = [ duracao ], ( "p" | grupo, { grupo } ) ;
 sequencial = "(", lista, ")" ;
@@ -283,7 +295,10 @@ seletor_duplo = "ix", [ indice_ix ] ;
 seletor_simples = ("i" | "x"), [ indice_ix ] ;
 indice_ix = "0" | inteiro ;
 expressao = { modificador, espaco }, ( evento | bloco | referencia | dominio_local | aplicacao_tecnica ), [ "^", inteiro ] ;
-lista = expressao, { espaco, expressao } ;
+lista = expressao, { fronteira, expressao } ;
+espaco = branco, { branco } ;
+branco = " " | ? tabulação ? | ? quebra de linha ? ;
+fronteira = espaco | ? fronteira inequívoca por delimitador, sem separar componentes contíguos ? ;
 
 racional = inteiro, [ ( "." | "/" ), inteiro ] ;
 frequencia = ( "BPM" | "UPM" ), racional ;
@@ -292,16 +307,14 @@ razao = [ figura ], "R", [ sinal ], racional ;
 ton_metrica = ( "K" | "k" ), inteiro, tom, inteiro ;
 declaracao_fixa = frequencia | razao | ton_metrica ;
 
-lista_declarada = identificador_lista, [ introdutor ], ( lista_fechada | lista_aberta ) ;
-identificador_lista = "I" | "X" | "S" ;
-lista_fechada = "(", itens, ")", [ terminador ] ;
-lista_aberta = itens, terminador ;
-terminador = ";" | fim_linha_externo ;
-introdutor = ":" ;
+lista_declarada = lista_ix | lista_s | lista_t ;
+lista_ix = ( "I" | "X" ), [ ":" ], "(", descritor_ix, { ",", descritor_ix }, ")" ;
+lista_s = "S", [ ":" ], "(", lista, { ",", lista }, ")" ;
+lista_t = "T", [ ":" ], "(", item_tecnica, { ",", item_tecnica }, ")" ;
 
 documento = elemento_externo, { separacao_externa, elemento_externo } ;
 elemento_externo = declaracao_global | expressao ;
-declaracao_global = declaracao_fixa | lista_declarada | declaracao_tecnicas ;
+declaracao_global = declaracao_fixa | lista_declarada ;
 
 transicao = "{", lista, "}" ;
 slide_transicao = "tS", transicao ;
@@ -319,7 +332,6 @@ numero_parametro = [ "+" | "-" ], inteiro, [ "/", inteiro ] ;
 unidade_parametro = letra_ascii, { letra_ascii } ;
 parametro_tecnica = segmento, "=", numero_parametro, [ unidade_parametro ] ;
 item_tecnica = identidade_tecnica, [ "(", parametro_tecnica, { ",", parametro_tecnica }, ")" ] ;
-declaracao_tecnicas = "T", ":", item_tecnica, { ",", item_tecnica }, ";" ;
 ```
 
 ## Corpus de conformidade teórica — expectativas, não homologação
@@ -347,9 +359,9 @@ Exemplo de referência (28 unidades; 3,5 segundos a 120 BPM e R4):
 ```text
 BPM120
 R4
-I ataque,intenso
-X alegre,eufórico
-S 4(gfa)4,4(ae)4
+I(ataque,intenso)
+X(alegre,eufórico)
+S(4(gfa)4,4(ae)4)
 
 i2 x1 (4e4 s1 s2 8f4 8g4)
 ```
@@ -425,12 +437,18 @@ Exemplos equivalentes:
 BPM120 4R4 K4c4 I(suave,intenso) X(alegre,sereno) S(4(c d e)4,2(g f e)4) i1 x2 (s1 s2)
 ```
 ```text
-BPM120; 4R4; K4c4; I suave, intenso; X alegre, sereno; S 4(c d e)4, 2(g f e)4; i1 x2 (s1 s2)
+BPM120;4R4;K4c4;I(suave,intenso);X(alegre,sereno);S(4(c d e)4,2(g f e)4);i1 x2 (s1 s2)
 ```
 ```text
-BPM120 4R4 K4c4 I: suave, intenso; X: alegre, sereno; S: 4(c d e)4, 2(g f e)4; i1 x2 (s1 s2)
+BPM120
+4R4
+K4c4
+I:(suave, intenso)
+X:(alegre, sereno)
+S:(4(c d e)4, 2(g f e)4)
+i1 x2 (s1 s2)
 ```
-As três entradas devem gerar a mesma estrutura semântica: BPM120, razão +4, semínima, Dó maior, 4/4, dois descritores I, dois X, dois S e corpo com s1 seguido de s2. Duração nominal de 18 unidades (9/4 s). Comparar árvores após normalização lexical, não apenas duração. Testar também BPM120, BPM:120, BPM120; e BPM:120; como equivalentes; lista aberta encerrada por quebra de linha; lista fechada distribuída em múltiplas linhas; vírgula de continuação e agrupamentos internos. Rejeitar lista aberta sem término inequívoco, S; antes de conteúdo e delimitadores desequilibrados. Preservar o ponto de 4.R3 e o sinal de R-3. Casos propostos, não executados.
+As três entradas devem gerar a mesma estrutura semântica: BPM120, razão +4, semínima, Dó maior, 4/4, dois descritores I, dois X, dois S e corpo com s1 seguido de s2. Duração nominal de 18 unidades (9/4 s). Comparar árvores após normalização lexical, não apenas duração. Testar também BPM120, BPM:120, BPM120; e BPM:120; como equivalentes; listas parentetizadas distribuídas em múltiplas linhas; vírgulas e agrupamentos internos. Rejeitar listas abertas sem parênteses, S; antes de conteúdo e delimitadores desequilibrados. Preservar o ponto de 4.R3 e o sinal de R-3. Casos propostos, não executados.
 
 ### Independência posicional declarativa
 
@@ -522,16 +540,40 @@ A execução automatizada histórica do subconjunto implementado está em [notal
 | `1Ac4` | Duas alturas simultâneas, 1 unidade |
 | `4f5^3` | Três ataques, 12 unidades |
 | `12f5` | Um ataque sustentado, 12 unidades |
-| `T: staccato; t1(1g5 1f5)` | Sucessão qualificada, 2 unidades (0,5 s) |
-| `T: staccato; t1[1g5 1f5]` | Paralelo qualificado, 1 unidade (0,25 s) |
-| `t1(1g5 1f5) T: staccato;` | Referência antecipada resolvível |
+| `T(staccato) t1(1g5 1f5)` | Sucessão qualificada, 2 unidades (0,5 s) |
+| `T(staccato) t1[1g5 1f5]` | Paralelo qualificado, 1 unidade (0,25 s) |
+| `t1(1g5 1f5) T(staccato)` | Referência antecipada resolvível |
 | `ts(1g5 t0(1f5) 1e5)` | Três unidades; técnica externa no primeiro e terceiro eventos, suprimida no segundo |
 | `X(mf,p,mp)` | Uso inadequado da família X |
 | `// comentário` | Convenção não normatizada |
 
+### Casos dos esclarecimentos autorais finais (não executados)
+
+Com BPM120 R4, salvo indicação contrária:
+
+| Entrada | Expectativa |
+|---|---|
+| `4c0`, `4c-1` | Oitavas absolutas 0 e -1, cada evento 1/2 s |
+| `4ceg-1ce0` | Acorde C-1 E-1 G-1 C0 E0, 1/2 s |
+| `4(c d e)-2` | Três eventos na oitava -2, 3/2 s |
+| `-4c-1` | C-1, 1/8 s |
+| `999e4`, `-999e4` | 999/8 s e 1/1998 s, respectivamente |
+| `4c4 999p 4e4` | Pausa não encerra; total 1007/8 s |
+| `9007199254740993e4` | Duração exata 9007199254740993/8 s ou diagnóstico de capacidade |
+| `4(e f 8d 8a)4` | Quatro eventos, 3 s |
+| `4(ef)4`, `4(e8d8a)4` | Acordes E4 F4 e E8 D8 A4, respectivamente |
+| `T(staccato,vibrato)`, `T:(staccato,vibrato)` | Mesma lista |
+| `T: staccato,vibrato;` | Inválido nesta revisão: ausência de parênteses |
+| `S(4(e f)4 8(d a)4,4c5)` | Dois itens; primeiro contém quatro eventos |
+| `ts(tS{8a4 8c4} 8d4 8f4)` | Staccato em todos; slide A4→C4, sem presumir realização |
+| `ts(4c4 t0(4d4 tv(4e4)) 4f4)` | Staccato, nenhuma técnica herdada, vibrato, staccato |
+| `ts(4(e f 8(d a))4)`, `ts(4e4 4f4 8d4 8a4)` | Mesmas qualificações e duração nominal, árvores distintas |
+
+Comparar também escrita compacta e expandida, espaços opcionais junto a delimitadores e preservação de fronteiras entre elementos. Não exigir execução acústica para validar estrutura.
+
 ## Questões abertas e evolução
 
-- Gramática integrada inequívoca, fronteiras de listas e texto livre/escapes; limites numéricos e de expansão, versão de intercâmbio e diagnósticos.
+- Gramática integrada inequívoca e texto livre/escapes; limites computacionais de representação e expansão, versão de intercâmbio e diagnósticos.
 - Fechamento de compassos, anacruse, agrupamento métrico, acentos, mudanças de andamento, tonalidade e referência.
 - Afinação de referência, distinção enarmônica, ligaduras e legato, intensidade/dinâmica, significado geral e duração de transições, curvas, reataques, sustentação final, pausas e pareamento de vozes.
 - Catálogos de I/X/T, códigos e parâmetros adicionais, compatibilidade de técnicas, supressão seletiva, multiplicidades, extensibilidade; proposta M/m não adotada. Letras, fonética, alinhamento silábico, coral, ruído e percussão.
