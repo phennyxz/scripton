@@ -8,3 +8,7 @@ test('listas fechadas',()=>{assert.throws(()=>parseScripton('BPM120 R4 T: legato
 test('transição conserva duração nominal e relações',()=>{const r=parseScripton('BPM120;4R-1;tS{4e4 4g4} 4a4');assert.equal(r.total,'3/8');assert.equal(r.events[2].at,'1/4');assert.equal(r.relations.length,1);assert.equal(r.relations[0].duration,'1/4');for(const f of [expandScripton,normalizeScripton]){const out=f(r.source);assert.ok(out.includes('{'));assert.deepEqual(parseScripton(out).relations,r.relations)}});
 
 test('composição de regras: paralelo em transição e repetição',()=>{assert.equal(parseScripton('BPM120;4R-1;{[4c4 8e4] 4g4}').total,'1/4');const r=parseScripton('BPM120;4R-1;tS{4e4 4g4}^2');assert.equal(r.total,'1/2');assert.equal(r.relations.length,2)});
+
+test('figura racional, abreviação unitária e redução',()=>{for(const [f,v] of [['4','1/4'],['1/4','1/4'],['2/8','1/4'],['3/8','3/8'],['3/16','3/16'],['7/32','7/32'],['12','1/12'],['20','1/20'],['40','1/40'],['3/2','3/2']]){const source='BPM120;'+f+'R4;4c4';const r=parseScripton(source);assert.equal(r.figure,v);assert.equal(r.total,'1/2');for(const output of [expandScripton(source),normalizeScripton(source)])assert.equal(parseScripton(output).figure,v)}});
+test('ponto e figuras inválidas rejeitados',()=>{for(const f of ['4.','0','0/8','3/0','-3/8'])assert.throws(()=>parseScripton('BPM120;'+f+'R4;4c4'))});
+test('métrica racional e domínio independentes',()=>{const r=parseScripton('BPM120;3/8R-12;K6c8;4c4');assert.equal(r.figure,'3/8');assert.equal(r.measure,'1');assert.equal(r.total,'1/8')});
