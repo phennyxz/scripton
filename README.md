@@ -15,7 +15,7 @@ Scripton (de **script de tons**, anteriormente NOTAM) é uma linguagem formal de
 2. Dualidade temporal, métrica, cabeçalhos e declarações.
 3. Predefinições e seletores de intenção, expressão e técnica.
 4. Metadados, transições e limites de interpretação.
-5. Gramática de referência preliminar, conformidade e pendências.
+5. Algoritmo de referência, gramática preliminar, conformidade e pendências.
 
 ## 1. Núcleo
 A notação é sensível a maiúsculas e minúsculas. O alfabeto cromático, em ordem ascendente, é cCdDefFgGaAb: Dó, Dó sustenido/Ré bemol, Ré, Ré sustenido/Mi bemol, Mi, Fá, Fá sustenido/Sol bemol, Sol, Sol sustenido/Lá bemol, Lá, Lá sustenido/Si bemol, Si. A distinção enarmônica para edição de partituras fica em aberto.
@@ -336,7 +336,97 @@ Todo modificador abrange o objeto delimitado e seus descendentes, conforme a nat
 - Com `BPM120 4R2`, uma unidade é uma colcheia (0,25 s), uma semínima tem 2 unidades e um compasso 2/4 tem 4. Para semicolcheias inteiras, `4R4` fornece uma unidade de 0,125 s. A escolha da grade deve preservar as durações reais da fonte.
 
 ### Estados da representação
-Autoral: temporizadores, escopos, heranças e referências. Resolvida: relações e durações racionais exatas. Normalizada: grade comum e temporizadores inteiros positivos. São estados da mesma expressão; a fonte original e a árvore devem ser preservadas.
+
+Autoral: escrita original, com temporizadores, escopos, heranças e referências. Resolvida: atributos efetivos, identidades semânticas, relações e durações racionais exatas onde determinadas. Explícita: escrita Scripton que materializa atributos herdados e, quando possível sem perda, referências e repetições. Normalizada: grade temporal comum e temporizadores inteiros positivos onde a semântica permite. São estados da mesma expressão musical, não novos formatos normativos. Preservar fonte, árvore, relações e proveniência; uma representação computacional interna não constitui outra linguagem musical.
+
+## Algoritmo de referência para resolução e normalização
+
+Aprovado pelo autor em 18/12/2026. Procedimento manual independente de implementação, aplicável também como referência do futuro Scripton Core. Seu objetivo é explicitar o máximo de informação dedutível da fonte, com valores absolutos e exatos sempre que determinados, sem inventar atributos ou realizar áudio. A especificação em prosa prevalece sobre a gramática preliminar. A expansão não é achatamento indiscriminado.
+
+### Procedimento
+
+1. **Reconhecimento léxico.** Percorrer a fonte preservando caixa, posições, fronteiras significativas, agrupamentos e contiguidade de prefixos/sufixos. Distinguir sinal temporal frontal e sinal de oitava posterior, tons justapostos e eventos separados, vírgulas de lista e separadores externos. Não reparar silenciosamente delimitadores, índices ou espaços ausentes.
+2. **Coleta declarativa.** Identificar BPM, UPM, R, K/k, I, X, T e S no nível externo; coletar todas as declarações antes de resolver referências, independentemente de sua posição textual. Manter ordem dos itens e das expressões musicais; detectar redundâncias conflitantes.
+3. **Árvore estrutural.** Reconhecer eventos, acordes, pausas, sucessões, paralelos, relações, repetições, modificadores e referências. Associar prefixos e sufixos aos respectivos objetos. Preservar delimitadores, ordem, escopos, identidade e posição na fonte. Diagnosticar construções inválidas ou cuja interpretação não esteja especificada.
+4. **Referências simbólicas.** Resolver seletores oficiais alfabéticos pelas tabelas da família e índices positivos pelas listas autorais; zero é supressão, não item. Verificar índices inexistentes, seleções implícitas e conflitos conforme as regras vigentes. Resolver dependências S acíclicas, inclusive antecipadas, sem fixar atributos dependentes do contexto de invocação. A expansão concreta de S deve preservar escopo e proveniência de cada ocorrência.
+5. **Referências temporais.** Resolver B, P, magnitude e sinal de R, domínio global e figura da pulsação apenas quando dedutíveis, segundo §6.1 e §6.2. Manter referências não determinadas como tais. Verificar consistência exata das frequências e razão; não inventar andamento, pulsação ou domínio.
+6. **Herança por ocorrência.** Percorrer a árvore de fora para dentro, carregando contexto de magnitude, domínio e oitava, independentemente. O atributo explícito prevalece; na ausência, usar o ancestral aplicável mais próximo. Resolver S no contexto de cada invocação; sinais internos explícitos prevalecem. Pausas não recebem oitava. Ao sair de um objeto, restaurar o contexto superior; não transmitir atributos entre irmãos. Diagnosticar atributos obrigatórios irresolúveis.
+7. **Modificadores por ocorrência.** Determinar intenção, expressão e técnicas efetivas, incluindo identidades e parâmetros declarados, segundo as regras de cada família. Propagar escopos aos descendentes elegíveis; I/X substituem a seleção herdada conforme suas regras, T acumula qualificações sem presumir compatibilidade ou ordem acústica. Zero suprime a própria família e aplicações internas podem restabelecê-la; a saída restaura o contexto superior. Preservar relações técnicas e não reduzir qualificações relacionais a propriedades isoladas de notas.
+8. **Repetições e ocorrências.** Resolver a quantidade positiva de repetições e identificar as ocorrências na ordem estrutural. Uma repetição não equivale a uma nota sustentada. Preservar fronteiras e relações; não criar relações entre iterações sem fundamento normativo. A materialização pode ser simbólica ou preguiçosa quando a expansão física for impraticável.
+9. **Valores absolutos.** Resolver alturas simbólicas como pares (tom cromático, oitava inteira absoluta), duração nominal racional em segundos e posições relativas à origem temporal da composição (origem zero), conforme as equações abaixo. Preservar eventos simultâneos, pausas, identidade, qualificações e relações. Quando uma propriedade depender de uma semântica ainda aberta, registrar a indeterminação e seu motivo, sem impedir a resolução independente das demais propriedades.
+10. **Explicitação e normalização opcional.** Produzir Scripton com atributos locais explícitos, preservando estruturas necessárias, referências sem expansão segura e qualificações relacionais. Quando houver um conjunto temporal exato e finito de valores positivos a preservar, calcular MDUM segundo §6.1, converter para domínio multiplicativo e verificar equivalência estrutural e temporal. Não modificar a fonte autoral. A compactação inversa só é aceitável se preservar a semântica verificável; não precisa recuperar os mesmos caracteres.
+
+### Resolução temporal e estrutural
+
+Para cada evento ou pausa com magnitude n>0, aplicar D(+n)=60n/P ou D(-n)=60/(Bn). Usar aritmética racional exata, não arredondamento intermediário. Se o domínio ou sua frequência não estiver determinado, não atribuir duração física por conveniência.
+
+Para um objeto com origem nominal a:
+
+- Evento ou pausa: início a; término nominal a+D, se D determinado. As alturas de um acorde compartilham a duração e origem do evento.
+- Sucessão: cada filho começa na origem a mais a soma das durações dos filhos anteriores; duração do bloco é a soma.
+- Paralelo: todos os ramos começam em a; duração do bloco é o máximo das durações dos ramos, quando determinado.
+- Repetição de um objeto B por N: a ocorrência j (0 a N−1) começa em a+j×D(B), quando D(B) determinado; duração total N×D(B).
+- Transição: preservar estados, durações individuais de referência, ordem relacional e técnicas associadas. Não aplicar automaticamente a regra da sucessão às chaves. A duração geral de transição e posições/ataques que dela dependam permanecem indeterminados quando não definidos. Um subtotal de referência não é duração acústica nem estabelece uma posição subsequente absoluta. Resolver as demais partes que não dependem dessa lacuna.
+
+Um valor absoluto é uma propriedade deduzida sem dependência de herança ainda não resolvida; não implica medição acústica ou horário civil. Em particular, oitava e tom absolutos não determinam frequência em Hz sem afinação. Intensidade em dB, envelopes, duração sonora efetiva, curvas e interpretação emocional quantitativa não são inferidos. A ausência de intenção, expressão ou técnica explícita ou herdada não equivale a um descritor emocional neutro; conservar a distinção entre ausência e supressão explícita.
+
+### Exemplo manual verificável
+
+Fonte adensada:
+
+```text
+BPM120;4R-1;ts(4(e f 8(d a))4)
+```
+
+B=120, P=120, razão −1, domínio divisivo, pulsação de semínima. Magnitudes herdadas 4, 4, 8, 8; oitava 4; staccato em todos os eventos. Não há I ou X aplicados.
+
+| Evento | Altura | Domínio e magnitude | Início nominal (s) | Duração (s) | Término nominal (s) | Técnica |
+|---|---|---|---|---|---|---|
+| 1 | E4 | -4 | 0 | 1/8 | 1/8 | ts |
+| 2 | F4 | -4 | 1/8 | 1/8 | 1/4 | ts |
+| 3 | D4 | -8 | 1/4 | 1/16 | 5/16 | ts |
+| 4 | A4 | -8 | 5/16 | 1/16 | 3/8 | ts |
+
+Expansão das heranças, mantendo o escopo externo:
+
+```text
+BPM120;4R-1;ts(4e4 4f4 8d4 8a4)
+```
+
+Escrita explícita, incluindo o domínio de cada evento:
+
+```text
+BPM120;4R-1;ts(-4e4 -4f4 -8d4 -8a4)
+```
+
+A unidade comum máxima é 1/16 s (MMC dos denominadores 16; MDC dos numeradores ajustados 1), P_N=960 UPM, razão +8, preservando BPM e figura da pulsação. Forma normalizada:
+
+```text
+BPM120;UPM960;4R8;ts(+2e4 +2f4 +1d4 +1a4)
+```
+
+As formas têm quatro eventos com as mesmas alturas, qualificações, posições e durações nominais; duração total 3/8 s. A árvore original e a fonte permanecem disponíveis. A equivalência não afirma identidade acústica entre executores.
+
+Segundo exemplo de preservação estrutural: `BPM120;4R-1;ts(tS{8a4 8c4} 8d4 8f4)`. Os quatro estados têm duração individual de referência 1/16 s, domínio divisivo, oitava 4 e staccato; slide relaciona A4→C4. A duração geral da transição não é deduzida por soma; posições dependentes desse valor não são preenchidas por inferência. Uma forma explícita preserva as chaves: `BPM120;4R-1;ts(tS{-8a4 -8c4} -8d4 -8f4)`.
+
+### Operações de referência e critérios de verificação
+
+Os nomes abaixo descrevem responsabilidades conceituais, não assinaturas obrigatórias de API:
+
+| Operação | Resultado |
+|---|---|
+| parse | Árvore sintática e fronteiras de fonte |
+| validate | Conformidade estrutural e semântica, com diagnósticos |
+| resolve | Atributos, identidades, relações e valores absolutos determináveis |
+| expand | Scripton explícito, preservando escopos relevantes |
+| normalize | Scripton em referência temporal comum exata, quando possível |
+| compact | Scripton adensado semanticamente equivalente, quando possível |
+| compare | Comparação das propriedades musicais resolvidas e indicação de propriedades indeterminadas |
+
+Verificar, para cada transformação, alturas, durações, posições, ordem, simultaneidade, repetição, qualificações, supressões e relações pertinentes. Igualdade de duração isolada não comprova equivalência. Uma comparação com propriedades necessárias indeterminadas deve indicar a limitação, não declarar equivalência integral sem prova. Distinguir fonte inválida, semântica ainda não especificada e incapacidade de implementação. Limites de recursos devem gerar diagnóstico explícito; nunca truncar ou arredondar silenciosamente.
+
+O processador oficial trabalha com a linguagem Scripton. Conversão para partitura, quadratura, cifras, MIDI, MusicXML ou outros formatos e realização sonora são responsabilidades de aplicações consumidoras e seus adaptadores. O NOTAL é a bancada de referência para demonstração, integração e conformidade, não autoridade normativa. Este algoritmo é uma referência manual aprovada, não uma alegação de implementação ou homologação executável.
+
 
 ## Gramática de referência — esboço não normativo
 
