@@ -250,7 +250,7 @@ Estado: decisão estrutural e perfil inicial t/T aprovados; semântica temporal 
 
 ### Seletores e declarações de técnicas: perfil inicial aprovado
 
-`t` introduz uma aplicação técnica; `s`, `v`, `t` e `S` selecionam, respectivamente, staccato, vibrato, tremolo e slide. A caixa é significativa. `tN` referencia o item positivo N de T. O seletor pode aglutinar letras e índices: uma sequência contígua máxima de dígitos forma um único índice positivo e cada letra é uma técnica. Assim `tsv` = [s,v], `t1v` = [1,v], `tv1` = [v,1], `t12v` = [12,v], `t1s2` = [1,s,2]. O delimitador musical encerra o seletor. A ordem textual e o aninhamento são preservados; aglutinação significa qualificações simultâneas, sem precedência acústica universal. Os escopos de I/X permanecem independentes. Por esclarecimento autoral posterior, `t0` suprime todas as técnicas herdadas (convencionadas ou indexadas) no objeto delimitado, mesmo sem declaração T; uma aplicação interna explícita pode restabelecer influência, com restauração do contexto superior ao sair, como nas famílias I/X. Zero não referencia item de T. Supressão seletiva de uma técnica entre várias, combinação de t0 com qualificações positivas no mesmo prefixo e índice implícito de t permanecem em estudo; índices negativos não são adotados.
+`t` introduz uma aplicação técnica; os índices alfabéticos selecionam as técnicas do catálogo oficial abaixo (incluindo s, v, t e S). A caixa é significativa. `tN` referencia o item positivo N de T. O seletor pode aglutinar letras e índices: uma sequência contígua máxima de dígitos forma um único índice positivo e cada letra é uma técnica. Assim `tsv` = [s,v], `t1v` = [1,v], `tv1` = [v,1], `t12v` = [12,v], `t1s2` = [1,s,2]. O delimitador musical encerra o seletor. A ordem textual e o aninhamento são preservados; aglutinação significa qualificações simultâneas, sem precedência acústica universal. Os escopos de I/X permanecem independentes. Por esclarecimento autoral posterior, `t0` suprime todas as técnicas herdadas (convencionadas ou indexadas) no objeto delimitado, mesmo sem declaração T; uma aplicação interna explícita pode restabelecer influência, com restauração do contexto superior ao sair, como nas famílias I/X. Zero não referencia item de T. Supressão seletiva de uma técnica entre várias, combinação de t0 com qualificações positivas no mesmo prefixo e índice implícito de t permanecem em estudo; índices negativos não são adotados.
 
 `T(staccato,vibrato)` declara itens referenciáveis por `t1`, `t2`; a declaração é global, independente de posição, e referências antecipadas resolvíveis são aceitas. Declarações conflitantes não redefinem silenciosamente os índices. O perfil inclui a forma `T(vibrato(rate=5Hz,depth=20ct))`. A técnica de uma referência é preservada mesmo quando o executor não a suporta; capacidade de instrumento e motor é distinta de validade da fonte. Técnica e nome de um descritor X são independentes.
 
@@ -261,7 +261,67 @@ Em `tS{4e4 4g4 4a4}` e `tS{4(e g a)4}`, o domínio de transição produz as rela
 
 Cada família de modificadores possui dois espaços de referência independentes: índices alfabéticos convencionados pela especificação do Scripton e índices numéricos positivos definidos pelo autor na lista I, X ou T do documento musical. O prefixo minúsculo identifica a família; a caixa do índice alfabético é significativa. O índice numérico zero mantém a função de supressão da família e não referencia um item.
 
-O catálogo inicial oficial T/t já aprovado inclui ts (staccato), tv (vibrato), tt (tremolo) e tS (slide). As famílias I/i e X/x adotarão seus próprios catálogos oficiais segundo o uso musical. As formas ii, im, xs e xi ilustram a convenção alfabética, sem atribuir significados nem aprovar esses códigos antecipadamente. Códigos oficiais não exigem declaração autoral; índices positivos referenciam exclusivamente a lista autoral correspondente. Ambos respeitam as mesmas regras de objeto, escopo e supressão da família. A integração lexical dos catálogos futuros deve preservar as abreviações existentes, incluindo ix, e evitar ambiguidades. A lista S permanece numérica, pois referencia estruturas musicais autorais, não um catálogo de modificadores.
+Os catálogos abaixo foram aprovados pelo autor em 18/12/2026. São vocabulários iniciais, não exaustivos. A seleção é qualitativa, não levantamento estatístico de frequência. Códigos oficiais não exigem declaração autoral; índices positivos referenciam exclusivamente a lista autoral correspondente. Ambos respeitam as mesmas regras de objeto, escopo e supressão da família. A lista S permanece numérica.
+
+#### I — Intenções
+
+| Código | Intenção | Referência / identificação |
+|---|---|---|
+| `ii` | Intensificar | Intensificando |
+| `id` | Atenuar | Diminuendo |
+| `im` | Enfatizar | Marcato |
+| `ic` | Cantar, frasear melodicamente | Cantabile |
+| `il` | Conduzir com leveza | Leggiero |
+| `is` | Sustentar | Sostenuto |
+| `ib` | Imprimir vigor | Con brio |
+| `if` | Imprimir ímpeto | Con fuoco |
+| `ie` | Valorizar a expressão | Espressivo |
+| `ir` | Conter, moderar | Ritenuto |
+
+As referências italianas são aproximações interpretativas, não equivalências automáticas de instruções tradicionais de dinâmica, articulação ou andamento. Nenhum seletor I altera por si só duração nominal, BPM, altura ou intensidade quantitativa.
+
+#### X — Expressões
+
+| Código | Expressão | Referência / identificação |
+|---|---|---|
+| `xa` | Alegre | Gioioso |
+| `xt` | Triste | Mesto |
+| `xs` | Sereno | Sereno |
+| `xd` | Doce, delicado | Dolce |
+| `xm` | Majestoso | Maestoso |
+| `xg` | Brincalhão | Giocoso |
+| `xp` | Apaixonado | Appassionato |
+| `xi` | Inquieto, agitado | Agitato |
+| `xh` | Heroico | Eroico |
+| `xn` | Melancólico | Malinconico |
+| `xf` | Furioso | Furioso |
+| `xr` | Gracioso | Grazioso |
+| `xo` | Solene | Solenne |
+| `xu` | Misterioso | Misterioso |
+| `xl` | Lamentoso | Lamentoso |
+| `xx` | Ameaçador, sinistro | Sinistro |
+
+#### T — Técnicas
+
+| Código | Técnica | Referência / identificação |
+|---|---|---|
+| `ts` | Staccato | Articulação destacada |
+| `tv` | Vibrato | Oscilação de altura |
+| `tt` | Tremolo | Reiteração ou modulação conforme perfil |
+| `tS` | Slide | Deslizamento entre alturas |
+| `tl` | Legato | Conexão articulatória |
+| `tp` | Pizzicato | Dedilhamento por pinçamento |
+| `ta` | Acento | Ataque destacado |
+| `tm` | Marcato | Articulação marcada |
+| `tn` | Tenuto | Sustentação articulatória |
+| `tg` | Glissando | Percurso entre alturas |
+| `tr` | Trinado | Alternância ornamental |
+| `th` | Harmônico | Produção de harmônicos |
+| `tP` | Portamento | Condução deslizante entre alturas |
+
+A aprovação das identidades não define automaticamente parâmetros, curvas, compatibilidade instrumental, duração sonora ou realização. A distinção operacional entre slide, glissando e portamento permanece aberta; não os tratar como sinônimos nem inventar sua execução. Ênfase (im) e marcato técnico (tm) qualificam dimensões diferentes. Dinâmicas convencionais p, pp, mf, f, ff não são incluídas como intenções ou emoções por esta aprovação.
+
+Exemplos: `ib xa ts(4(e f g a)4)`, `ic xn tl(4(a g f e)4)`, `im xh tv(8(c e g)4)`. A seleção oficial independe de I/X/T declarados. A supressão zero abrange seletores oficiais e autorais. Para I/X, a aglutinação de seletores de famílias diferentes continua válida quando inequívoca; não se introduz aglutinação de vários índices alfabéticos dentro da mesma família por esta decisão. `ix` e `ixN` preservam a abreviação dupla anterior. A gramática integrada deverá testar fronteiras e colisões sem recorrer à intenção presumida do autor.
 
 ### Esclarecimentos autorais e de interpretação
 
@@ -269,7 +329,7 @@ Todo modificador abrange o objeto delimitado e seus descendentes, conforme a nat
 
 - `t1(...)` aplica a primeira técnica de T sobre uma sucessão; `t1[...]` sobre um paralelo; `t1{...}` sobre um domínio relacional. Somar durações de filhos de uma sucessão e tomar o máximo dos ramos paralelos continua válido mesmo quando há qualificação técnica. Não estender pendências de D(transição) a todos os seletores t. Não se infere a compatibilidade musical de qualquer técnica com qualquer objeto só pela forma sintática.
 - A duração nominal não equivale à duração sonora efetiva; afinação acústica, envelopes, reataques e realização instrumental não devem ser confundidos com a estrutura. Uma técnica reconhecida mas sem perfil de realização não autoriza inventar regra normativa. `T(legato)` pode declarar a identidade musical legato, mas seu perfil detalhado não está definido nesta revisão.
-- I descreve intenção musical e X descreve expressão musical; os itens devem ter significado musical compatível com a família. `X(alegre,sereno)` é exemplo; `X(mf,p,mp)` não é declaração válida de expressão: abreviações de dinâmica não são expressões. Não converter intensidade em emoção nem inventar indicações ausentes da fonte. T declara técnicas, não intenções ou expressões. Catálogos convencionais pré-aprovados para I/i, X/x e T/t serão ampliados futuramente; nenhum código novo é reservado aqui.
+- I descreve intenção musical e X descreve expressão musical; os itens devem ter significado musical compatível com a família. `X(alegre,sereno)` é exemplo; `X(mf,p,mp)` não é declaração válida de expressão: abreviações de dinâmica não são expressões. Não converter intensidade em emoção nem inventar indicações ausentes da fonte. T declara técnicas, não intenções ou expressões. Os catálogos oficiais iniciais I/i, X/x e T/t constam da seção de vocabulários; novas extensões dependem de aprovação.
 - Listas I/X/T/S seguem a mesma forma parentetizada da §6.3; itens podem ser compostos. Vírgulas separam itens; ponto e vírgula ou quebra de linha separam estruturas completas no nível externo.
 - Não tratar convenções importadas de linguagens de programação (por exemplo comentários `//`) como sintaxe aprovada. A ausência de implementação em NOTAL não torna uma construção inválida.
 - Para facilitar a conferência do alfabeto: `c C d D e f F g G a A b` = Dó, Dó♯/Ré♭, Ré, Ré♯/Mi♭, Mi, Fá, Fá♯/Sol♭, Sol, Sol♯/Lá♭, Lá, Lá♯/Si♭, Si. `K2A4` indica modo maior, tônica Lá♯/Si♭ (segundo contexto musical), 2/4; `1(A A c)4` são três ataques sucessivos, não acorde.
@@ -298,7 +358,9 @@ dominio_local = sinal, ( sequencial | paralelo ) ;
 referencia = "s", inteiro ;
 modificador = seletor_duplo | seletor_simples, [ seletor_simples ] ;
 seletor_duplo = "ix", [ indice_ix ] ;
-seletor_simples = ("i" | "x"), [ indice_ix ] ;
+seletor_simples = "i", [ indice_ix | codigo_i ] | "x", [ indice_ix | codigo_x ] ;
+codigo_i = "i" | "d" | "m" | "c" | "l" | "s" | "b" | "f" | "e" | "r" ;
+codigo_x = "a" | "t" | "s" | "d" | "m" | "g" | "p" | "i" | "h" | "n" | "f" | "r" | "o" | "u" | "l" | "x" ;
 indice_ix = "0" | inteiro ;
 expressao = { modificador, espaco }, ( evento | bloco | referencia | dominio_local | aplicacao_tecnica ), [ "^", inteiro ] ;
 lista = expressao, { fronteira, expressao } ;
@@ -327,7 +389,7 @@ slide_transicao = "tS", transicao ;
 
 digito_nao_zero = "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
 indice_tecnica = digito_nao_zero, { digito } ;
-codigo_tecnica = "s" | "v" | "t" | "S" ;
+codigo_tecnica = "s" | "v" | "t" | "S" | "l" | "p" | "a" | "m" | "n" | "g" | "r" | "h" | "P" ;
 atomo_tecnica = indice_tecnica | codigo_tecnica ;
 seletor_tecnica = "t", ( "0" | atomo_tecnica, { atomo_tecnica } ) ;
 aplicacao_tecnica = seletor_tecnica, ( sequencial | paralelo | transicao ) ;
@@ -577,12 +639,24 @@ Com BPM120 R4, salvo indicação contrária:
 
 Comparar também escrita compacta e expandida, espaços opcionais junto a delimitadores e preservação de fronteiras entre elementos. Não exigir execução acústica para validar estrutura.
 
+### Casos de vocabulário oficial — expectativas não executadas
+
+| Entrada | Expectativa |
+|---|---|
+| `ib xa ts(4(e f)4)` | Vigor, alegria, staccato sem listas autorais |
+| `I(suave) X(sereno) T(legato) i1 x1 t1(4c4)` | Referências exclusivamente autorais |
+| `im xh tm(4c4)` | Ênfase, heroísmo e marcato técnico independentes |
+| `xs(4c4 x0(4d4) 4e4)` | Serenidade, supressão, restauração |
+| `ts(4c4 t0(4d4 tl(4e4)) 4f4)` | Staccato, supressão, legato, staccato |
+| `tS{4c4 4d4}` | Slide; não confundir com ts |
+| `I(suave) X(sereno) ix1(4c4)` | Abreviação dupla numérica preservada |
+
 ## Questões abertas e evolução
 
 - Gramática integrada inequívoca e texto livre/escapes; limites computacionais de representação e expansão, versão de intercâmbio e diagnósticos.
 - Fechamento de compassos, anacruse, agrupamento métrico, acentos, mudanças de andamento, tonalidade e referência.
 - Afinação de referência, distinção enarmônica, ligaduras e legato, intensidade/dinâmica, significado geral e duração de transições, curvas, reataques, sustentação final, pausas e pareamento de vozes.
-- Catálogos de I/X/T, códigos e parâmetros adicionais, compatibilidade de técnicas, supressão seletiva, multiplicidades, extensibilidade; proposta M/m não adotada. Letras, fonética, alinhamento silábico, coral, ruído e percussão.
+- Ampliação dos catálogos oficiais I/X/T, códigos e parâmetros adicionais, compatibilidade de técnicas, supressão seletiva, multiplicidades, extensibilidade; proposta M/m não adotada. Letras, fonética, alinhamento silábico, coral, ruído e percussão.
 - Associação/serialização de metadados; conformidade interoperável, representações intermediárias, preservação da fonte; licença e governança ainda não escolhidas.
 
 ## Método de validação e decisões históricas
