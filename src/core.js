@@ -27,8 +27,8 @@ export function parseScripton(source){
     const tail=source.slice(i);
     let m=/^(BPM|UPM)(?=\s|:|\d)/.exec(tail);
     if(m){i+=m[0].length;sep();const v=/^\d+(?:[./]\d+)?/.exec(source.slice(i));if(!v)fail("Frequência ausente");i+=v[0].length;if(!delim(source[i]))fail("Fronteira de frequência inválida");put(m[1],fmt(positive(rational(v[0]),m[1])));return true}
-    m=/^(\d+(\.)?)?R(?=\s|:|[+\-\d])/.exec(tail);
-    if(m){i+=m[0].length;sep();const v=/^([+-]?)(\d+(?:[./]\d+)?)/.exec(source.slice(i));if(!v)fail("Razão ausente");i+=v[0].length;if(!delim(source[i]))fail("Fronteira de R inválida");let figure=null;if(m[1]){const f=integer(m[1].replace(".",""),"Figura");if(!Number.isInteger(Math.log2(f)))fail("Figura não binária");figure=fmt(q(m[2]?3n:1n,BigInt(f)*(m[2]?2n:1n)))}put("R",{value:fmt(positive(rational(v[2]),"R")),sign:v[1]==="-"?-1:1,figure});return true}
+    m=/^(\d+(?:\/\d+)?)?R(?=\s|:|[+\-\d])/.exec(tail);
+    if(m){i+=m[0].length;sep();const v=/^([+-]?)(\d+(?:[./]\d+)?)/.exec(source.slice(i));if(!v)fail("Razão ausente");i+=v[0].length;if(!delim(source[i]))fail("Fronteira de R inválida");let figure=null;if(m[1]){const [a,b]=m[1].split("/");figure=fmt(positive(b===undefined?q(1n,BigInt(a)):q(BigInt(a),BigInt(b)),"Figura"))}put("R",{value:fmt(positive(rational(v[2]),"R")),sign:v[1]==="-"?-1:1,figure});return true}
     m=/^([Kk])(?=\s|:|\d)/.exec(tail);
     if(m){i++;sep();const v=/^(\d+)([cCdDefFgGaAb])(\d+)/.exec(source.slice(i));if(!v)fail("Compasso/tonalidade inválidos");i+=v[0].length;if(!delim(source[i]))fail("Fronteira métrica inválida");const n=integer(v[1],"Numerador"),d=integer(v[3],"Denominador");if(!Number.isInteger(Math.log2(d)))fail("Denominador não binário");put("K",{mode:m[1]==="K"?"major":"minor",tonic:v[2],numerator:n,denominator:d});return true}
     m=/^[IXST](?=\s|:|\(|;)/.exec(tail);
@@ -134,7 +134,7 @@ export function expandScripton(source, normalized=false){
  if(r.bpm)header.push("BPM"+r.bpm);
  if(normalized||r.upm)header.push("UPM"+(normalized?r.normalizedUpm:r.upm));
  const figure=g.R?.figure;let fig="";
- if(figure){const [a,b="1"]=figure.split("/");fig=a==="3"?String(BigInt(b)/2n)+".":b}
+ if(figure){const [a,b="1"]=figure.split("/");fig=a==="1"?b:a+"/"+b}
  if(normalized&&r.normalizedRatio)header.push(fig+"R"+r.normalizedRatio);
  else if(!normalized&&g.R)header.push(fig+"R"+(g.R.sign<0?"-":"")+g.R.value);
  if(r.key)header.push((r.key.mode==="major"?"K":"k")+r.key.numerator+r.key.tonic+r.key.denominator);
