@@ -40,8 +40,40 @@ def context(key, meter):
     return None
 
 def repeat_order(marks):
+    # Only conventional two-pass first/second endings, with explicit boundaries.
+    if any(m[2] or m[3] for m in marks):
+        regions=[]; active=(); start=0; blocks=[]
+        for i,(forward,backward,begin,stop) in enumerate(marks):
+            if begin:
+                require(not active and begin in ((1,),(2,)),"ending sobreposto ou numeração fora do perfil")
+                active=begin
+            regions.append(active)
+            if stop:
+                require(active,"ending sem início")
+                blocks.append((active[0],i));active=()
+        require(not active,"ending sem fechamento")
+        out=[];i=0
+        while i<len(marks):
+            forward,backward,_,_=marks[i]
+            require(not regions[i],"ending fora de repetição convencional")
+            if forward:start=i
+            # Locate first ending, which may begin in this measure.
+            first=next((j for j in range(i,len(marks)) if regions[j]==(1,)),None)
+            if first is not None and (forward or i==0) and not any(marks[j][0] for j in range(i+1,first+1)):
+                stop=next((j for j in range(first,len(marks)) if regions[j]!=(1,)),len(marks))
+                if stop<len(marks) and regions[stop]==(2,) and marks[stop-1][1]==2 and not any(marks[j][0] or marks[j][1] for j in range(i,stop-1) if j!=i):
+                    require(first>i,"primeira casa sem corpo de repetição")
+                    require(not any(regions[j] for j in range(i,first)),"casas não convencionais")
+                    last=next((j for j in range(stop,len(marks)) if regions[j]!=(2,)),len(marks))
+                    require(not any(marks[j][0] or marks[j][1] for j in range(stop,last)),"repetição dentro da segunda casa")
+                    out.extend(range(i,stop));out.extend(range(i,first));out.extend(range(stop,last));i=last;start=i
+                    require(len(out)<=10000,"limite de expansão de compassos")
+                    continue
+            require(not forward and not backward,"repetição com casas fora do perfil")
+            out.append(i);i+=1
+        return out
     out, start, opened = [], 0, False
-    for i, (forward, backward) in enumerate(marks):
+    for i, (forward, backward, _, _) in enumerate(marks):
         if forward:
             require(not opened, "repetições aninhadas fora deste perfil")
             start, opened = i, True
@@ -81,7 +113,7 @@ def convert(path, bpm_override=None, assume_mode=None):
         node.tag = node.tag.split('}')[-1]
     require(root.tag == "score-partwise", "somente score-partwise XML não compactado")
     warnings = set()
-    for tag in ("ending", "grace", "transpose", "unpitched", "senza-misura", "measure-repeat", "cue"):
+    for tag in ("grace", "transpose", "unpitched", "senza-misura", "measure-repeat", "cue"):
         require(root.find(".//"+tag) is None, f"{tag}: fora do perfil de conversão; não constitui incapacidade do Scripton")
     for n in root.findall(".//sound"):
         require(not any(k in n.attrib for k in ("dacapo","dalsegno","tocoda","fine","segno","coda","forward-repeat")), "navegação musical não suportada")
@@ -122,7 +154,7 @@ def convert(path, bpm_override=None, assume_mode=None):
         divs = None; key = meter = None; measures=[]; absolute=F(0)
         for mi, measure in enumerate(part.findall("measure")):
             cursor = end = F(0); last = None; events=[]
-            forward=False; backward=0
+            forward=False; backward=0; ending_start=(); ending_stop=False
             for child in measure:
                 tag=child.tag
                 if tag=="attributes":
@@ -181,6 +213,18 @@ def convert(path, bpm_override=None, assume_mode=None):
                     e.ties=tuple(sorted(types))
                     events.append(e);end=max(end,at+d,cursor);last=e
                 elif tag=="barline":
+                    ending=child.find("ending")
+                    if ending is not None:
+                        kind=ending.get("type")
+                        if kind=="start":
+                            require(child.get("location","left")=="left","ending inicial fora do limite")
+                            raw=ending.get("number","")
+                            require(re.fullmatch(r"\d+(?:\s*,\s*\d+)*",raw),"ending: numeração não suportada")
+                            ending_start=tuple(int(v.strip()) for v in raw.split(","))
+                        elif kind in ("stop","discontinue"):
+                            require(child.get("location","right")=="right","ending final fora do limite")
+                            ending_stop=True
+                        else: raise Unsupported("ending desconhecido")
                     mark=child.find("repeat")
                     if mark is not None:
                         kind=mark.get("direction")
@@ -193,7 +237,7 @@ def convert(path, bpm_override=None, assume_mode=None):
                     warnings.add("elemento de compasso não traduzido: "+tag)
             require(end>0,"compasso sem duração determinável")
             if (key is None)!=(meter is None): warnings.add("contexto tonal/métrico parcial não pode ser escrito em K/k")
-            measures.append(Measure(events,end,context(key,meter),(forward,backward),measure.get("number",str(mi+1))))
+            measures.append(Measure(events,end,context(key,meter),(forward,backward,ending_start,ending_stop),measure.get("number",str(mi+1))))
             absolute+=end
         require(measures,"parte vazia")
         parts.append((pid,measures))
