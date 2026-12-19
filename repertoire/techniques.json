@@ -1,0 +1,440 @@
+{
+  "version": "0.1.0",
+  "status": "experimental",
+  "incidencePolicy": "advisory",
+  "durationPolicy": "Explicit resolved event durations remain authoritative; catalog does not execute or infer durations.",
+  "entries": [
+    {
+      "id": "grace",
+      "family": "ornament",
+      "label": "Nota ornamental de subtipo indeterminado",
+      "incidence": [
+        "note",
+        "sequence",
+        "parallel",
+        "relation"
+      ],
+      "musicxml": [
+        "grace"
+      ],
+      "aliases": [],
+      "parameters": [
+        "duration",
+        "timeSource"
+      ]
+    },
+    {
+      "id": "appoggiatura",
+      "family": "ornament",
+      "label": "Apojatura",
+      "incidence": [
+        "note",
+        "sequence",
+        "relation"
+      ],
+      "musicxml": [],
+      "aliases": [],
+      "parameters": [
+        "duration",
+        "timeSource"
+      ]
+    },
+    {
+      "id": "acciaccatura",
+      "family": "ornament",
+      "label": "Acciaccatura",
+      "incidence": [
+        "note",
+        "sequence",
+        "relation"
+      ],
+      "musicxml": [],
+      "aliases": [],
+      "parameters": [
+        "duration",
+        "timeSource"
+      ]
+    },
+    {
+      "id": "mordent",
+      "family": "ornament",
+      "label": "Mordente",
+      "incidence": [
+        "note",
+        "sequence"
+      ],
+      "musicxml": [
+        "ornaments/mordent"
+      ],
+      "aliases": [],
+      "parameters": [
+        "neighbor",
+        "rate"
+      ]
+    },
+    {
+      "id": "inverted-mordent",
+      "family": "ornament",
+      "label": "Mordente invertido",
+      "incidence": [
+        "note",
+        "sequence"
+      ],
+      "musicxml": [
+        "ornaments/inverted-mordent"
+      ],
+      "aliases": [],
+      "parameters": [
+        "neighbor",
+        "rate"
+      ]
+    },
+    {
+      "id": "turn",
+      "family": "ornament",
+      "label": "Grupeto",
+      "incidence": [
+        "note",
+        "sequence"
+      ],
+      "musicxml": [
+        "ornaments/turn"
+      ],
+      "aliases": [],
+      "parameters": [
+        "neighbors",
+        "rate"
+      ]
+    },
+    {
+      "id": "inverted-turn",
+      "family": "ornament",
+      "label": "Grupeto invertido",
+      "incidence": [
+        "note",
+        "sequence"
+      ],
+      "musicxml": [
+        "ornaments/inverted-turn"
+      ],
+      "aliases": [],
+      "parameters": [
+        "neighbors",
+        "rate"
+      ]
+    },
+    {
+      "id": "trill",
+      "family": "ornament",
+      "label": "Trinado",
+      "incidence": [
+        "note",
+        "sequence"
+      ],
+      "musicxml": [
+        "ornaments/trill-mark"
+      ],
+      "aliases": [],
+      "parameters": [
+        "neighbor",
+        "rate"
+      ]
+    },
+    {
+      "id": "arpeggio",
+      "family": "ornament",
+      "label": "Arpejo",
+      "incidence": [
+        "parallel",
+        "sequence"
+      ],
+      "musicxml": [
+        "arpeggiate"
+      ],
+      "aliases": [],
+      "parameters": [
+        "direction",
+        "spread"
+      ]
+    },
+    {
+      "id": "staccato",
+      "family": "articulation",
+      "label": "Staccato",
+      "incidence": [
+        "note",
+        "sequence",
+        "parallel"
+      ],
+      "musicxml": [
+        "articulations/staccato"
+      ],
+      "aliases": [
+        "ts"
+      ],
+      "parameters": [
+        "gate"
+      ]
+    },
+    {
+      "id": "staccatissimo",
+      "family": "articulation",
+      "label": "Staccatissimo",
+      "incidence": [
+        "note",
+        "sequence",
+        "parallel"
+      ],
+      "musicxml": [
+        "articulations/staccatissimo"
+      ],
+      "aliases": [],
+      "parameters": [
+        "gate"
+      ]
+    },
+    {
+      "id": "tenuto",
+      "family": "articulation",
+      "label": "Tenuto",
+      "incidence": [
+        "note",
+        "sequence",
+        "parallel"
+      ],
+      "musicxml": [
+        "articulations/tenuto"
+      ],
+      "aliases": [],
+      "parameters": [
+        "gate"
+      ]
+    },
+    {
+      "id": "accent",
+      "family": "articulation",
+      "label": "Acento",
+      "incidence": [
+        "note",
+        "sequence",
+        "parallel"
+      ],
+      "musicxml": [
+        "articulations/accent"
+      ],
+      "aliases": [],
+      "parameters": [
+        "intensity"
+      ]
+    },
+    {
+      "id": "marcato",
+      "family": "articulation",
+      "label": "Marcato",
+      "incidence": [
+        "note",
+        "sequence",
+        "parallel"
+      ],
+      "musicxml": [
+        "articulations/strong-accent"
+      ],
+      "aliases": [],
+      "parameters": [
+        "intensity"
+      ]
+    },
+    {
+      "id": "legato",
+      "family": "articulation",
+      "label": "Legato",
+      "incidence": [
+        "sequence",
+        "relation"
+      ],
+      "musicxml": [
+        "slur"
+      ],
+      "aliases": [],
+      "parameters": [
+        "connection"
+      ]
+    },
+    {
+      "id": "vibrato",
+      "family": "modulation",
+      "label": "Vibrato",
+      "incidence": [
+        "note",
+        "sequence",
+        "parallel"
+      ],
+      "musicxml": [],
+      "aliases": [
+        "tv"
+      ],
+      "parameters": [
+        "rate",
+        "depth"
+      ]
+    },
+    {
+      "id": "tremolo",
+      "family": "modulation",
+      "label": "Tremolo",
+      "incidence": [
+        "note",
+        "sequence",
+        "parallel",
+        "relation"
+      ],
+      "musicxml": [
+        "ornaments/tremolo"
+      ],
+      "aliases": [
+        "tt"
+      ],
+      "parameters": [
+        "rate",
+        "mode"
+      ]
+    },
+    {
+      "id": "slide",
+      "family": "transition",
+      "label": "Slide",
+      "incidence": [
+        "relation"
+      ],
+      "musicxml": [
+        "slide"
+      ],
+      "aliases": [
+        "tS"
+      ],
+      "parameters": [
+        "curve"
+      ]
+    },
+    {
+      "id": "glissando",
+      "family": "transition",
+      "label": "Glissando",
+      "incidence": [
+        "relation"
+      ],
+      "musicxml": [
+        "glissando"
+      ],
+      "aliases": [],
+      "parameters": [
+        "curve",
+        "pitchMode"
+      ]
+    },
+    {
+      "id": "portamento",
+      "family": "transition",
+      "label": "Portamento",
+      "incidence": [
+        "relation"
+      ],
+      "musicxml": [],
+      "aliases": [],
+      "parameters": [
+        "curve"
+      ]
+    },
+    {
+      "id": "pizzicato",
+      "family": "instrumental",
+      "label": "Pizzicato",
+      "incidence": [
+        "note",
+        "sequence",
+        "parallel"
+      ],
+      "musicxml": [],
+      "aliases": [],
+      "parameters": [
+        "instrument"
+      ]
+    },
+    {
+      "id": "arco",
+      "family": "instrumental",
+      "label": "Arco",
+      "incidence": [
+        "note",
+        "sequence",
+        "parallel"
+      ],
+      "musicxml": [],
+      "aliases": [],
+      "parameters": [
+        "instrument"
+      ]
+    },
+    {
+      "id": "harmonic",
+      "family": "instrumental",
+      "label": "Harmônico",
+      "incidence": [
+        "note",
+        "sequence",
+        "parallel"
+      ],
+      "musicxml": [
+        "technical/harmonic"
+      ],
+      "aliases": [],
+      "parameters": [
+        "harmonicType"
+      ]
+    },
+    {
+      "id": "falsetto",
+      "family": "vocal",
+      "label": "Falsete",
+      "incidence": [
+        "note",
+        "sequence"
+      ],
+      "musicxml": [],
+      "aliases": [],
+      "parameters": [
+        "register"
+      ]
+    },
+    {
+      "id": "melisma",
+      "family": "vocal",
+      "label": "Melisma",
+      "incidence": [
+        "sequence"
+      ],
+      "musicxml": [],
+      "aliases": [],
+      "parameters": [
+        "syllable"
+      ]
+    },
+    {
+      "id": "fermata",
+      "family": "temporal",
+      "label": "Fermata",
+      "incidence": [
+        "note",
+        "sequence",
+        "parallel"
+      ],
+      "musicxml": [
+        "fermata"
+      ],
+      "aliases": [],
+      "parameters": [
+        "extension"
+      ]
+    }
+  ]
+}
