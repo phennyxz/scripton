@@ -1,0 +1,53 @@
+# CORE-06 — Resolução dos modificadores
+
+Estado: primeira versão algorítmica, sujeita a revisão de conformidade; derivada da [especificação fixada](https://github.com/phennyxz/scripton/blob/aa7f5942d8aad83bec33ef5a0a28406b267f0b36/README.md). Não constitui gramática concorrente.
+
+## Contrato
+
+- Entrada: Árvore vinculada, contexto de I/X/T e catálogo.
+- Saída: Escopos, qualificações efetivas, supressões e relações preservados.
+- Invariante: I/X substituem por família; T acumula; zero interrompe somente a própria família.
+- Dependências e convenções: [contratos comuns](../contracts.md).
+
+## Pseudocódigo
+
+```text
+MODIFICAR(nó, contexto):
+  local ← cópia do contexto
+  resolver seletores locais pelas ligações CORE-04
+  para família I e X:
+    se seletores locais contraditórios: ERRO
+    se seleção positiva: substituir seleção efetiva
+    se zero: marcar SUPRIMIDO
+  para T:
+    se zero e positivos no mesmo prefixo: LACUNA normativa
+    se zero isolado: limpar técnicas herdadas e marcar SUPRIMIDO
+    senão: acumular qualificações preservando origem e ordem
+  registrar aplicações no objeto delimitado, não somente nas folhas
+  se modificador exige objeto tonal e não existe: ERRO
+  para cada filho/ocorrência de referência: MODIFICAR(filho, local)
+  registrar relações estruturais sem deduzir pareamento de acordes
+  retornar árvore qualificada; restaurar contexto exterior
+```
+
+## Fluxograma lógico
+
+```mermaid
+flowchart TD
+ A[Entrada] --> B[Resolver seletores]
+ B --> C[Substituir ou acumular]
+ C --> D[Propagar contexto local]
+ D --> E{Conflito ou lacuna?}
+ E -->|Sim| F[Diagnóstico contextual]
+ E -->|Não| G[Retornar resultado]
+```
+
+O pseudocódigo detalha a recursão e os diagnósticos; o diagrama resume o fluxo principal.
+
+## Execução manual
+
+ts(4c4 t0(4d4 tv(4e4)) 4f4) → staccato, supressão, vibrato, staccato. ix0 suprime I/X sem tocar T.
+
+## Critérios de conformidade
+
+Ausência ≠ supressão; não presumir compatibilidade instrumental, curva, precedência acústica ou regra de relações cruzando supressão.
