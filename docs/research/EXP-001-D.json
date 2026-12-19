@@ -1,0 +1,59 @@
+{
+  "id": "SCRIPTON-EXP-001-D",
+  "protocol": "SCRIPTON-PAE-001 v0.1",
+  "targetCommit": "db00623af65fb08c507d661e6d948946788e9ad0",
+  "corpus": {
+    "repo": "fosfrancesco/asap-dataset",
+    "commit": "afc815c75c42e83a79c03feb6da8a35e77d4c6b8",
+    "license": "CC BY-NC-SA 4.0; noncommercial research only; no redistribution of scores, full event sequences or audio",
+    "citation": "Foscarin et al., ASAP: a dataset of aligned scores and performances for piano transcription, ISMIR 2020, pp. 534–541"
+  },
+  "selection": "One previously unused piano score from each of six composers spanning periods; alternate smallest and upper median XML byte size (proxy for complexity only), exclude BWV846 and folders containing no_repeat or no_2_repeat; Debussy smallest to limit runtime. No conversion outcomes inspected or used in selection. Instrumentation restricted to piano by ASAP; broader instrumental coverage absent.",
+  "cases": [
+    {
+      "id": "D01",
+      "path": "Bach/Prelude/bwv_868/xml_score.musicxml",
+      "blob": "6f3096a28357a47b1e56121fa52fabe75385e225",
+      "mode": "major",
+      "bpm": 120
+    },
+    {
+      "id": "D02",
+      "path": "Mozart/Piano_Sonatas/12-3/xml_score.musicxml",
+      "blob": "6d89d410c774cb33fd935048ea392eb81e8363df",
+      "mode": "major",
+      "bpm": 120
+    },
+    {
+      "id": "D03",
+      "path": "Beethoven/Piano_Sonatas/21-2/xml_score.musicxml",
+      "blob": "76240b2ab746c566f7ee1ca3625a65ed39a65828",
+      "mode": "major",
+      "bpm": 120
+    },
+    {
+      "id": "D04",
+      "path": "Chopin/Etudes_op_25/5/xml_score.musicxml",
+      "blob": "b8997eb00693a4b4a0b3a93c49bbbbfaa05f1022",
+      "mode": "minor",
+      "bpm": 120
+    },
+    {
+      "id": "D05",
+      "path": "Schubert/Moment_musical_no_3/xml_score.musicxml",
+      "blob": "83566feb80786cfd2e1e9901d60c63abc84a0c89",
+      "mode": "minor",
+      "bpm": 120
+    },
+    {
+      "id": "D06",
+      "path": "Debussy/Images_Book_1/1_Reflets_dans_lEau/xml_score.musicxml",
+      "blob": "734069168aa685d7d481fdf1f24ff10e109b1d56",
+      "mode": "major",
+      "bpm": 120
+    }
+  ],
+  "expected": "Same C1 metrics, exact nominal pitch/time preservation where supported; refusals preserved and classified inconclusive. Reference comparisons diagnostic only; no independently enumerated full-score oracle, no automatic PASS. Missing BPM uses 120; mode supplied only if absent, provisional assumptions not source evidence. No modifications to frozen target.",
+  "limits": "Not blinded to composer/size; held out from known prior development runs, not independently audited. Original MIDI primary; +1 tick diagnostic only. ASAP score MIDI not used in this round, reference engines generated from XML; no performance comparison. Research scope noncommercial.",
+  "environment": "Same pinned Python packages and workflow as C1"
+}
