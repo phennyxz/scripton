@@ -1,6 +1,6 @@
 {
   "name": "scripton.js",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0-alpha.2",
   "private": true,
   "type": "module",
   "exports": "./implementations/javascript/src/index.js",

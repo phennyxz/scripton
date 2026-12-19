@@ -1,6 +1,6 @@
 # Scripton.js — manual de utilização e referência da API
 
-**Versão:** 0.1.0-alpha.1 · **Estado:** implementação experimental, ainda não homologada integralmente. **Ambiente:** JavaScript ESM, Node.js 20+ (CI em Node 22) e navegadores modernos com BigInt e módulos ES.
+**Versão:** 0.1.0-alpha.2 · **Estado:** implementação experimental, ainda não homologada integralmente. **Ambiente:** JavaScript ESM, Node.js 20+ (CI em Node 22) e navegadores modernos com BigInt e módulos ES.
 
 Este manual descreve a implementação disponível neste repositório. A [especificação Scripton](../../README.md) define a linguagem; o [Scripton Core](../../core/README.md) documenta seus algoritmos independentes de implementação. Scripton.js não é uma terceira especificação, nem um sintetizador, editor, conversor MIDI ou motor de partitura. Em caso de divergência, a especificação prevalece.
 
@@ -50,10 +50,10 @@ Resultado esperado: duração 3/8 s, UPM normalizada 960; eventos E4, F4, D4 e A
 
 ### 1.2 Instalação em outro projeto JavaScript
 
-Na raiz de um projeto com package.json, instale diretamente do Git, fixando o commit auditado para reproduzir esta edição (a documentação pode ter commits posteriores):
+Na raiz de um projeto com package.json, instale diretamente do Git, selecionando a branch experimental (fixe um commit para reproduzir uma edição):
 
 ```sh
-npm install "git+https://github.com/phennyxz/scripton.git#74db076c7f684660b5ea4be923a63b81af27dc5f"
+npm install "git+https://github.com/phennyxz/scripton.git#implementation/scripton-js"
 ```
 
 Em um arquivo .mjs ou projeto com type: module:
@@ -265,7 +265,7 @@ As tabelas são descrições da API atual, não uma interface TypeScript publica
 | tokens | Token[] | Tokens primitivos |
 | body | Node[] | Expressões externas na ordem |
 | defs | Node[] | Definições S, representadas como sucessões |
-| globals | Map | Declarações por chave BPM, UPM, R, K, I, X, T, S |
+| globals | Map | Declarações por chave BPM, UPM, R, K, I, X, T, U, S |
 
 Nós têm kind tone, pause, seq, par, relation ou ref; mods (seletores I/X); techniques (códigos T em strings); sign (+1, -1 ou null quando aplicável); magnitude (BigInt ou null quando aplicável); octave (número ou null nos blocos); groups ({tones:string, octave:number|null}[] nas notas); children (nos blocos); index (referência S de base um); repeat (quando presente); span ({start,end} quando disponível); definition (nos nós sintéticos de S). Nem todo campo existe em todo nó. Intervalos internos de S são relativos ao texto do item, não necessariamente à fonte global; não usá-los diretamente para seleção global.
 
@@ -300,7 +300,7 @@ console.log(bloco.children.map(n => n.groups));
 | ast, definitions | Node[] serializados | Árvores com BigInt convertido em string |
 | declarations | objeto | Declarações originais coletadas e valores canônicos |
 
-declarations.R, quando declarado, possui value (magnitude racional textual), sign e figure. declarations.K contém a mesma estrutura de key. I/X/T/S são arrays de strings. As árvores serializadas não são intercambiáveis diretamente com ParsedDocument; para resolver novamente, use source.
+declarations.R, quando declarado, possui value (magnitude racional textual), sign e figure. declarations.K contém a mesma estrutura de key. I/X/T/U/S são arrays de strings. As árvores serializadas não são intercambiáveis diretamente com ParsedDocument; para resolver novamente, use source.
 
 ### 4.3 Event
 
@@ -313,6 +313,8 @@ declarations.R, quando declarado, possui value (magnitude racional textual), sig
 | seconds, durationSeconds | number | Aproximações para apresentação |
 | step, length | RacionalTexto | Origem e duração em unidades MDUM |
 | path | string | Ramo de travessia, p.ex. '1.2'; não é identificador único de evento |
+| instrument | string ou null | Designação U efetiva, null em pausa ou ausência |
+| instrumentSuppressed | boolean | Supressão explícita U no contexto |
 | intention, expression | string ou null | Descritores efetivos |
 | techniques | string[] | Identidades ou itens autorais de técnica |
 | techniqueCodes | string[] | Códigos efetivos em strings |
@@ -329,6 +331,7 @@ Evento tone pode conter várias alturas simultâneas; não confundir evento com 
 |---|---|---|
 | kind | transition | Tipo relacional atualmente emitido |
 | at, duration | RacionalTexto | Origem e duração nominal |
+| instrument, instrumentSuppressed | string ou null; boolean | Designação e supressão no objeto relacional |
 | states | {at,duration,eventIndices:number[]}[] | Estados em ordem estrutural |
 | techniques, techniqueCodes | string[] | Qualificações efetivas da relação |
 
@@ -476,6 +479,19 @@ console.table(agenda);
 ```
 
 Esta receita cria dados, não reproduz música. Antes de executar, confira limites, precisão, relações e qualificadores. Pausas ficam representadas pelos intervalos nominais, mas devem permanecer no documento completo. Para sincronização rigorosa, use os campos racionais.
+
+### 5.9 Instrumentação opcional (U/u)
+
+```js
+const r = Scripton.resolve('BPM120;4R4;U(bumbo,flauta);[u1(4(c d)2) u2(4(e f)5)]');
+console.table(r.events.map(e => ({
+  altura: e.tones.join(' '),
+  instrumento: e.instrument,
+  suprimido: e.instrumentSuppressed
+})));
+```
+
+U/u é opcional: sem seleção, instrument é null; u0 suprime somente a designação textual herdada. Metadados externos continuam possíveis sem alterar a resolução. O executor deve tratar conflitos e capacidade acústica sem redefinir a fonte. A biblioteca não carrega instrumentos ou amostras. Transformações preservam U e seletores u; comparação distingue designações efetivas e supressão. Em acordes a designação é comum às alturas; para instrumentos distintos use ramos paralelos.
 
 ## 6. API modular e arquitetura
 
