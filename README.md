@@ -102,13 +102,13 @@ A razão pode receber figura de pulsação como prefixo opcional. A figura é um
 
 Para compasso N/d e figura de pulsação de valor v em semibreves, o número de pulsações por compasso é h=(N/d)/v. Sua duração nominal é h×60/BPM segundos; quando UPM e BPM coexistem, o comprimento na grade multiplicativa é h×|R|. Esses valores podem ser racionais; alinhamento inteiro e fechamento de ciclos são validações distintas. A indicação de figura não determina sozinha acentuação nem agrupamentos irregulares. Sem figura explícita, a duração do compasso não é obrigatoriamente inferida; convenções métricas implícitas ainda precisam de formalização.
 
-Exemplo: BPM48 3/8R3 K6c8 determina pulsação de semínima pontuada (3/8), duas pulsações por compasso, UPM=144, unidade=5/12 s, seis unidades por compasso e 2,5 s por compasso. BPM120 4R12 K6c8 determina pulsação de semínima, três pulsações por compasso, 36 unidades e 1,5 s por compasso; isso não equivale ao agrupamento composto usual do 6/8. Preservar a figura de pulsação e K/k ao normalizar, quando declarados, alterando apenas a razão e os temporizadores necessários. Clave e instrumentação não recebem novos identificadores nesta revisão.
+Exemplo: BPM48 3/8R3 K6c8 determina pulsação de semínima pontuada (3/8), duas pulsações por compasso, UPM=144, unidade=5/12 s, seis unidades por compasso e 2,5 s por compasso. BPM120 4R12 K6c8 determina pulsação de semínima, três pulsações por compasso, 36 unidades e 1,5 s por compasso; isso não equivale ao agrupamento composto usual do 6/8. Preservar a figura de pulsação e K/k ao normalizar, quando declarados, alterando apenas a razão e os temporizadores necessários. Clave permanece em metadados; U/u designa instrumento opcionalmente.
 
 ## 6.3 Cabeçalho compacto e flexibilidade lexical
 
 Identificadores com complemento de estrutura conhecida admitem justaposição: BPM48, UPM480, R3, 3/8R3, K6c8. Dois-pontos são introdutores auxiliares opcionais entre o identificador e seu complemento; ponto e vírgula é terminador explícito opcional quando a estrutura já determina o fim da declaração. Assim BPM120, BPM:120, BPM120; e BPM:120; são equivalentes. A presença de espaço em branco nas fronteiras entre elementos é significativa; a quantidade e a escolha entre espaço, tabulação e quebra de linha são indiferentes onde cumprem a mesma função. Junto a delimitadores inequívocos, o espaço é dispensável. A capitalização é significativa. As declarações globais podem ocorrer em qualquer posição externa inequívoca do documento; cabeçalho é um conjunto lógico, não uma posição obrigatória. Não confundir a barra da figura de pulsação, a barra de razão ou o ponto decimal com separadores auxiliares.
 
-I, X, T e S usam universalmente listas não vazias delimitadas por parênteses, com vírgulas entre itens no nível da lista. Dois-pontos após o identificador são auxiliares opcionais; não substituem os parênteses. Cada item pode ser composto: em S, uma sequência de expressões separadas por espaços pode constituir um item; vírgulas internas a agrupamentos não separam itens externos. Ponto e vírgula equivale à quebra de linha como separador de estruturas completas no nível externo. Dentro de listas e blocos, a quebra de linha é formatação ou separação de elementos, não encerramento da estrutura. A indentação não define escopo. Formas abertas históricas sem parênteses não integram esta revisão.
+I, X, T, U e S usam universalmente listas não vazias delimitadas por parênteses, com vírgulas entre itens no nível da lista. Dois-pontos após o identificador são auxiliares opcionais; não substituem os parênteses. Cada item pode ser composto: em S, uma sequência de expressões separadas por espaços pode constituir um item; vírgulas internas a agrupamentos não separam itens externos. Ponto e vírgula equivale à quebra de linha como separador de estruturas completas no nível externo. Dentro de listas e blocos, a quebra de linha é formatação ou separação de elementos, não encerramento da estrutura. A indentação não define escopo. Formas abertas históricas sem parênteses não integram esta revisão.
 
 Exemplos equivalentes:
 ```text
@@ -132,9 +132,9 @@ Um parser especializado pode normalizar ':' para separação por espaço e ';' p
 
 ## 6.4 Independência posicional declarativa
 
-A posição de uma declaração global não interfere na resolução da expressão musical, desde que suas dependências sejam determináveis, consistentes e acíclicas. BPM, UPM, R (incluindo figura de pulsação), K/k, I, X, S e T são declarações globais desta revisão: podem aparecer antes, depois ou entre expressões completas no nível externo do documento. O termo cabeçalho designa o conjunto lógico dessas declarações, não uma região textual obrigatória. Não se admitem declarações globais dentro de blocos musicais ou listas declarativas, nem entre um modificador e seu objeto ou dentro de uma unidade lexical. Mudanças locais de contexto musical são questão distinta, ainda aberta.
+A posição de uma declaração global não interfere na resolução da expressão musical, desde que suas dependências sejam determináveis, consistentes e acíclicas. BPM, UPM, R (incluindo figura de pulsação), K/k, I, X, S, T e U são declarações globais desta revisão: podem aparecer antes, depois ou entre expressões completas no nível externo do documento. O termo cabeçalho designa o conjunto lógico dessas declarações, não uma região textual obrigatória. Não se admitem declarações globais dentro de blocos musicais ou listas declarativas, nem entre um modificador e seu objeto ou dentro de uma unidade lexical. Mudanças locais de contexto musical são questão distinta, ainda aberta.
 
-O analisador reconhece as declarações e expressões preservando os limites sintáticos, coleta as declarações globais do documento inteiro e mantém a ordem relativa das expressões musicais. Depois valida a consistência das declarações, resolve índices e dependências, aplica heranças e domínios e calcula a composição. Não se exige execução durante a leitura. Referências i, x, t e s podem anteceder as respectivas definições; referências internas a S podem apontar para itens posteriores ou anteriores, desde que não haja ciclos diretos ou indiretos nem índices inexistentes. A ordem dos itens dentro de cada lista permanece significativa: índices iniciam em 1. A posição e o escopo de aplicação de i/x/t, a ordem sequencial dos eventos e a hierarquia dos blocos continuam significativos. Declarações não possuem duração e não interrompem a sequência musical.
+O analisador reconhece as declarações e expressões preservando os limites sintáticos, coleta as declarações globais do documento inteiro e mantém a ordem relativa das expressões musicais. Depois valida a consistência das declarações, resolve índices e dependências, aplica heranças e domínios e calcula a composição. Não se exige execução durante a leitura. Referências i, x, t, u e s podem anteceder as respectivas definições; referências internas a S podem apontar para itens posteriores ou anteriores, desde que não haja ciclos diretos ou indiretos nem índices inexistentes. A ordem dos itens dentro de cada lista permanece significativa: índices iniciam em 1. A posição e o escopo de aplicação de i/x/t/u, a ordem sequencial dos eventos e a hierarquia dos blocos continuam significativos. Declarações não possuem duração e não interrompem a sequência musical.
 
 Declarações globais redundantes devem ser consistentes, nunca prevalecer por serem as últimas. Como regra conservadora desta revisão, declarações repetidas da mesma família só são aceitas quando semanticamente idênticas (inclusive ordem dos itens nas listas); não concatenar listas nem redefinir índices implicitamente. BPM, UPM e R devem satisfazer sua relação matemática quando coexistentes. Conflitos são erros, não mudanças locais de andamento ou tonalidade.
 
@@ -148,7 +148,7 @@ i1 x2 (s1 s2) S(4(c d e)4,2(g f e)4) X(alegre,sereno) I(suave,intenso) K4c4 4R4 
 A ordenação declarativa é livre; a ordenação composicional é significativa. A normalização sintática pode reunir declarações no início sem alterar a semântica. A fonte autoral permanece preservada.
 
 ## 7. Predefinições
-Identificadores de declaração são distintos do alfabeto tonal por contexto. As listas I, X, T e S seguem as formas equivalentes da seção 6.3.
+Identificadores de declaração são distintos do alfabeto tonal por contexto. As listas I, X, T, U e S seguem as formas equivalentes da seção 6.3.
 ```text
 BPM120
 R4
@@ -217,13 +217,52 @@ Exemplo: `I(suave,intenso) X(sereno,alegre) ix1 (4c4 ix2 (4d4 ix0 (4e4 4f4) 4g4)
 
 ## Independência dos metadados instrumentais e de apresentação
 
-O Scripton representa a composição musical independentemente do instrumento e da forma de apresentação. Instrumento, clave, afinação instrumental (disposição das cordas), corda, casa, digitação, autoria e título podem ser registrados como metadados opcionais, associados ao documento, a estruturas ou a eventos. Não constituem dependências para a validade ou resolução algébrica da expressão musical. Não se reserva nesta revisão uma sintaxe própria para esses campos; seu formato de associação e intercâmbio permanece em estudo.
+O Scripton representa a composição musical independentemente do instrumento e da forma de apresentação. Instrumento, clave, afinação instrumental (disposição das cordas), corda, casa, digitação, autoria e título podem ser registrados como metadados opcionais, associados ao documento, a estruturas ou a eventos. Não constituem dependências para a validade ou resolução algébrica da expressão musical. O formato desses metadados permanece em estudo; U/u é designação opcional na fonte e não substitui nem exige metadados.
 
 Se N é a composição, M são seus metadados e R_res é a função de resolução musical, então R_res(N,M) = R_res(N). A adição, alteração ou remoção de M preserva alturas, ataques, durações nominais, relações estruturais e atributos interpretativos resolvidos. Metadados podem orientar a apresentação, a seleção de recursos instrumentais ou a realização acústica, sem redefinir a composição. A igualdade não exige identidade de timbre ou forma de onda. A clave não transpõe as alturas explícitas do Scripton; a afinação instrumental não redefine a referência acústica das alturas.
 
 Por exemplo, em violão de afinação padrão, Mi4 pode ser tocado na primeira corda solta, segunda corda na casa 5 ou terceira corda na casa 9. A expressão 4e4 permanece a mesma. O músico ou adaptador de tablatura escolhe a digitação adequada; uma indicação opcional de corda/casa não substitui a altura escrita. Incompatibilidades instrumentais devem ser sinalizadas pelo adaptador, sem alterar silenciosamente a música.
 
 Metadados devem ser preservados quando possível no intercâmbio; perdas ou incompatibilidades devem ser explicitadas. A ausência de metadados não invalida a composição. A distinção entre composição, interpretação (incluindo I/X) e apresentação instrumental permanece fundamental. O Scripton não depende de editor, sintetizador ou plataforma.
+
+## Designação instrumental opcional — U/u
+
+Extensão aditiva aprovada pelo autor em 19/12/2026. A designação instrumental na fonte é facultativa. Uma composição para flauta pode identificar o instrumento exclusivamente em metadados, exclusivamente por U/u, em ambos ou em nenhum. Não se exige instrumento padrão nem metadados para validade ou resolução.
+
+U segue a sintaxe global das listas I/X: lista não vazia parentetizada, vírgulas externas, dois-pontos opcionais, posição independente, duplicatas consistentes. Seus itens são identificadores textuais autorais de instrumentos ou fontes sonoras, não comandos de execução; não há catálogo oficial U. uN seleciona o item positivo N; u sem índice exige lista unitária; u0 suprime apenas a designação textual herdada, inclusive sem U. U sem seletor não designa automaticamente eventos. Referências antecipadas são aceitas; índices inexistentes, negativos, seleção implícita ambígua e seletores locais contraditórios são inválidos. Repetição do mesmo seletor é redundante.
+
+u vincula-se ao objeto tonal subsequente, evento, bloco ou referência S, independentemente de I/X/T. Herança por escopo, substituição pela seleção mais próxima e restauração imediata do superior seguem I/X. u0 não impede metadados nem exige silêncio. Não integra a abreviação ix. Objeto exclusivamente de pausas não aceita aplicação u explícita; pausas internas não acionam instrumento. Um acorde recebe uma mesma designação em todas as alturas; para designações distintas, usar ramos paralelos ou eventos distintos. Preservar designação do objeto relacional e dos estados sem presumir pareamento ou realização.
+
+Tom e oitava permanecem referências de altura, inclusive para percussão de altura perceptiva indeterminada; não são endereços de samples ou MIDI. Alturas distintas para o mesmo instrumento podem ser realizadas por instrumentos físicos diferentes, afinação ajustável, síntese ou amostras. Incompatibilidade acústica é questão do executor. Metadados podem orientar instrumentação, timbre, afinação, digitação e recursos externos; não há prioridade universal entre designação textual e metadados. Preservar ambos e explicitar conflitos sem alterar a fonte silenciosamente.
+
+Explicitação, normalização, adensamento e comparação devem conservar designação, escopo e distinção entre ausência e supressão, sem alterar alturas ou tempo.
+
+```text
+BPM120;4R4;
+U(bumbo,caixa,chimbal);
+[
+  u1(4(c p d p)2)
+  u2(4(p e p e)3)
+  u3(2(g g g g g g g g)4)
+]
+```
+
+Casos de conformidade (prefixo BPM120;4R4;):
+
+| Entrada | Expectativa |
+|---|---|
+| 4c4 | válida, sem designação |
+| U(flauta);4c4 | lista sem seleção |
+| u(4c4) U(flauta) | flauta |
+| U(a,b);u1(4c4 u0(4d4 u2(4e4)) 4f4) | a, supressão, b, a |
+| U(a,b);[u1(4c4) u2(4e4)] | designações simultâneas |
+| U(a);u1(4ceg4) | uma designação no acorde |
+| U(a);S(4c4);u1 s1 | herança em referência |
+| U(a,b);u(4c4) | inválido |
+| U(a);u2(4c4) | inválido |
+| u0(4c4) | válido sem U |
+| U(a);u1(4p) | inválido |
+| U(a,b);u1 u2 (4c4) | inválido |
 
 ## Estrutura de transição e técnicas — extensão em consolidação
 
@@ -244,7 +283,7 @@ A duração nominal dos três estados é 3/2 s. Por decisão autoral de 18/12/20
 
 O perfil inicial aprovado utiliza ts (staccato), tv (vibrato), tt (tremolo), tS (slide) e tN (referência ao item N de T). Aplicações individuais, contínuas e relacionais são semanticamente distintas; composições simultâneas e aninhadas, inclusive tSv{4e4 4g4 4a4}, são admitidas estruturalmente segundo a natureza dos alvos; compatibilidade e realização podem permanecer não resolvidas. Aglutinação de índices e letras segue a regra lexical registrada abaixo; extensões de parâmetros, catálogo e compatibilidade ainda exigem formalização. A forma tS(...) da proposta anterior deve ser revista em relação a tS{...}; não se estabelece equivalência automática.
 
-I/i e X/x permanecem descritores autorais independentes. Técnicas pertencem à própria notação musical (Code); a organização visual é responsabilidade das aplicações. Metadados instrumentais permanecem externos. Capacidade acústica não determina validade estrutural; preservar informação e diagnosticar incompatibilidades.
+I/i e X/x permanecem descritores autorais independentes. Técnicas pertencem à própria notação musical (Code); a organização visual é responsabilidade das aplicações. Metadados instrumentais permanecem externos e opcionais; U/u permite designação na fonte. Capacidade acústica não determina validade estrutural; preservar informação e diagnosticar incompatibilidades.
 
 Estado: decisão estrutural e perfil inicial t/T aprovados; semântica temporal geral e casos não especificados permanecem em consolidação. O suporte de cada implementação deve ser declarado separadamente. A base v0.1 existente continua válida. 
 
@@ -330,7 +369,7 @@ Todo modificador abrange o objeto delimitado e seus descendentes, conforme a nat
 - `t1(...)` aplica a primeira técnica de T sobre uma sucessão; `t1[...]` sobre um paralelo; `t1{...}` sobre um domínio relacional. Somar durações de filhos de uma sucessão e tomar o máximo dos ramos paralelos continua válido mesmo quando há qualificação técnica. Chaves também somam durações nominais, sem perder sua natureza relacional. Não se infere a compatibilidade musical de qualquer técnica com qualquer objeto só pela forma sintática.
 - A duração nominal não equivale à duração sonora efetiva; afinação acústica, envelopes, reataques e realização instrumental não devem ser confundidos com a estrutura. Uma técnica reconhecida mas sem perfil de realização não autoriza inventar regra normativa. `T(legato)` pode declarar a identidade musical legato, mas seu perfil detalhado não está definido nesta revisão.
 - I descreve intenção musical e X descreve expressão musical; os itens devem ter significado musical compatível com a família. `X(alegre,sereno)` é exemplo; `X(mf,p,mp)` não é declaração válida de expressão: abreviações de dinâmica não são expressões. Não converter intensidade em emoção nem inventar indicações ausentes da fonte. T declara técnicas, não intenções ou expressões. Os catálogos oficiais iniciais I/i, X/x e T/t constam da seção de vocabulários; novas extensões dependem de aprovação.
-- Listas I/X/T/S seguem a mesma forma parentetizada da §6.3; itens podem ser compostos. Vírgulas separam itens; ponto e vírgula ou quebra de linha separam estruturas completas no nível externo.
+- Listas I/X/T/U/S seguem a mesma forma parentetizada da §6.3; itens podem ser compostos. Vírgulas separam itens; ponto e vírgula ou quebra de linha separam estruturas completas no nível externo.
 - Não tratar convenções importadas de linguagens de programação (por exemplo comentários `//`) como sintaxe aprovada. A ausência de implementação em NOTAL não torna uma construção inválida.
 - Para facilitar a conferência do alfabeto: `c C d D e f F g G a A b` = Dó, Dó♯/Ré♭, Ré, Ré♯/Mi♭, Mi, Fá, Fá♯/Sol♭, Sol, Sol♯/Lá♭, Lá, Lá♯/Si♭, Si. `K2A4` indica modo maior, tônica Lá♯/Si♭ (segundo contexto musical), 2/4; `1(A A c)4` são três ataques sucessivos, não acorde.
 - Com `BPM120 4R2`, uma unidade é uma colcheia (0,25 s), uma semínima tem 2 unidades e um compasso 2/4 tem 4. Para semicolcheias inteiras, `4R4` fornece uma unidade de 0,125 s. A escolha da grade deve preservar as durações reais da fonte.
@@ -350,12 +389,12 @@ Aprovado pelo autor em 18/12/2026. Procedimento manual independente de implement
 ### Procedimento
 
 1. **Reconhecimento léxico.** Percorrer a fonte preservando caixa, posições, fronteiras significativas, agrupamentos e contiguidade de prefixos/sufixos. Distinguir sinal temporal frontal e sinal de oitava posterior, tons justapostos e eventos separados, vírgulas de lista e separadores externos. Não reparar silenciosamente delimitadores, índices ou espaços ausentes.
-2. **Coleta declarativa.** Identificar BPM, UPM, R, K/k, I, X, T e S no nível externo; coletar todas as declarações antes de resolver referências, independentemente de sua posição textual. Manter ordem dos itens e das expressões musicais; detectar redundâncias conflitantes.
+2. **Coleta declarativa.** Identificar BPM, UPM, R, K/k, I, X, T, U e S no nível externo; coletar todas as declarações antes de resolver referências, independentemente de sua posição textual. Manter ordem dos itens e das expressões musicais; detectar redundâncias conflitantes.
 3. **Árvore estrutural.** Reconhecer eventos, acordes, pausas, sucessões, paralelos, relações, repetições, modificadores e referências. Associar prefixos e sufixos aos respectivos objetos. Preservar delimitadores, ordem, escopos, identidade e posição na fonte. Diagnosticar construções inválidas ou cuja interpretação não esteja especificada.
 4. **Referências simbólicas.** Resolver seletores oficiais alfabéticos pelas tabelas da família e índices positivos pelas listas autorais; zero é supressão, não item. Verificar índices inexistentes, seleções implícitas e conflitos conforme as regras vigentes. Resolver dependências S acíclicas, inclusive antecipadas, sem fixar atributos dependentes do contexto de invocação. A expansão concreta de S deve preservar escopo e proveniência de cada ocorrência.
 5. **Referências temporais.** Resolver B, P, magnitude e sinal de R, domínio global e figura da pulsação apenas quando dedutíveis, segundo §6.1 e §6.2. Manter referências não determinadas como tais. Verificar consistência exata das frequências e razão; não inventar andamento, pulsação ou domínio.
 6. **Herança por ocorrência.** Percorrer a árvore de fora para dentro, carregando contexto de magnitude, domínio e oitava, independentemente. O atributo explícito prevalece; na ausência, usar o ancestral aplicável mais próximo. Resolver S no contexto de cada invocação; sinais internos explícitos prevalecem. Pausas não recebem oitava. Ao sair de um objeto, restaurar o contexto superior; não transmitir atributos entre irmãos. Diagnosticar atributos obrigatórios irresolúveis.
-7. **Modificadores por ocorrência.** Determinar intenção, expressão e técnicas efetivas, incluindo identidades e parâmetros declarados, segundo as regras de cada família. Propagar escopos aos descendentes elegíveis; I/X substituem a seleção herdada conforme suas regras, T acumula qualificações sem presumir compatibilidade ou ordem acústica. Zero suprime a própria família e aplicações internas podem restabelecê-la; a saída restaura o contexto superior. Preservar relações técnicas e não reduzir qualificações relacionais a propriedades isoladas de notas.
+7. **Modificadores por ocorrência.** Determinar intenção, expressão, designação instrumental e técnicas efetivas, incluindo identidades e parâmetros declarados, segundo as regras de cada família. Propagar escopos aos descendentes elegíveis; I/X/U substituem a seleção herdada conforme suas regras, T acumula qualificações sem presumir compatibilidade ou ordem acústica. Zero suprime a própria família e aplicações internas podem restabelecê-la; a saída restaura o contexto superior. Preservar relações técnicas e não reduzir qualificações relacionais a propriedades isoladas de notas.
 8. **Repetições e ocorrências.** Resolver a quantidade positiva de repetições e identificar as ocorrências na ordem estrutural. Uma repetição não equivale a uma nota sustentada. Preservar fronteiras e relações; não criar relações entre iterações sem fundamento normativo. A materialização pode ser simbólica ou preguiçosa quando a expansão física for impraticável.
 9. **Valores absolutos.** Resolver alturas simbólicas como pares (tom cromático, oitava inteira absoluta), duração nominal racional em segundos e posições relativas à origem temporal da composição (origem zero), conforme as equações abaixo. Preservar eventos simultâneos, pausas, identidade, qualificações e relações. Quando uma propriedade depender de uma semântica ainda aberta, registrar a indeterminação e seu motivo, sem impedir a resolução independente das demais propriedades.
 10. **Explicitação e normalização opcional.** Produzir Scripton com atributos locais explícitos, preservando estruturas necessárias, referências sem expansão segura e qualificações relacionais. Quando houver um conjunto temporal exato e finito de valores positivos a preservar, calcular MDUM segundo §6.1, converter para domínio multiplicativo e verificar equivalência estrutural e temporal. Não modificar a fonte autoral. A compactação inversa só é aceitável se preservar a semântica verificável; não precisa recuperar os mesmos caracteres.
@@ -450,7 +489,8 @@ paralelo = "[", lista, "]" ;
 bloco = [ duracao ], ( sequencial | paralelo ), [ oitava ] ;
 dominio_local = sinal, ( sequencial | paralelo ) ;
 referencia = "s", inteiro ;
-modificador = seletor_duplo | seletor_simples, [ seletor_simples ] ;
+modificador = seletor_duplo | seletor_simples | seletor_u ;
+seletor_u = "u", [ inteiro ] ;
 seletor_duplo = "ix", [ indice_ix ] ;
 seletor_simples = "i", [ indice_ix | codigo_i ] | "x", [ indice_ix | codigo_x ] ;
 codigo_i = "i" | "d" | "m" | "c" | "l" | "s" | "b" | "f" | "e" | "r" ;
@@ -470,7 +510,8 @@ razao = [ figura ], "R", [ sinal ], racional ;
 ton_metrica = ( "K" | "k" ), inteiro, tom, inteiro ;
 declaracao_fixa = frequencia | razao | ton_metrica ;
 
-lista_declarada = lista_ix | lista_s | lista_t ;
+lista_declarada = lista_ix | lista_s | lista_t | lista_u ;
+lista_u = "U", [ ":" ], "(", descritor_u, { ",", descritor_u }, ")" ;
 lista_ix = ( "I" | "X" ), [ ":" ], "(", descritor_ix, { ",", descritor_ix }, ")" ;
 lista_s = "S", [ ":" ], "(", lista, { ",", lista }, ")" ;
 lista_t = "T", [ ":" ], "(", item_tecnica, { ",", item_tecnica }, ")" ;
