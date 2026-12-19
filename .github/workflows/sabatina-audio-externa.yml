@@ -1,0 +1,28 @@
+name: Referencia acustica externa
+on: [push]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y fluidsynth fluid-soundfont-gm
+      - run: pip install music21==9.7.1 mido==1.3.3 numpy==2.2.6
+      - run: python tools/sabatina-audio-externa.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: external-audio-results
+          path: |
+            audio-results/report.json
+            audio-results/control/*.wav
+            audio-results/control/*.mid
+          retention-days: 7
