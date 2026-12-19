@@ -104,7 +104,7 @@ class Measure:
     marks: tuple
     number: str
 
-def convert(path, bpm_override=None, assume_mode=None):
+def convert(path, bpm_override=None, assume_mode=None, bake_tempo=False):
     data = Path(path).read_bytes()
     require(len(data) <= 16_000_000, "limite de tamanho XML")
     require(not re.search(rb'<!ENTITY\b', data, re.I), "declarações de entidade XML não admitidas")
@@ -248,15 +248,48 @@ def convert(path, bpm_override=None, assume_mode=None):
         require([m.length for m in ms]==lengths,"partes com compassos desalinhados; requer sincronização explícita")
         require([m.marks for m in ms]==marks,"repetições diferentes entre partes")
     tempos={b for _,b in tempo_points}
-    require(len(tempos)<=1,"mudança objetiva de BPM: questão normativa aberta")
+    require(len(tempos)<=1 or bake_tempo,"mudança objetiva de BPM: questão normativa aberta")
     require(not tempo_points or min(a for a,_ in tempo_points)==0,"andamento inicial não determinado")
-    authored=next(iter(tempos),None)
+    authored=next(iter(tempos),None) if len(tempos)<=1 else None
     if bpm_override is not None:
         bpm=rat(bpm_override);require(authored is None or authored==bpm,"--bpm contradiz andamento explícito")
         if authored is None: warnings.add("BPM fornecido explicitamente pelo operador")
     else: bpm=authored
-    require(bpm is not None and bpm>0,"BPM ausente/inválido; informe --bpm")
     order=repeat_order(marks)
+    tempo_map=None
+    if len(tempos)>1:
+        require(bake_tempo and bpm_override is None,"modo de andamento variável não aceita BPM substituto")
+        require(order==list(range(len(lengths))),"andamento variável com repetição fora do perfil experimental")
+        points={}
+        for pos,value in tempo_points:
+            require(value>0 and pos>=0,"andamento inválido")
+            require(pos not in points or points[pos]==value,"andamentos simultâneos conflitantes")
+            points[pos]=value
+        require(0 in points,"andamento inicial ausente")
+        tempo_map=sorted(points.items())
+        bpm=points[F(0)]
+        def warp(q):
+            require(q>=0,"posição negativa")
+            total=F(0)
+            for i,(a,v) in enumerate(tempo_map):
+                if q<=a:break
+                b=min(q,tempo_map[i+1][0]) if i+1<len(tempo_map) else q
+                total+=(b-a)*bpm/v
+            return total
+        for _,ms in parts:
+            origin=F(0)
+            for m in ms:
+                length=m.length
+                base=warp(origin)
+                for e in m.events:
+                    end=warp(origin+e.at+e.length)
+                    e.at=warp(origin+e.at)-base
+                    e.length=end-base-e.at
+                m.length=warp(origin+length)-base
+                origin+=length
+        lengths=[m.length for m in parts[0][1]]
+        warnings.add("andamento variável integrado em temporizadores exatos; mapa original no relatório, métrica gráfica não equivale à grade executada")
+    require(bpm is not None and bpm>0,"BPM ausente/inválido; informe --bpm")
     # Quarter-note grid: denominator LCM of all source boundaries (including explicit rests).
     grid=1
     for _,ms in parts:
@@ -347,15 +380,17 @@ def convert(path, bpm_override=None, assume_mode=None):
     header=f"BPM{bpm};4R{grid};"+(global_key+";" if global_key else "")+("U("+",".join(instruments)+");" if instruments else "")
     source=header+"\n"+(part_strings[0] if len(part_strings)==1 else "[\n"+"\n".join(part_strings)+"\n]")+"\n"
     report={"profile":"explicit-nominal","bpm":str(bpm),"grid_per_quarter":grid,"written_measures":len(lengths),"performed_measures":len(order),"notes":len(expected),"duration":str(sum((lengths[i] for i in order),F(0))*60/bpm),"warnings":sorted(warnings),"measures":measures_report,"expected_notes":expected}
+    if tempo_map is not None:report["original_tempo_map"]=[{"at_written_quarters":str(a),"bpm":str(v)} for a,v in tempo_map]
     return source,report
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("file");p.add_argument("--output","--saida",required=True);p.add_argument("--report",required=True)
+    p.add_argument("--bake-tempo",action="store_true",help="integrar andamento variável em tempos nominais (experimental, sem repetição)")
     p.add_argument("--bpm");p.add_argument("--assume-mode",choices=["major","minor"])
     a=p.parse_args()
     try:
-        source,report=convert(a.file,a.bpm,a.assume_mode)
+        source,report=convert(a.file,a.bpm,a.assume_mode,a.bake_tempo)
         require(Path(a.output).resolve()!=Path(a.report).resolve(),"destinos devem ser distintos")
         require(not Path(a.output).exists() and not Path(a.report).exists(),"destino já existe")
         with open(a.output,"x",encoding="utf-8") as f:f.write(source)
