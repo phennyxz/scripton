@@ -15,7 +15,7 @@ export function resolveTime({body,defs}, {bpm,upm,defaultSign}, {identity,techId
       if(n.kind==="ref")d=run(defs[n.index-1],start,e,path,depth+1);
       else if(n.kind==="relation"||n.kind==="seq"){
         const states=[];for(const child of n.children){const origin=add(start,d), first=events.length;const length=run(child,origin,e,path,depth+1);states.push({at:fmt(origin),duration:fmt(length),eventIndices:Array.from({length:events.length-first},(_,k)=>first+k)});d=add(d,length)}
-        if(n.kind==="relation")relations.push({kind:"transition",at:fmt(start),duration:fmt(d),states,techniques:e.techniques.map(techIdentity),techniqueCodes:e.techniques.slice()});
+        if(n.kind==="relation")relations.push({kind:"transition",instrument:identity("u",e.mods.u),instrumentSuppressed:e.mods.u===0,at:fmt(start),duration:fmt(d),states,techniques:e.techniques.map(techIdentity),techniqueCodes:e.techniques.slice()});
       }
       else if(n.kind==="par"){for(let k=0;k<n.children.length;k++){const a=run(n.children[k],start,e,path+"."+(k+1),depth+1);if(cmp(a,d)>0n)d=a}}
       else{
@@ -23,7 +23,7 @@ export function resolveTime({body,defs}, {bpm,upm,defaultSign}, {identity,techId
         if(e.sign===1){if(!upm)fail("UPM não definida");d=div(q(60n*BigInt(e.magnitude)),upm)}
         else{if(!bpm)fail("BPM não definida");d=div(q(60n),mul(bpm,q(BigInt(e.magnitude))))}
         const {pitches,tones}=resolveHeights(n,e);
-        events.push({kind:n.kind,at:start,duration:d,path,pitches,tones,intention:identity("i",e.mods.i),expression:identity("x",e.mods.x),techniques:e.techniques.map(techIdentity),techniqueCodes:e.techniques,selectors:e.mods,techSuppressed:e.techSuppressed,sign:e.sign,magnitude:String(e.magnitude)});
+        events.push({kind:n.kind,at:start,duration:d,path,pitches,tones,intention:identity("i",e.mods.i),expression:identity("x",e.mods.x),instrument:n.kind==="tone"?identity("u",e.mods.u):null,instrumentSuppressed:e.mods.u===0,techniques:e.techniques.map(techIdentity),techniqueCodes:e.techniques,selectors:e.mods,techSuppressed:e.techSuppressed,sign:e.sign,magnitude:String(e.magnitude)});
       }
       duration=add(duration,d);
     }

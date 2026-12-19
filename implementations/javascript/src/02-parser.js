@@ -24,7 +24,7 @@ export function parse(source){
     if(m){i+=m[0].length;sep();const v=/^([+-]?)(\d+(?:[./]\d+)?)/.exec(source.slice(i));if(!v)fail("Razão ausente");i+=v[0].length;if(!delim(source[i]))fail("Fronteira de R inválida");let figure=null;if(m[1]){const [a,b]=m[1].split("/");figure=fmt(positive(b===undefined?q(1n,BigInt(a)):q(BigInt(a),BigInt(b)),"Figura"))}put("R",{value:fmt(positive(rational(v[2]),"R")),sign:v[1]==="-"?-1:1,figure});return true}
     m=/^([Kk])(?=\s|:|\d)/.exec(tail);
     if(m){i++;sep();const v=/^(\d+)([cCdDefFgGaAb])(\d+)/.exec(source.slice(i));if(!v)fail("Compasso/tonalidade inválidos");i+=v[0].length;if(!delim(source[i]))fail("Fronteira métrica inválida");const n=integer(v[1],"Numerador"),d=integer(v[3],"Denominador");put("K",{mode:m[1]==="K"?"major":"minor",tonic:v[2],numerator:n,denominator:d});return true}
-    m=/^[IXST](?=\s|:|\(|;)/.exec(tail);
+    m=/^[IXSTU](?=\s|:|\(|;)/.exec(tail);
     if(m){const k=m[0];i++;sep();const values=splitList(listText());if(k!=="S"&&k!=="T"&&values.some(v=>/[()[\];:\n]/.test(v)))fail("Descritor fora da sintaxe experimental");put(k,values);return true}
     return false;
   }
@@ -33,10 +33,12 @@ export function parse(source){
     ws();const origin=i;const mods={};let m; const techniques=[]; const putMod=(k,v)=>{if(Object.hasOwn(mods,k)&&mods[k]!==v)fail("Seletores contraditórios: "+k);mods[k]=v};
     while(true){
       const tail=source.slice(i);
-      m=/^ix(\d+)?(?=\s|[([{]|[ix])/.exec(tail);
+      m=/^ix(\d+)?(?=\s|[([{]|[ixu])/.exec(tail);
       if(m){const v=m[1]===undefined?"implicit":Number(m[1]);putMod("i",v);putMod("x",v);i+=m[0].length;ws();continue}
-      m=/^([ix])(\d+|[a-z])?(?=\s|[([{]|[ix])/.exec(tail);
+      m=/^([ixu])(\d+|[a-z])?(?=\s|[([{]|[ixu])/.exec(tail);
       if(m){const v=m[2]===undefined?"implicit":/^\d+$/.test(m[2])?Number(m[2]):m[2];putMod(m[1],v);i+=m[0].length;ws();continue}
+      m=/^u(\d+)?(?=\s|[([{]|[ixut])/.exec(tail);
+      if(m){const v=m[1]===undefined?"implicit":Number(m[1]);if(typeof v==="number"&&!Number.isSafeInteger(v))fail("Limite de capacidade: seletor U","CAPACIDADE");putMod("u",v);i+=m[0].length;ws();continue}
       m=/^t([0-9svtSlpamngrhP]+)(?=[([{])/.exec(tail);
       if(m){techniques.push(...m[1].match(/\d+|[a-zA-Z]/g));i+=m[0].length;break}
       break

@@ -9,7 +9,7 @@ export function serialize(r, mode='explicit', divisors=[]){
  else if(!normalized&&g.R)header.push(fig+"R"+(negative||g.R.sign<0?"-":"")+g.R.value);
  else if(negative&&r.ratio)header.push("R-"+r.ratio);
  if(r.key)header.push((r.key.mode==="major"?"K":"k")+r.key.numerator+r.key.tonic+r.key.denominator);
- for(const k of ["I","X","T"])if(g[k])header.push(k+"("+g[k].join(",")+")");
+ for(const k of ["I","X","T","U"])if(g[k])header.push(k+"("+g[k].join(",")+")");
  let cursor=0;
  function emit(n,env){
   const e={sign:n.sign??env.sign,magnitude:n.magnitude??env.magnitude,octave:n.octave??env.octave};
