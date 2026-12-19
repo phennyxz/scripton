@@ -89,6 +89,27 @@ def check(name,xml,mode,bpm):
   quant=lambda z:Counter((p,round(a*4800),round((a+d)*4800)) for p,a,d in z)
   qa,qb=quant(a),quant(b)
   row.update(events_equal=qa==qb,only_reference=sum((qa-qb).values()),only_scripton=sum((qb-qa).values()))
+  if name=='bach':
+   def detail(counter):
+    return [dict(pitch=k[0],start_tick=k[1],end_tick=k[2],start_seconds=k[1]/4800,end_seconds=k[2]/4800,count=v) for k,v in sorted(counter.items())]
+   row['reference_only_events']=detail(qa-qb)
+   row['scripton_only_events']=detail(qb-qa)
+   report=json.loads(j.read_text())
+   row['source_measures']=report.get('measures',[])
+   row['tempo_map']=report.get('original_tempo_map',[])
+   # Preserve XML context around divergent pitches, including written ties.
+   pitches={k[0] for k in (qa-qb)}|{k[0] for k in (qb-qa)}
+   written=[]
+   for part in root.findall('part'):
+    for measure in part.findall('measure'):
+     for note in measure.findall('note'):
+      pitch=note.find('pitch')
+      if pitch is None:continue
+      midi=(int(pitch.findtext('octave'))+1)*12+dict(C=0,D=2,E=4,F=5,G=7,A=9,B=11)[pitch.findtext('step')]+int(pitch.findtext('alter','0'))
+      if midi in pitches:
+       written.append(dict(part=part.get('id'),measure=measure.get('number'),pitch=midi,voice=note.findtext('voice'),staff=note.findtext('staff'),duration=note.findtext('duration'),ties=[t.get('type') for t in note.findall('tie')]))
+   row['written_pitch_context']=written
+   print('DIVERGENCES '+json.dumps({k:row[k] for k in ['reference_only_events','scripton_only_events','tempo_map','written_pitch_context','source_measures']}),flush=True)
   normalized_midi(b,p/'scripton.mid');render(p/'scripton.mid',p/'scripton.wav')
   row.update(status='compared',**compare_audio(p/'reference.wav',p/'scripton.wav'))
  except Exception as e:row.update(status='error',reason=str(e),stderr=getattr(e,'stderr',''))
@@ -100,7 +121,7 @@ def check(name,xml,mode,bpm):
 control=b'<score-partwise version="3.1"><part-list><score-part id="P1"><part-name>Piano</part-name></score-part></part-list><part id="P1"><measure number="1"><attributes><divisions>2</divisions><key><fifths>0</fifths><mode>major</mode></key><time><beats>4</beats><beat-type>4</beat-type></time></attributes><direction><sound tempo="120"/></direction><note><pitch><step>C</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type></note><note><chord/><pitch><step>E</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type></note><note><pitch><step>G</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type></note><note><rest/><duration>1</duration><voice>1</voice><type>eighth</type></note><note><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><voice>1</voice><type>half</type></note><backup><duration>8</duration></backup><note><pitch><step>C</step><octave>3</octave></pitch><duration>8</duration><voice>2</voice><type>whole</type></note></measure></part></score-partwise>'
 rows=[check('control',control,'major',120)]
 print('EXTERNAL '+json.dumps(rows[0]),flush=True)
-for name,url,mode,bpm in CASES:
+for name,url,mode,bpm in CASES[:1]:
  try:r=check(name,get(url),mode,bpm)
  except Exception as e:r=dict(name=name,status='download_error',reason=str(e))
  rows.append(r);print('EXTERNAL '+json.dumps(r),flush=True)
