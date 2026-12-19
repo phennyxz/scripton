@@ -1,0 +1,11 @@
+// Conservative comparison: do not certify unsupported equivalence of different relation trees.
+const stable=v=>JSON.stringify(v);
+export function compareResolved(a,b){
+ const view=r=>({bpm:r.bpm,figure:r.figure,key:r.key,total:r.total,events:r.events.map(e=>({kind:e.kind,at:e.at,duration:e.duration,path:e.path,tones:e.tones,intention:e.intention,expression:e.expression,techniques:e.techniques,zeroI:e.selectors.i===0,zeroX:e.selectors.x===0,zeroT:e.techSuppressed})),relations:r.relations});
+ const A=view(a),B=view(b);
+ if(stable(A)===stable(B))return {status:'equivalent',profile:'nominal-observable',scopeProof:'not universal'};
+ // A change of branch path or relationship grouping alone may be semantically equivalent.
+ const basic=r=>({total:r.total,events:r.events.map(e=>[e.kind,e.at,e.duration,e.tones])});
+ if(stable(basic(a))!==stable(basic(b)))return {status:'different',reason:'Diferença de eventos nominais ou ordem observável'};
+ return {status:'indeterminate',reason:'Escopos, metadados ou relações requerem comparação adicional'};
+}

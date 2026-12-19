@@ -1,0 +1,10 @@
+{
+  "name": "scripton.js",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "exports": "./implementations/javascript/src/index.js",
+  "scripts": {
+    "test": "node --test implementations/javascript/tests/*.test.js"
+  }
+}
