@@ -1,6 +1,6 @@
 # CORE-03 — Coleta e resolução de declarações
 
-Estado: primeira versão algorítmica, sujeita a revisão de conformidade; derivada da [especificação fixada](https://github.com/phennyxz/scripton/blob/aa7f5942d8aad83bec33ef5a0a28406b267f0b36/README.md). Não constitui gramática concorrente.
+Estado: primeira versão algorítmica, sujeita a revisão de conformidade; derivada da [especificação fixada](https://github.com/phennyxz/scripton/blob/aa34e36369906bcaa0641ba5c9d371bfec6834f5/README.md). Não constitui gramática concorrente.
 
 ## Contrato
 
@@ -54,3 +54,7 @@ BPM120;3/8R-12;K6c8 → P=1440, domínio −, figura=3/8, 2 pulsações, compass
 ## Critérios de conformidade
 
 Zero e referências físicas negativas são inválidos; R isolado não determina duração física; forma 4.R é inválida.
+
+## Revisão de contexto local — 19/12/2026
+
+Coletar somente K/k global; não tratar prefixos locais como redefinições. Inicializar o contexto métrico/tonal global, ou AUSENTE. Calcular o comprimento de compasso por contexto efetivo conforme CORE-07.

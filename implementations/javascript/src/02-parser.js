@@ -16,14 +16,17 @@ export function parse(source){
     for(let j=0;j<s.length;j++){const c=s[j];if(c==="("||c==="["||c==="{")stack.push(c);else if(c===")"||c==="]"||c==="}"){if(stack.pop()!==(c===")"?"(":c==="]"?"[":"{"))fail("Lista desequilibrada")}else if(c===","&&!stack.length){out.push(s.slice(start,j).trim());start=j+1}}
     if(stack.length)fail("Lista desequilibrada");out.push(s.slice(start).trim());if(out.some(v=>!v))fail("Item vazio");return out;
   }
+  const localKeyPattern=/^([Kk])(\d+)([cCdDefFgGaAb])(\d+)(?=[([{])/;
+  const makeKey=(mode,n,tonic,d)=>({mode:mode==="K"?"major":"minor",tonic,numerator:integer(n,"Numerador"),denominator:integer(d,"Denominador")});
   function declaration(){
     const tail=source.slice(i);
+    if(localKeyPattern.test(tail))return false;
     let m=/^(BPM|UPM)(?=\s|:|\d)/.exec(tail);
     if(m){i+=m[0].length;sep();const v=/^\d+(?:[./]\d+)?/.exec(source.slice(i));if(!v)fail("Frequência ausente");i+=v[0].length;if(!delim(source[i]))fail("Fronteira de frequência inválida");put(m[1],fmt(positive(rational(v[0]),m[1])));return true}
     m=/^(\d+(?:\/\d+)?)?R(?=\s|:|[+\-\d])/.exec(tail);
     if(m){i+=m[0].length;sep();const v=/^([+-]?)(\d+(?:[./]\d+)?)/.exec(source.slice(i));if(!v)fail("Razão ausente");i+=v[0].length;if(!delim(source[i]))fail("Fronteira de R inválida");let figure=null;if(m[1]){const [a,b]=m[1].split("/");figure=fmt(positive(b===undefined?q(1n,BigInt(a)):q(BigInt(a),BigInt(b)),"Figura"))}put("R",{value:fmt(positive(rational(v[2]),"R")),sign:v[1]==="-"?-1:1,figure});return true}
     m=/^([Kk])(?=\s|:|\d)/.exec(tail);
-    if(m){i++;sep();const v=/^(\d+)([cCdDefFgGaAb])(\d+)/.exec(source.slice(i));if(!v)fail("Compasso/tonalidade inválidos");i+=v[0].length;if(!delim(source[i]))fail("Fronteira métrica inválida");const n=integer(v[1],"Numerador"),d=integer(v[3],"Denominador");put("K",{mode:m[1]==="K"?"major":"minor",tonic:v[2],numerator:n,denominator:d});return true}
+    if(m){i++;sep();const v=/^(\d+)([cCdDefFgGaAb])(\d+)/.exec(source.slice(i));if(!v)fail("Compasso/tonalidade inválidos");i+=v[0].length;if(!delim(source[i]))fail("Fronteira métrica inválida");if(source[i]!==undefined&&!/[\s;]/.test(source[i]))fail("Declaração K/k global exige separação; aplicação local exige descritor contíguo");put("K",makeKey(m[1],v[1],v[2],v[3]));return true}
     m=/^[IXSTU](?=\s|:|\(|;)/.exec(tail);
     if(m){const k=m[0];i++;sep();const values=splitList(listText());if(k!=="S"&&k!=="T"&&values.some(v=>/[()[\];:\n]/.test(v)))fail("Descritor fora da sintaxe experimental");put(k,values);return true}
     return false;
@@ -35,7 +38,7 @@ export function parse(source){
       const tail=source.slice(i);
       m=/^ix(\d+)?(?=\s|[([{]|[ixu])/.exec(tail);
       if(m){const v=m[1]===undefined?"implicit":Number(m[1]);putMod("i",v);putMod("x",v);i+=m[0].length;ws();continue}
-      m=/^([ixu])(\d+|[a-z])?(?=\s|[([{]|[ixu])/.exec(tail);
+      m=/^([ix])(\d+|[a-z])?(?=\s|[([{]|[ixu])/.exec(tail);
       if(m){const v=m[2]===undefined?"implicit":/^\d+$/.test(m[2])?Number(m[2]):m[2];putMod(m[1],v);i+=m[0].length;ws();continue}
       m=/^u(\d+)?(?=\s|[([{]|[ixut])/.exec(tail);
       if(m){const v=m[1]===undefined?"implicit":Number(m[1]);if(typeof v==="number"&&!Number.isSafeInteger(v))fail("Limite de capacidade: seletor U","CAPACIDADE");putMod("u",v);i+=m[0].length;ws();continue}
@@ -44,6 +47,9 @@ export function parse(source){
       break
     }
     const start=i;
+    const local=localKeyPattern.exec(source.slice(i));
+    const key=local?makeKey(local[1],local[2],local[3],local[4]):null;
+    if(local)i+=local[0].length;
     const prefix=/^([+-]?)(\d*)/.exec(source.slice(i));const sign=prefix[1]==="-"?-1:prefix[1]==="+"?1:null;
     const magnitude=prefix[2]?integer(prefix[2],"Temporizador"):null;
     i+=prefix[0].length;
@@ -66,6 +72,7 @@ export function parse(source){
       }
     }
     if(source[i]==="^"){i++;const n=/^\d+/.exec(source.slice(i));if(!n)fail("Repetição inválida");node.repeat=integer(n[0],"Repetição");i+=n[0].length}
+    if(key)node.key=key;
     node.techniques=techniques;node.span={start:origin,end:i};if(!delim(source[i]))fail("Fronteira de expressão inválida: "+source.slice(i,i+20));
     return node;
   }

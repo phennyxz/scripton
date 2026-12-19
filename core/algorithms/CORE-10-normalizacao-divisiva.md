@@ -1,6 +1,6 @@
 # CORE-10 — Normalização divisiva condicionada
 
-Estado: primeira versão algorítmica, sujeita a revisão de conformidade; derivada da [especificação fixada](https://github.com/phennyxz/scripton/blob/aa7f5942d8aad83bec33ef5a0a28406b267f0b36/README.md). Não constitui gramática concorrente.
+Estado: primeira versão algorítmica, sujeita a revisão de conformidade; derivada da [especificação fixada](https://github.com/phennyxz/scripton/blob/aa34e36369906bcaa0641ba5c9d371bfec6834f5/README.md). Não constitui gramática concorrente.
 
 ## Contrato
 
@@ -49,3 +49,7 @@ BPM120;4R8;2e4 1d4 → divisores 4 e 8. BPM120;4R4;3c4 dura 3/8 s: divisor 4/3, 
 ## Critérios de conformidade
 
 Não prometer conversão divisiva universal; nenhuma alteração de BPM por conveniência; forma mista é alternativa, não forma puramente divisiva.
+
+## Revisão de contexto local — 19/12/2026
+
+Manter figura e os contextos locais K/k na normalização divisiva, quando aritmeticamente possível.

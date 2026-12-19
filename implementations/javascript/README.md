@@ -1,6 +1,6 @@
 # Scripton.js — manual de utilização e referência da API
 
-**Versão:** 0.1.0-alpha.2 · **Estado:** implementação experimental, ainda não homologada integralmente. **Ambiente:** JavaScript ESM, Node.js 20+ (CI em Node 22) e navegadores modernos com BigInt e módulos ES.
+**Versão:** 0.1.0-alpha.3 · **Estado:** implementação experimental, ainda não homologada integralmente. **Ambiente:** JavaScript ESM, Node.js 20+ (CI em Node 22) e navegadores modernos com BigInt e módulos ES.
 
 Este manual descreve a implementação disponível neste repositório. A [especificação Scripton](../../README.md) define a linguagem; o [Scripton Core](../../core/README.md) documenta seus algoritmos independentes de implementação. Scripton.js não é uma terceira especificação, nem um sintetizador, editor, conversor MIDI ou motor de partitura. Em caso de divergência, a especificação prevalece.
 
@@ -313,12 +313,14 @@ declarations.R, quando declarado, possui value (magnitude racional textual), sig
 | seconds, durationSeconds | number | Aproximações para apresentação |
 | step, length | RacionalTexto | Origem e duração em unidades MDUM |
 | path | string | Ramo de travessia, p.ex. '1.2'; não é identificador único de evento |
+| key | objeto ou null | Contexto K/k efetivo da ocorrência, inclusive pausa |
+| measure | RacionalTexto ou null | Comprimento nominal do compasso naquele contexto, em segundos |
 | instrument | string ou null | Designação U efetiva, null em pausa ou ausência |
 | instrumentSuppressed | boolean | Supressão explícita U no contexto |
 | intention, expression | string ou null | Descritores efetivos |
 | techniques | string[] | Identidades ou itens autorais de técnica |
 | techniqueCodes | string[] | Códigos efetivos em strings |
-| selectors | objeto | i/x explícitos/herdados, podendo conter zero ou 'implicit' |
+| selectors | objeto | i/x/u explícitos/herdados, podendo conter zero ou 'implicit' |
 | techSuppressed | boolean | Estado de supressão T na ocorrência |
 | sign | 1 ou -1 | Domínio temporal efetivo |
 | magnitude | string | Magnitude inteira positiva efetiva |
@@ -331,6 +333,7 @@ Evento tone pode conter várias alturas simultâneas; não confundir evento com 
 |---|---|---|
 | kind | transition | Tipo relacional atualmente emitido |
 | at, duration | RacionalTexto | Origem e duração nominal |
+| key, measure | objeto ou null; RacionalTexto ou null | Contexto métrico/tonal efetivo e comprimento nominal do compasso da relação |
 | instrument, instrumentSuppressed | string ou null; boolean | Designação e supressão no objeto relacional |
 | states | {at,duration,eventIndices:number[]}[] | Estados em ordem estrutural |
 | techniques, techniqueCodes | string[] | Qualificações efetivas da relação |
@@ -394,7 +397,7 @@ console.table(r.events.map(e => ({
 })));
 ```
 
-O aplicativo deve calcular paginação, anacruse, agrupamento, rolagem e sincronização. Scripton.js não implementa essas funções nem obriga que a composição termine no fechamento do compasso.
+Desde alpha.3, consulte `event.key` e `event.measure`, não somente os respectivos campos globais do resultado. `relation.key` e `relation.measure` fornecem o contexto do objeto relacional. Por exemplo, `K4c4;K3c4(4c4) 4d4` sob BPM120 4R4 resolve a primeira nota em 3/4 (compasso de 3/2 s) e a segunda em 4/4 (2 s); ambas duram 1/2 s. A aplicação não deve inferir automaticamente limites de barras a partir desses campos. O aplicativo deve calcular paginação, anacruse, agrupamento, rolagem e sincronização. Scripton.js não implementa essas funções nem obriga que a composição termine no fechamento do compasso.
 
 ### 5.4 Técnica, intenção e expressão (Capela/Caixa)
 
@@ -501,7 +504,7 @@ Cada arquivo numerado corresponde ao algoritmo do Core. A fachada não oculta a 
 |---|---|---|
 | 01 | 01-lexer.js | lex(source) → Token[] |
 | 02 | 02-parser.js | parse(source) → ParsedDocument |
-| 03 | 03-declarations.js | declarations(globals: Map) → {bpm,upm,ratio,r,defaultSign} |
+| 03 | 03-declarations.js | declarations(globals: Map) → {bpm,upm,ratio,r,defaultSign,key} |
 | 04 | 04-references.js | references(doc) → {identity,techIdentity}; verifica ciclos e índices |
 | 05 | 05-inheritance.js | inherit(node,env) → contexto local; resolveHeights(node,env) → {pitches,tones} |
 | 06 | 06-modifiers.js | modifiers(node,env) → contexto de qualificações |
@@ -550,7 +553,7 @@ console.log(g.mdum); // {n:1n,d:8n}
 console.log(g.events.map(e => e.length)); // ['1','1']
 ```
 
-env.bpm, env.upm e env.r são RacionalInterno ou null; env.ratio é o objeto de declaração R ou undefined; defaultSign é 1, -1 ou null. refs.identity(família, seletor) resolve I/X; refs.techIdentity(código) resolve técnica. Os eventos raw têm at/duration como RacionalInterno, e grid os converte em strings e acrescenta campos aproximados e posições de grade. relations já contém tempos textuais. grid precisa receber valores internos, não eventos já serializados.
+env.bpm, env.upm e env.r são RacionalInterno ou null; env.ratio é o objeto de declaração R ou undefined; defaultSign é 1, -1 ou null. refs.identity(família, seletor) resolve I/X/U; refs.techIdentity(código) resolve técnica. Os eventos raw têm at/duration como RacionalInterno, e grid os converte em strings e acrescenta campos aproximados e posições de grade. relations já contém tempos textuais. grid precisa receber valores internos, não eventos já serializados.
 
 ### 6.2 Contexto local e aritmética
 
@@ -631,5 +634,7 @@ npm test
 ### 8.3 Como relatar um problema
 
 Inclua a versão/commit, fonte mínima, função e opções, resultado observado, resultado esperado e regra pertinente da especificação. Distinga falha JavaScript, algoritmo Core, integração ou contradição normativa. Não altere o significado da composição para contornar uma falha de ferramenta.
+
+A suíte alpha.3 passou 29 testes locais, incluindo escopo K/k, preservação em expansão, normalizações e comparação, e U/u. A execução de intenções temporais e alterações objetivas locais de BPM continuam fora do perfil resolvido.
 
 O objetivo deste manual é permitir utilização e experimentação da biblioteca existente. Ele não transforma limitações de implementação em regras do Scripton.

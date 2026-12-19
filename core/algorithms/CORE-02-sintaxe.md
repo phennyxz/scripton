@@ -1,6 +1,6 @@
 # CORE-02 — Construção da árvore sintática
 
-Estado: primeira versão algorítmica, sujeita a revisão de conformidade; derivada da [especificação fixada](https://github.com/phennyxz/scripton/blob/aa7f5942d8aad83bec33ef5a0a28406b267f0b36/README.md). Não constitui gramática concorrente.
+Estado: primeira versão algorítmica, sujeita a revisão de conformidade; derivada da [especificação fixada](https://github.com/phennyxz/scripton/blob/aa34e36369906bcaa0641ba5c9d371bfec6834f5/README.md). Não constitui gramática concorrente.
 
 ## Contrato
 
@@ -65,3 +65,7 @@ Não tratar EBNF preliminar como gramática completa; consultar prosa. Se duas r
 ## Extensão U/u
 
 Aplicar a designação instrumental opcional da [especificação vigente](../../README.md#designação-instrumental-opcional--uu). Preservar seleção, ausência e supressão sem modificar alturas, tempos ou relações; metadados externos não são obrigatórios. Conservar U/u no contrato pertinente.
+
+## Revisão de contexto local — 19/12/2026
+
+Associar o descritor K/k local ao nó delimitado (campo `key`), preservando o tipo do delimitador. Uma declaração K/k isolada dentro de bloco não é válida.

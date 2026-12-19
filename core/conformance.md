@@ -20,3 +20,11 @@ Casos manuais de expectativa, ainda não homologados por implementação indepen
 Casos U/u: executar o corpus da especificação, verificar conservação nas transformações e distinguir ausência, seleção e supressão. Metadados são opcionais.
 
 Próximas verificações: execução manual cruzada por segundo leitor, comparação de implementações independentes, geração de árvores válidas recursivas, casos de fronteiras e seletores aglutinados, equivalência de relações agrupadas e testes de capacidade. Não alterar a especificação por falha de ferramenta. Uma alteração normativa exige conflito comprovado e exemplo mínimo.
+
+### Novos casos de contexto local
+
+- K/k aninhado: restauração imediata do superior; alturas e tempo idênticos.
+- Contextos independentes no paralelo, aplicação em S e repetição; pausas preservam métrica.
+- Conflito global e descritor local incompleto: rejeitar.
+- Expansão e normalização preservam contexto e instrumentação; diferença métrica ou tonal não é equivalência nominal observável.
+- Suíte local de Scripton Core alpha.2: 17/17; Scripton.js alpha.3: 29/29. Não é homologação integral.

@@ -26,3 +26,47 @@ test('U independente de I X T S e paralelo',()=>{const r=resolve('BPM120;4R4;U(b
 test('U diagnósticos e pausa',()=>{for(const s of ['U(a,b);u(4c4)','U(a);u2(4c4)','U(a);u1(4p)','U(a,b);u1 u2 (4c4)','U(a);U(b);4c4','U();4c4','u1(4c4)'])assert.equal(validate('BPM120;4R4;'+s).ok,false,s);assert.equal(resolve('BPM120;4R4;U(a);u1(4(c p d)4)').events[1].instrument,null);assert.equal(resolve('BPM120;4R4;u0(4c4)').events[0].instrumentSuppressed,true)});
 test('U transformação e comparação',()=>{const s='BPM120;4R-1;U(a,b);u1(4c4 u0(4d4) u2(8e4))';for(const f of [expandScripton,normalizeScripton])assert.equal(compare(s,f(s)).status,'equivalent');const n=normalize(s,{domain:'divisive'});assert.ok(n.ok);assert.equal(compare(s,n.source).status,'equivalent');assert.equal(compact(s),s);assert.equal(compare('BPM120;4R4;U(a);u1(4c4)','BPM120;4R4;U(b);u1(4c4)').status,'different');assert.equal(compare('BPM120;4R4;4c4','BPM120;4R4;u0(4c4)').status,'different')});
 test('U relação',()=>{const s='BPM120;4R4;U(a,b);u1 tS{4c4 u2(4d4)}';const r=resolve(s);assert.equal(r.relations[0].instrument,'a');assert.deepEqual(r.events.map(e=>e.instrument),['a','b']);assert.deepEqual(resolve(expandScripton(s)).relations,r.relations)});
+
+const KHEAD='BPM120;4R4;K4c4;';
+const context=e=>e.key?[e.key.mode,e.key.tonic,e.key.numerator,e.key.denominator,e.measure]:null;
+const C4=['major','c',4,4,'2'], C3=['major','c',3,4,'3/2'], A2=['minor','a',2,4,'1'];
+const observable=r=>({total:r.total,events:r.events.map(e=>[e.at,e.duration,e.tones,e.path,context(e),e.instrument,e.instrumentSuppressed,e.intention,e.expression,e.techniques]),relations:r.relations});
+test('K local: restauração imediata e alturas/tempo intactos',()=>{
+ const r=parseScripton(KHEAD+'K3c4(4c4 k2a4(4d4) 4e4) 4f4');
+ assert.deepEqual(r.events.map(context),[C3,A2,C3,C4]);
+ assert.deepEqual(r.events.map(e=>e.tones),[['c4'],['d4'],['e4'],['f4']]);
+ assert.deepEqual(r.events.map(e=>e.duration),Array(4).fill('1/2'));assert.equal(r.total,'2');assert.equal(r.measure,'2');
+});
+test('K local: declaração global antecipada, ausência global e figura ausente',()=>{
+ let r=parseScripton('BPM120;4R4;K3c4(4c4) 4d4 K4c4');assert.deepEqual(r.events.map(context),[C3,C4]);
+ r=parseScripton('BPM120;4R4;K3c4(4c4) 4d4');assert.equal(r.key,null);assert.deepEqual(r.events.map(context),[C3,null]);
+ r=parseScripton('BPM120;R4;K3c4(4p)');assert.equal(r.events[0].key.numerator,3);assert.equal(r.events[0].measure,null);
+});
+test('K local: paralelo, S antecipado, repetição e pausa',()=>{
+ const r=parseScripton(KHEAD+'[K3c4(s1)^2 k2a4(4e4)] 4f4 S(4p 4c4)');
+ assert.deepEqual(r.events.map(context),[C3,C3,C3,C3,A2,C4]);assert.deepEqual(r.events.map(e=>e.at),['0','1/2','1','3/2','0','2']);assert.equal(r.total,'5/2');
+});
+test('K local: qualificação relacional e independência de I/U',()=>{
+ const s=KHEAD+'I(accelerando);U(flauta);i1 u1 K3c4{4c4 k2a4(4d4)} 4e4';
+ const r=parseScripton(s);assert.deepEqual(r.events.map(context),[C3,A2,C4]);assert.deepEqual(context(r.relations[0]),C3);assert.deepEqual(r.events.map(e=>e.instrument),['flauta','flauta',null]);assert.deepEqual(r.events.map(e=>e.intention),['accelerando','accelerando',null]);assert.equal(r.total,'3/2');
+});
+test('K local: expansão e normalização preservam contextos e relações',()=>{
+ const s=KHEAD+'U(flauta,caixa);S(4p 4c4);[u1 K3c4(s1)^2 k2a4(u2(4e4))] K3c4{4c4 k2a4(4d4)} 4g4';
+ const r=parseScripton(s);
+ for(const f of [expandScripton,normalizeScripton])assert.deepEqual(observable(parseScripton(f(s))),observable(r),f(s));
+});
+test('K local: conflitos globais, fronteira e forma incompleta',()=>{
+ for(const s of ['K3c4 4c4','(K3c4 4c4)','K0c4(4c4)','K3c0(4c4)','K3c4()','K3c4(4c4','K:3c4(4c4)','K3c4;4c4','K3/4(4c4)'])assert.throws(()=>parseScripton(KHEAD+s),s);
+ assert.equal(parseScripton('BPM120;4R4;K3c4 (4c4)').events[0].key.numerator,3);
+});
+test('U: antecipação, supressão, escopos e diagnósticos no núcleo',()=>{
+ const r=parseScripton(KHEAD+'u1(4c4 u0(4p 4d4 u2(4e4)) 4f4) U(flauta,caixa)');
+ assert.deepEqual(r.events.map(e=>e.instrument),['flauta',null,null,'caixa','flauta']);assert.deepEqual(r.events.map(e=>e.instrumentSuppressed),[false,true,true,false,false]);
+ for(const f of [expandScripton,normalizeScripton])assert.deepEqual(observable(parseScripton(f(r.source))),observable(r));
+ for(const s of ['U(flauta,caixa);u(4c4)','U(flauta);u2(4c4)','U(flauta);u1(4p)','U(flauta,caixa);u1 u2 (4c4)','U();4c4','u1(4c4)'])assert.throws(()=>parseScripton(KHEAD+s),s);
+});
+test('K local: normalização divisiva, comparação e compactação conservadora',()=>{
+ const s=KHEAD+'K3c4(4c4 4d4) 4e4';const n=normalize(s,{domain:'divisive'});assert.ok(n.ok);assert.equal(compare(s,n.source).status,'equivalent');
+ assert.equal(compare(s,KHEAD+'4c4 4d4 4e4').status,'different');
+ assert.equal(compare(s,compact(s)).status,'equivalent');assert.equal(compact(s),s);
+});

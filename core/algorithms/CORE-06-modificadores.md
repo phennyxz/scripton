@@ -1,6 +1,6 @@
 # CORE-06 — Resolução dos modificadores
 
-Estado: primeira versão algorítmica, sujeita a revisão de conformidade; derivada da [especificação fixada](https://github.com/phennyxz/scripton/blob/aa7f5942d8aad83bec33ef5a0a28406b267f0b36/README.md). Não constitui gramática concorrente.
+Estado: primeira versão algorítmica, sujeita a revisão de conformidade; derivada da [especificação fixada](https://github.com/phennyxz/scripton/blob/aa34e36369906bcaa0641ba5c9d371bfec6834f5/README.md). Não constitui gramática concorrente.
 
 ## Contrato
 
@@ -55,3 +55,7 @@ Ausência ≠ supressão; não presumir compatibilidade instrumental, curva, pre
 ## Extensão U/u
 
 Aplicar a designação instrumental opcional da [especificação vigente](../../README.md#designação-instrumental-opcional--uu). Preservar seleção, ausência e supressão sem modificar alturas, tempos ou relações; metadados externos não são obrigatórios. Conservar U/u no contrato pertinente.
+
+## Revisão de contexto local — 19/12/2026
+
+Intenções autorais de condução temporal (accelerando, ritardando, rallentando, rubato, a tempo) são qualificações I/i; não alteram os valores nominais nem definem uma curva ou política de sincronização. Alterações objetivas locais de BPM/UPM/R ainda não estão especificadas.

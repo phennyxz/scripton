@@ -1,6 +1,6 @@
 # CORE-11 — Adensamento verificável
 
-Estado: primeira versão algorítmica, sujeita a revisão de conformidade; derivada da [especificação fixada](https://github.com/phennyxz/scripton/blob/aa7f5942d8aad83bec33ef5a0a28406b267f0b36/README.md). Não constitui gramática concorrente.
+Estado: primeira versão algorítmica, sujeita a revisão de conformidade; derivada da [especificação fixada](https://github.com/phennyxz/scripton/blob/aa34e36369906bcaa0641ba5c9d371bfec6834f5/README.md). Não constitui gramática concorrente.
 
 ## Contrato
 
@@ -50,3 +50,7 @@ O pseudocódigo detalha a recursão e os diagnósticos; o diagrama resume o flux
 ## Critérios de conformidade
 
 Não confundir redução textual com compressão binária ótima; custo pode ser caracteres ou bytes declarados; empates não exigem escolha normativa.
+
+## Revisão de contexto local — 19/12/2026
+
+Não fundir trechos atravessando fronteiras K/k sem demonstração de equivalência dos contextos e relações; a política inicial pode deixar tais fontes intactas.

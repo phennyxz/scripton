@@ -21,6 +21,7 @@ export function serialize(r, mode='explicit', divisors=[]){
    if(n.kind==="ref")v=emit(r.definitions[n.index-1],e);
    else if(n.kind==="seq"||n.kind==="par"||n.kind==="relation")v=(n.kind==="seq"?"(":n.kind==="par"?"[":"{")+n.children.map(c=>emit(c,e)).join(" ")+(n.kind==="seq"?")":n.kind==="par"?"]":"}");
    else {const event=r.events[cursor++];const duration=normalized?"+"+event.length:negative?"-"+divisors[cursor-1]:(e.sign<0?"-":"+")+e.magnitude;v=duration+(n.kind==="pause"?"p":n.groups.map(p=>p.tones+(p.octave??e.octave)).join(""));}
+   if(n.key)v=(n.key.mode==="major"?"K":"k")+n.key.numerator+n.key.tonic+n.key.denominator+v;
    if(tech)v=tech+(v.startsWith("(")||v.startsWith("[")||v.startsWith("{")?v:"("+v+")");
    if(mods.length)v=mods.join(" ")+" "+v;
    output.push(v);

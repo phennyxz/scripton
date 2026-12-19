@@ -7,8 +7,8 @@
 - Documento: declarações externas, expressões em ordem, fonte, versão normativa.
 - Nó: tipo (evento tonal, pausa, sucessão, paralelo, relação, referência, repetição), atributos explicitados, qualificadores, filhos/target, origem. Repetição pode ser nó envolvente ou atributo equivalente. Ausente é distinto de zero.
 - Ambiente global: B, P, magnitude de R, domínio, figura racional, tonalidade/métrica e listas I/X/T/U/S; cada atributo tem origem e estado de resolução.
-- Contexto local: domínio, magnitude, oitava, seleções I/X/U, qualificações T, estados de supressão; copiar por escopo ou usar estrutura persistente equivalente.
-- Ocorrência: identidade do nó e caminho de invocação/repetição, alturas simbólicas, duração e origem nominais, qualificações, designação instrumental opcional e proveniência.
+- Contexto local: domínio, magnitude, oitava, métrica e tonalidade efetivas (K/k), seleções I/X/U, qualificações T, estados de supressão; copiar por escopo ou usar estrutura persistente equivalente.
+- Ocorrência: identidade do nó e caminho de invocação/repetição, alturas simbólicas, duração e origem nominais, contexto métrico/tonal efetivo, comprimento nominal de compasso quando dedutível, qualificações, designação instrumental opcional e proveniência.
 - Relação: identidade do objeto relacional, estados ordenados e suas ocorrências, qualificações; ligações entre estados dedutíveis, sem inventar pareamento de vozes.
 - Racional: par de inteiros (p,q), q positivo, reduzido por MDC; comparações por multiplicação cruzada, aritmética exata. Não impor tamanho máximo normativo.
 - Diagnóstico: classe, módulo, intervalo, caminho e explicação; INVALIDO (violação normativa comprovada), INDETERMINADO (semântica ou dado necessário não determinado), CAPACIDADE (limitação de implementação), REALIZACAO (incompatibilidade ou lacuna do executor), e aviso informativo. Um dado obrigatório ausente pode constituir invalidade conforme a regra específica; não confundir lacuna normativa com falta autoral.

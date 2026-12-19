@@ -7,5 +7,5 @@ export function declarations(globals){
   if(!r&&bpm&&upm)r=div(upm,bpm);
   const defaultSign=ratio?ratio.sign:upm&&!bpm?1:bpm&&!upm?-1:null;
 
- return {bpm,upm,ratio,r,defaultSign};
+ return {bpm,upm,ratio,r,defaultSign,key:globals.get("K")??null};
 }

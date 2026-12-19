@@ -1,6 +1,6 @@
 import {fail} from './rational.js';
 export function inherit(n,env){
- return {...env,sign:n.sign??env.sign,magnitude:n.magnitude??env.magnitude,octave:n.octave??env.octave};
+ return {...env,sign:n.sign??env.sign,magnitude:n.magnitude??env.magnitude,octave:n.octave??env.octave,key:n.key??env.key??null};
 }
 export function resolveHeights(n,e){
  const pitches=[],tones=[];

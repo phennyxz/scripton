@@ -1,6 +1,6 @@
 # CORE-01 — Reconhecimento léxico
 
-Estado: primeira versão algorítmica, sujeita a revisão de conformidade; derivada da [especificação fixada](https://github.com/phennyxz/scripton/blob/aa7f5942d8aad83bec33ef5a0a28406b267f0b36/README.md). Não constitui gramática concorrente.
+Estado: primeira versão algorítmica, sujeita a revisão de conformidade; derivada da [especificação fixada](https://github.com/phennyxz/scripton/blob/aa34e36369906bcaa0641ba5c9d371bfec6834f5/README.md). Não constitui gramática concorrente.
 
 ## Contrato
 
@@ -56,3 +56,7 @@ O pseudocódigo detalha a recursão e os diagnósticos; o diagrama resume o flux
 ## Critérios de conformidade
 
 Não transformar e8d em duas notas; não aceitar ponto de aumento no prefixo de R; não remover texto bruto válido de descritores.
+
+## Revisão de contexto local — 19/12/2026
+
+Reconhecer K/k completo contíguo a `(`, `[` ou `{` como prefixo local; forma global separada por espaço, terminador ou fim da fonte. Não consumir o objeto local durante a coleta global.
