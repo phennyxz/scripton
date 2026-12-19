@@ -2,7 +2,7 @@
 """Strict, explicit score-partwise MusicXML importer; no third-party dependencies."""
 import argparse
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from fractions import Fraction as F
 from math import lcm, gcd
 from pathlib import Path
@@ -62,6 +62,7 @@ class Event:
     staccato: bool
     staff: str
     voice: str
+    ties: tuple = ()
 
 @dataclass
 class Measure:
@@ -80,7 +81,7 @@ def convert(path, bpm_override=None, assume_mode=None):
         node.tag = node.tag.split('}')[-1]
     require(root.tag == "score-partwise", "somente score-partwise XML não compactado")
     warnings = set()
-    for tag in ("ending", "tie", "tied", "grace", "transpose", "unpitched", "senza-misura", "measure-repeat", "cue"):
+    for tag in ("ending", "grace", "transpose", "unpitched", "senza-misura", "measure-repeat", "cue"):
         require(root.find(".//"+tag) is None, f"{tag}: fora do perfil de conversão; não constitui incapacidade do Scripton")
     for n in root.findall(".//sound"):
         require(not any(k in n.attrib for k in ("dacapo","dalsegno","tocoda","fine","segno","coda","forward-repeat")), "navegação musical não suportada")
@@ -173,6 +174,11 @@ def convert(path, bpm_override=None, assume_mode=None):
                     require(not chord or tone is not None,"pausa em chord")
                     e=Event(at,d,tone,child.find("./notations/articulations/staccato") is not None,staff,voice)
                     require(not e.staccato or tone is not None,"staccato em pausa")
+                    tie_nodes=child.findall("tie") or child.findall("./notations/tied")
+                    types=set(t.get("type") for t in tie_nodes)
+                    require(types <= {"start","stop"}, "tipo de tie fora do perfil")
+                    require(not types or (tone is not None and not e.staccato), "tie em pausa ou com staccato não suportado")
+                    e.ties=tuple(sorted(types))
                     events.append(e);end=max(end,at+d,cursor);last=e
                 elif tag=="barline":
                     mark=child.find("repeat")
@@ -248,17 +254,52 @@ def convert(path, bpm_override=None, assume_mode=None):
         else: block="["+" ".join("("+ " ".join(v)+")" for _,v in branches)+"]"
         if m.key and m.key!=global_key: block=m.key+block
         return block
+    def resolve_ties(ms):
+        performed=[replace(ms[i],events=[replace(e) for e in ms[i].events]) for i in order]
+        pending={}; sustained=[]; at=F(0)
+        for m in performed:
+            for e in sorted(m.events,key=lambda e:e.at):
+                if not e.ties: continue
+                k=(e.staff,e.voice,e.tone)
+                if "stop" in e.ties:
+                    require(k in pending,"tie sem início na ordem executada")
+                    origin, length, key = pending[k]
+                    require(origin+length==at+e.at,"tie não contíguo")
+                    require(key==m.key,"tie atravessando mudança de contexto tonal/métrico fora do perfil")
+                    length+=e.length
+                else:
+                    require(k not in pending,"tie inicial duplicado")
+                    origin,length,key=at+e.at,e.length,m.key
+                if "start" in e.ties:pending[k]=(origin,length,key)
+                else:
+                    pending.pop(k,None)
+                    sustained.append((origin,length,key,e.tone,e.staff,e.voice))
+                e.tone=None;e.ties=()
+            at+=m.length
+        require(not pending,"tie sem fechamento na ordem executada")
+        return performed,sustained,at
     part_strings=[]; expected=[]; measures_report=[]
     for pid,ms in parts:
-        seq="("+"\n  "+"\n  ".join(emit_measure(ms[i]) for i in order)+"\n)"
+        performed,sustained,total=resolve_ties(ms)
+        seq="("+"\n  "+"\n  ".join(emit_measure(m) for m in performed)+"\n)"
+        if sustained:
+            lanes=[seq]
+            for origin,length,key,tone,staff,voice in sustained:
+                token=units(length)+tone
+                if key and key!=global_key:token=key+"("+token+")"
+                lanes.append("("+" ".join(([units(origin)+"p"] if origin else [])+[token]+([units(total-origin-length)+"p"] if total>origin+length else []))+")")
+            seq="["+" ".join(lanes)+"]"
+            warnings.add("ties consolidados em ataques únicos; fronteiras gráficas mantidas no relatório")
         name=names.get(pid)
-        if name and any(e.tone for m in ms for e in m.events): seq="u"+str(instruments.index(name)+1)+seq
+        if name and (sustained or any(e.tone for m in performed for e in m.events)): seq="u"+str(instruments.index(name)+1)+seq
         part_strings.append(seq);at=F(0)
-        for occurrence,i in enumerate(order):
-            m=ms[i];measures_report.append({"part":pid,"occurrence":occurrence+1,"written_measure":m.number,"at_quarters":str(at),"duration_quarters":str(m.length),"key":m.key})
+        for occurrence,m in enumerate(performed):
+            measures_report.append({"part":pid,"occurrence":occurrence+1,"written_measure":m.number,"at_quarters":str(at),"duration_quarters":str(m.length),"key":m.key})
             for e in m.events:
                 if e.tone:expected.append({"tone":e.tone,"at":str((at+e.at)*60/bpm),"duration":str(e.length*60/bpm),"key":m.key,"instrument":name,"techniques":["staccato"] if e.staccato else [],"part":pid,"staff":e.staff,"voice":e.voice})
             at+=m.length
+        for origin,length,key,tone,staff,voice in sustained:
+            expected.append({"tone":tone,"at":str(origin*60/bpm),"duration":str(length*60/bpm),"key":key,"instrument":name,"techniques":[],"part":pid,"staff":staff,"voice":voice})
     header=f"BPM{bpm};4R{grid};"+(global_key+";" if global_key else "")+("U("+",".join(instruments)+");" if instruments else "")
     source=header+"\n"+(part_strings[0] if len(part_strings)==1 else "[\n"+"\n".join(part_strings)+"\n]")+"\n"
     report={"profile":"explicit-nominal","bpm":str(bpm),"grid_per_quarter":grid,"written_measures":len(lengths),"performed_measures":len(order),"notes":len(expected),"duration":str(sum((lengths[i] for i in order),F(0))*60/bpm),"warnings":sorted(warnings),"measures":measures_report,"expected_notes":expected}
