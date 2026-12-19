@@ -1,0 +1,167 @@
+{
+  "run": 50545829306,
+  "revision": "56fe277454d1c26278b5755f34e9e949978b4b6e",
+  "scope": "Development regression, not confirmatory campaign",
+  "rows": [
+    {
+      "name": "C-beethoven",
+      "source": "musetrainer/library/9128876f6164d96997c877a2be843349a32bdabb/scores/Fur_Elise.mxl",
+      "previous": "grace refusal",
+      "sha256": "6e08c8dfd297eb67531fd3ea884167b8bb1d4320f3f4c81f643a1e64769c9307",
+      "inventory": {
+        "grace_count": 3,
+        "types": {
+          "16th": 2,
+          "eighth": 1
+        },
+        "attribute_names": {
+          "slash": 3
+        },
+        "dots": 0,
+        "tuplets": 0,
+        "chord": 0,
+        "tie": 0
+      },
+      "diagnostics": "Conversão recusada: ending sobreposto ou numeração fora do perfil\n",
+      "status": "REFUSED"
+    },
+    {
+      "name": "C-mozart",
+      "source": "musetrainer/library/9128876f6164d96997c877a2be843349a32bdabb/scores/Piano_Sonata_No._11_K._331_3rd_Movement_Rondo_alla_Turca.mxl",
+      "previous": "grace refusal",
+      "sha256": "7df77c50b638a9cee428fe9302c27262581afca1a82ba0456066a9d9b15b10a5",
+      "inventory": {
+        "grace_count": 189,
+        "types": {
+          "16th": 171,
+          "eighth": 18
+        },
+        "attribute_names": {
+          "slash": 24
+        },
+        "dots": 0,
+        "tuplets": 0,
+        "chord": 0,
+        "tie": 0
+      },
+      "diagnostics": "Conversão recusada: cue: fora do perfil de conversão; não constitui incapacidade do Scripton\n",
+      "status": "REFUSED"
+    },
+    {
+      "name": "C-chopin",
+      "source": "musetrainer/library/9128876f6164d96997c877a2be843349a32bdabb/scores/Chopin_-_Nocturne_Op_9_No_2_E_Flat_Major.mxl",
+      "previous": "grace refusal",
+      "sha256": "bf6b258690f41f63ec67c0c4a3b64563ae3d1776e369b2253735673f368ad1a8",
+      "inventory": {
+        "grace_count": 15,
+        "types": {
+          "16th": 11,
+          "eighth": 4
+        },
+        "attribute_names": {
+          "slash": 2
+        },
+        "dots": 0,
+        "tuplets": 0,
+        "chord": 0,
+        "tie": 0
+      },
+      "diagnostics": "Conversão recusada: grade acima do limite do conversor\n",
+      "status": "REFUSED"
+    },
+    {
+      "name": "C-haydn",
+      "source": "OpenScore/StringQuartets/2614b0b2958dd1ce3f52e172a43e5f4d0e29570f/scores/Haydn,_Joseph/String_Quartet_in_C_major,_Hob.III19,_Op.9_No.1/sq9961690.mxl",
+      "previous": "grace refusal",
+      "sha256": "f54d537385f732c1b007d0363d7039f6eac24e7f25a162854367720411b15563",
+      "inventory": {
+        "grace_count": 62,
+        "types": {
+          "32nd": 14,
+          "eighth": 21,
+          "16th": 25,
+          "quarter": 2
+        },
+        "attribute_names": {
+          "slash": 14
+        },
+        "dots": 0,
+        "tuplets": 0,
+        "chord": 0,
+        "tie": 0
+      },
+      "diagnostics": "Conversão recusada: navegação musical não suportada\n",
+      "status": "REFUSED"
+    },
+    {
+      "name": "D02",
+      "source": "fosfrancesco/asap-dataset/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Mozart/Piano_Sonatas/12-3/xml_score.musicxml",
+      "previous": "grace refusal",
+      "sha256": "2b7906b78714012b7bb7d7dfa00f0c650733781b39bb22d2e0cfe647a32fea2b",
+      "inventory": {
+        "grace_count": 17,
+        "types": {
+          "16th": 16,
+          "eighth": 1
+        },
+        "attribute_names": {},
+        "dots": 0,
+        "tuplets": 0,
+        "chord": 0,
+        "tie": 1
+      },
+      "diagnostics": "Conversão recusada: grace requer nota doadora seguinte da mesma voz sem tie\n",
+      "status": "REFUSED"
+    },
+    {
+      "name": "D03",
+      "source": "fosfrancesco/asap-dataset/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Beethoven/Piano_Sonatas/21-2/xml_score.musicxml",
+      "previous": "grace refusal",
+      "sha256": "54a6e6516bdae2b022c4e6f7a71de7fc0316fe96668c6f9aa1920148e4d8ebb1",
+      "inventory": {
+        "grace_count": 3,
+        "types": {
+          "64th": 2,
+          "16th": 1
+        },
+        "attribute_names": {},
+        "dots": 0,
+        "tuplets": 0,
+        "chord": 0,
+        "tie": 0
+      },
+      "diagnostics": "Conversão recusada: acorde doador de grace fora do perfil\n",
+      "status": "REFUSED"
+    },
+    {
+      "name": "D04",
+      "source": "fosfrancesco/asap-dataset/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Chopin/Etudes_op_25/5/xml_score.musicxml",
+      "previous": "grace refusal",
+      "sha256": "b843aa6153cf604ab41280ed81d0f34448bf1310d4cbc6deea8282ebc25f3bea",
+      "inventory": {
+        "grace_count": 77,
+        "types": {
+          "eighth": 61,
+          "16th": 16
+        },
+        "attribute_names": {
+          "slash": 61
+        },
+        "dots": 0,
+        "tuplets": 0,
+        "chord": 20,
+        "tie": 0
+      },
+      "diagnostics": "Conversão recusada: cue: fora do perfil de conversão; não constitui incapacidade do Scripton\n",
+      "status": "REFUSED"
+    }
+  ],
+  "summary": {
+    "converted": 0,
+    "refused": 7,
+    "grace_count": 366,
+    "with_graphical_type": 366,
+    "with_explicit_grace_timing_attributes": 0
+  },
+  "limitations": "First refusal only; no full score resolution, no independent semantic or acoustic validation."
+}
