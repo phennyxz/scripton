@@ -18,7 +18,7 @@ COMPARAR(A,B,perfil):
   comparar propriedades determináveis pertinentes ao perfil:
     alturas e multiplicidade conhecida; pausas; origens e durações exatas
     sucessões, simultaneidade, ocorrências e relações dirigidas
-    qualificações, parâmetros, escopos e supressões pertinentes
+    qualificações, parâmetros, designações U, escopos e supressões pertinentes
     BPM, figura e métrica quando exigida conservação desses metadados
   se diferença comprovada: retornar DIFERENTE com contraexemplo
   se propriedade necessária indeterminada ou transformação não demonstrada:
@@ -50,3 +50,7 @@ BPM120;4R-1;4e4 8d4 e BPM120;4R8;2e4 1d4 → equivalentes no nominal. 4c4 e 1c4^
 ## Critérios de conformidade
 
 Não declarar equivalência de relações por comparação de listas achatadas; preservar proveniência separadamente.
+
+## Extensão U/u
+
+Aplicar a designação instrumental opcional da [especificação vigente](../../README.md#designação-instrumental-opcional--uu). Preservar seleção, ausência e supressão sem modificar alturas, tempos ou relações; metadados externos não são obrigatórios. Conservar U/u no contrato pertinente.

@@ -54,3 +54,7 @@ BPM120;4R-1;tS{4e4 4g4} 4a4 → 0, 1/8, 1/4 s; total 3/8 s. {[4c4 8e4] 4g4} → 
 ## Critérios de conformidade
 
 Posição nominal não é ataque acústico; não inventar frequência em Hz ou curva; expansão de repetições pode ser simbólica, sem truncamento.
+
+## Extensão U/u
+
+Aplicar a designação instrumental opcional da [especificação vigente](../../README.md#designação-instrumental-opcional--uu). Preservar seleção, ausência e supressão sem modificar alturas, tempos ou relações; metadados externos não são obrigatórios. Emitir designação efetiva nas ocorrências tonais e objetos relacionais; pausas não acionam instrumento.

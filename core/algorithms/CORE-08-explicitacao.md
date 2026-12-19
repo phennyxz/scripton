@@ -24,7 +24,7 @@ EXPLICITAR(nó):
     expandir alvo no contexto da ocorrência se a substituição for comprovadamente segura
     senão preservar referência e declaração necessária
   se repetição: preservar operador ou expandir somente se conservar ocorrências e relações
-  preservar qualificadores de escopo e supressões no objeto correspondente
+  preservar qualificadores I/X/T/U de escopo e supressões no objeto correspondente
   preservar declarações necessárias; serializar figura racional reduzida
   reprocessar texto e verificar CORE-12; se não comprovado, conservar fonte/estrutura
   retornar texto, proveniência e eventuais limitações
@@ -51,3 +51,7 @@ BPM120;4R-1;ts(4(e f 8(d a))4) → BPM120;4R-1;ts(-4e4 -4f4 (-8d4 -8a4)). Agrupa
 ## Critérios de conformidade
 
 Não distribuir automaticamente técnica relacional para notas; não trocar {} por (); não descartar S se ainda necessário.
+
+## Extensão U/u
+
+Aplicar a designação instrumental opcional da [especificação vigente](../../README.md#designação-instrumental-opcional--uu). Preservar seleção, ausência e supressão sem modificar alturas, tempos ou relações; metadados externos não são obrigatórios. Conservar U/u no contrato pertinente.

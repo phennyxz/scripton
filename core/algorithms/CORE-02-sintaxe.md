@@ -21,7 +21,7 @@ PARSE_DOCUMENTO(tokens):
   retornar documento
 
 PARSE_EXPRESSAO(contexto):
-  reconhecer prefixos I/X/T conforme suas produções e escopos
+  reconhecer prefixos I/X/T/U conforme suas produções e escopos
   reconhecer temporizador e/ou sinal local conforme contexto
   se abre delimitador: ler filhos recursivamente até fecho correspondente
     classificar () como sucessão, [] como paralelo, {} como relação
@@ -35,7 +35,7 @@ PARSE_EXPRESSAO(contexto):
 PARSE_LISTA(família):
   exigir parênteses externos
   dividir por vírgula somente na profundidade externa da lista
-  para cada item: usar expressão/lista musical em S; descritor em I/X;
+  para cada item: usar expressão/lista musical em S; descritor em I/X/U;
     identidade e parâmetros em T
   rejeitar itens vazios e fechamento incompatível
 ```
@@ -61,3 +61,7 @@ S(4(e f)4 8(d a)4,4c5) tem dois itens, o primeiro com dois blocos. tS{4e4 4g4}^2
 ## Critérios de conformidade
 
 Não tratar EBNF preliminar como gramática completa; consultar prosa. Se duas regras não decidirem a leitura, preservar fonte e emitir lacuna, não escolher arbitrariamente.
+
+## Extensão U/u
+
+Aplicar a designação instrumental opcional da [especificação vigente](../../README.md#designação-instrumental-opcional--uu). Preservar seleção, ausência e supressão sem modificar alturas, tempos ou relações; metadados externos não são obrigatórios. Conservar U/u no contrato pertinente.

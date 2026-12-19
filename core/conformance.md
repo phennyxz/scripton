@@ -17,4 +17,6 @@ Casos manuais de expectativa, ainda não homologados por implementação indepen
 | C11 | 03 | 4.R4: prefixo de figura inválido; 3/8R4 válido |
 | C12 | 07 | BPM120 R4 9007199254740993c-1: duração 9007199254740993/8 s ou diagnóstico de capacidade |
 
+Casos U/u: executar o corpus da especificação, verificar conservação nas transformações e distinguir ausência, seleção e supressão. Metadados são opcionais.
+
 Próximas verificações: execução manual cruzada por segundo leitor, comparação de implementações independentes, geração de árvores válidas recursivas, casos de fronteiras e seletores aglutinados, equivalência de relações agrupadas e testes de capacidade. Não alterar a especificação por falha de ferramenta. Uma alteração normativa exige conflito comprovado e exemplo mínimo.

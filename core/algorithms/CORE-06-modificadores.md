@@ -4,9 +4,9 @@ Estado: primeira versão algorítmica, sujeita a revisão de conformidade; deriv
 
 ## Contrato
 
-- Entrada: Árvore vinculada, contexto de I/X/T e catálogo.
+- Entrada: Árvore vinculada, contexto de I/X/T/U e catálogo.
 - Saída: Escopos, qualificações efetivas, supressões e relações preservados.
-- Invariante: I/X substituem por família; T acumula; zero interrompe somente a própria família.
+- Invariante: I/X/U substituem por família; T acumula; zero interrompe somente a própria família.
 - Dependências e convenções: [contratos comuns](../contracts.md).
 
 ## Pseudocódigo
@@ -15,7 +15,7 @@ Estado: primeira versão algorítmica, sujeita a revisão de conformidade; deriv
 MODIFICAR(nó, contexto):
   local ← cópia do contexto
   resolver seletores locais pelas ligações CORE-04
-  para família I e X:
+  para família I, X e U:
     se seletores locais contraditórios: ERRO
     se seleção positiva: substituir seleção efetiva
     se zero: marcar SUPRIMIDO
@@ -51,3 +51,7 @@ ts(4c4 t0(4d4 tv(4e4)) 4f4) → staccato, supressão, vibrato, staccato. ix0 sup
 ## Critérios de conformidade
 
 Ausência ≠ supressão; não presumir compatibilidade instrumental, curva, precedência acústica ou regra de relações cruzando supressão.
+
+## Extensão U/u
+
+Aplicar a designação instrumental opcional da [especificação vigente](../../README.md#designação-instrumental-opcional--uu). Preservar seleção, ausência e supressão sem modificar alturas, tempos ou relações; metadados externos não são obrigatórios. Conservar U/u no contrato pertinente.
