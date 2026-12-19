@@ -9,6 +9,7 @@ from collections import Counter
 import music21 as m
 import mido
 import numpy as np
+import verovio, base64, os, shutil
 
 OUT=pathlib.Path('audio-results');OUT.mkdir(exist_ok=True)
 SF='/usr/share/sounds/sf2/FluidR3_GM.sf2'
@@ -85,6 +86,25 @@ def check(name,xml,mode,bpm):
   js="""import fs from 'node:fs';import {resolve} from './implementations/javascript/src/index.js';const r=resolve(fs.readFileSync(process.argv[1],'utf8'));console.log(JSON.stringify(r.events.flatMap(e=>e.pitches.map(p=>[p,e.at,e.duration]))));"""
   b=[(pitch,Fraction(at),Fraction(d)) for pitch,at,d in json.loads(run(['node','--input-type=module','-e',js,str(s)]).stdout)]
   row['scripton_notes']=len(b)
+  external={'music21':a}
+  row['external_engines']={}
+  for engine in ('musescore','verovio'):
+   try:
+    raw_other=p/(engine+'-original.mid')
+    if engine=='musescore':
+     exe=shutil.which('musescore3') or shutil.which('mscore3') or shutil.which('musescore')
+     if not exe:raise RuntimeError('MuseScore executable not found')
+     run(['xvfb-run','-a',exe,'-o',str(raw_other),str(x)])
+    else:
+     tk=verovio.toolkit()
+     tk.setOptions({'inputFrom':'musicxml'})
+     if not tk.loadData(xml.decode('utf-8')):raise RuntimeError('Verovio import failed')
+     raw_other.write_bytes(base64.b64decode(tk.renderToMIDI()))
+    events=midi_events(raw_other);external[engine]=events
+    normalized_midi(events,p/(engine+'.mid'));render(p/(engine+'.mid'),p/(engine+'.wav'))
+    row['external_engines'][engine]={'status':'rendered','notes':len(events)}
+   except Exception as e:
+    row['external_engines'][engine]={'status':'error','reason':str(e),'stderr':str(getattr(e,'stderr',''))[-1000:]}
   # Nominal comparison: Music21 MIDI has its own tick quantization and articulation policy.
   quant=lambda z:Counter((p,round(a*4800),round((a+d)*4800)) for p,a,d in z)
   qa,qb=quant(a),quant(b)
@@ -112,6 +132,24 @@ def check(name,xml,mode,bpm):
    print('DIVERGENCES '+json.dumps({k:row[k] for k in ['reference_only_events','scripton_only_events','tempo_map','written_pitch_context','source_measures']}),flush=True)
   normalized_midi(b,p/'scripton.mid');render(p/'scripton.mid',p/'scripton.wav')
   row.update(status='compared',**compare_audio(p/'reference.wav',p/'scripton.wav'))
+  qs={engine:quant(events) for engine,events in external.items()}
+  for engine,q in qs.items():
+   row['external_engines'].setdefault(engine,{})
+   row['external_engines'][engine].update(notes=sum(q.values()),matched=sum((q&qb).values()),only_reference=sum((q-qb).values()),only_scripton=sum((qb-q).values()))
+   if engine!='music21':
+    wav=p/(engine+'.wav')
+    if wav.exists():row['external_engines'][engine]['audio']=compare_audio(wav,p/'scripton.wav')
+  row['pairwise']={}
+  for e,q in qs.items():
+   for f,r in qs.items():
+    if e<f:row['pairwise'][e+' vs '+f]={'matched':sum((q&r).values()),'only_a':sum((q-r).values()),'only_b':sum((r-q).values())}
+  if len(qs)==3:
+   # Median multiplicity per exact event is a majority vote, not mean pitch/time.
+   keys=set().union(*(set(q) for q in qs.values()))
+   consensus=Counter({k:sorted(q[k] for q in qs.values())[1] for k in keys})
+   consensus=+consensus
+   row['consensus']={'notes':sum(consensus.values()),'matched_scripton':sum((consensus&qb).values()),'only_consensus':sum((consensus-qb).values()),'only_scripton':sum((qb-consensus).values()),'unanimous':sum(min(q[k] for q in qs.values()) for k in keys)}
+  print('CROSSCHECK '+json.dumps({k:row[k] for k in ('name','external_engines','pairwise','consensus') if k in row}),flush=True)
  except Exception as e:row.update(status='error',reason=str(e),stderr=getattr(e,'stderr',''))
  finally:
   x.unlink(missing_ok=True)
