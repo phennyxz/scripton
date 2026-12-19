@@ -71,3 +71,18 @@ test('MusicXML: casas/aninhamento são recusados explicitamente',()=>{
  assert.match(run(xml(m(attrs()+tempo+n('C',4,2)+'<barline><ending number="1" type="start"/></barline>')),[],true),/ending/);
  assert.match(run(xml(m(attrs()+tempo+start+n('C',4,2))+m(start+n('D',4,2)+end,2)),[],true),/aninhadas/);
 });
+
+test('tie entre compassos: ataque único e duração integral',()=>{
+ const {r,details}=run(xml(m(attrs()+tempo+n('C',4,2,'<tie type="start"/>'))+m(n('C',4,2,'<tie type="stop"/>'),2)));
+ assert.equal(details.notes,1);assert.equal(r.total,'2');
+ assert.deepEqual(r.events.filter(e=>e.tones.length).map(e=>[e.tones,e.at,e.duration]),[[['c4'],'0','2']]);
+});
+test('casas convencionais: corpo, primeira, corpo, segunda',()=>{
+ const e1='<barline location="left"><ending number="1" type="start"/></barline>';
+ const e2='<barline location="left"><ending number="2" type="start"/></barline>';
+ const close1='<barline location="right"><ending number="1" type="stop"/><repeat direction="backward"/></barline>';
+ const close2='<barline location="right"><ending number="2" type="discontinue"/></barline>';
+ const {r,details}=run(xml(m(attrs()+tempo+start+n('C',4,2))+m(e1+n('D',4,2)+close1,2)+m(e2+n('E',4,2)+close2,3)));
+ assert.equal(r.total,'4');assert.equal(details.performed_measures,4);
+ assert.deepEqual(r.events.filter(e=>e.tones.length).flatMap(e=>e.tones),['c4','d4','c4','e4']);
+});
