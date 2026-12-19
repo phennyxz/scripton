@@ -116,6 +116,10 @@ def convert(path, bpm_override=None, assume_mode=None, bake_tempo=False, grace_p
     warnings = set()
     require(grace_profile in ("strict","graphical"),"perfil grace inválido")
     grace_records=[]
+    repertoire=json.loads((Path(__file__).resolve().parents[2]/"repertoire/techniques.json").read_text(encoding="utf-8"))
+    mapping={p:e["id"] for e in repertoire["entries"] for p in e["musicxml"]}
+    grace_id=mapping["grace"];staccato_id=mapping["articulations/staccato"]
+    require(grace_id=="grace" and staccato_id=="staccato","repertório incompatível com perfil")
     if grace_profile=="strict":require(root.find(".//grace") is None,"grace: fora do perfil de conversão; não constitui incapacidade do Scripton")
     for tag in ("transpose", "unpitched", "senza-misura", "measure-repeat", "cue"):
         require(root.find(".//"+tag) is None, f"{tag}: fora do perfil de conversão; não constitui incapacidade do Scripton")
@@ -157,7 +161,7 @@ def convert(path, bpm_override=None, assume_mode=None, bake_tempo=False, grace_p
         pid = part.attrib["id"]
         divs = None; key = meter = None; measures=[]; absolute=F(0)
         for mi, measure in enumerate(part.findall("measure")):
-            cursor = end = F(0); last = None; events=[]; pending_grace=[]; adjusted_donor=None
+            cursor = end = F(0); last = None; events=[]; pending_grace=[]; adjusted_donor=None; donor_budget=F(0); donor_nominal=F(0)
             forward=False; backward=0; ending_start=(); ending_stop=False
             for child in measure:
                 tag=child.tag
@@ -199,7 +203,7 @@ def convert(path, bpm_override=None, assume_mode=None, bake_tempo=False, grace_p
                     voice=val(child,"voice","1");staff=val(child,"staff","1")
                     grace=child.find("grace")
                     if grace is not None:
-                        require(child.find("chord") is None and child.find("rest") is None and child.find("tie") is None and child.find("./notations/tied") is None,"grace em acorde, pausa ou tie fora do perfil")
+                        require(child.find("rest") is None and child.find("tie") is None and child.find("./notations/tied") is None,"grace em acorde, pausa ou tie fora do perfil")
                         require(child.find("pitch") is not None,"grace sem pitch")
                         require("make-time" not in grace.attrib,"grace make-time ainda fora do perfil")
                         pitch=child.find("pitch");alt=rat(val(pitch,"alter","0"));require(alt.denominator==1,"grace microtonal")
@@ -212,7 +216,12 @@ def convert(path, bpm_override=None, assume_mode=None, bake_tempo=False, grace_p
                             tm=child.find("time-modification")
                             if tm is not None:weight*=rat(val(tm,"normal-notes"))/rat(val(tm,"actual-notes"))
                         require(weight is None or weight>0,"figura ornamental inválida")
-                        pending_grace.append((tone,staff,voice,weight,dict(grace.attrib),typ))
+                        member=(tone,staff,voice,weight,dict(grace.attrib),typ)
+                        if child.find("chord") is not None:
+                            require(pending_grace and member[1:]==pending_grace[-1][0][1:],"acorde ornamental com membros incompatíveis")
+                            require(all(g[0]!=tone for g in pending_grace[-1]),"pitch duplicado em acorde ornamental")
+                            pending_grace[-1].append(member)
+                        else:pending_grace.append([member])
                         continue
                     d=duration(child,divs)
                     chord=child.find("chord") is not None
@@ -234,15 +243,17 @@ def convert(path, bpm_override=None, assume_mode=None, bake_tempo=False, grace_p
                     require(types <= {"start","stop"}, "tipo de tie fora do perfil")
                     require(not types or (tone is not None and not e.staccato), "tie em pausa ou com staccato não suportado")
                     e.ties=tuple(sorted(types))
-                    if chord:
-                        require(last is not adjusted_donor,"acorde doador de grace fora do perfil")
+                    if chord and last is adjusted_donor:
+                        require(d==donor_nominal and "stop" not in e.ties,"acorde doador com duração desigual ou tie de chegada")
+                        e.length-=donor_budget;adjusted_donor=e
+                    elif not chord:adjusted_donor=None
                     if pending_grace:
-                        require(not chord and tone is not None and not e.ties and all((g[1],g[2])==(staff,voice) for g in pending_grace),"grace requer nota doadora seguinte da mesma voz sem tie")
-                        attrs=[g[4] for g in pending_grace]
+                        require(not chord and tone is not None and "stop" not in e.ties and all((g[1],g[2])==(staff,voice) for group in pending_grace for g in group),"grace requer nota doadora seguinte da mesma voz sem tie de chegada")
+                        attrs=[group[0][4] for group in pending_grace]
                         require(not any("steal-time-previous" in a for a in attrs),"grace steal-time-previous ainda fora do perfil")
                         explicit=[a.get("steal-time-following") for a in attrs]
                         require(all(v is None for v in explicit) or all(v is not None for v in explicit),"grupo grace mistura durações explícitas e implícitas")
-                        weights=[g[3] for g in pending_grace]
+                        weights=[group[0][3] for group in pending_grace]
                         if explicit[0] is not None:
                             durations=[d*rat(v)/100 for v in explicit];policy="explicit-following"
                         else:
@@ -254,11 +265,13 @@ def convert(path, bpm_override=None, assume_mode=None, bake_tempo=False, grace_p
                             durations=[budget*w/sum(weights,F(0)) for w in weights]
                         budget=sum(durations,F(0));require(all(v>0 for v in durations) and budget<d,"orçamento grace inválido")
                         pos=at
-                        for g,gd in zip(pending_grace,durations):
-                            events.append(Event(pos,gd,g[0],False,staff,voice,ornament=True));pos+=gd
-                            grace_records.append({"part":pid,"measure":measure.get("number",str(mi+1)),"staff":staff,"voice":voice,"tone":g[0],"type":g[5],"attributes":g[4],"policy":policy,"at_quarters":str(pos-gd),"duration_quarters":str(gd),"donor_original_quarters":str(d),"donor_remaining_quarters":str(d-budget)})
-                        e.at+=budget;e.length-=budget;adjusted_donor=e;pending_grace=[]
-                    events.append(e);end=max(end,at+d,cursor);last=e
+                        for group,gd in zip(pending_grace,durations):
+                            for g in group:
+                                events.append(Event(pos,gd,g[0],False,staff,voice,ornament=True))
+                                grace_records.append({"part":pid,"measure":measure.get("number",str(mi+1)),"staff":staff,"voice":voice,"tone":g[0],"type":g[5],"attributes":g[4],"policy":policy,"at_quarters":str(pos),"duration_quarters":str(gd),"donor_original_quarters":str(d),"donor_remaining_quarters":str(d-budget)})
+                            pos+=gd
+                        e.at+=budget;e.length-=budget;adjusted_donor=e;donor_budget=budget;donor_nominal=d;pending_grace=[]
+                    events.append(e);end=max(end,e.at+e.length,cursor);last=e
                 elif tag=="barline":
                     ending=child.find("ending")
                     if ending is not None:
@@ -427,10 +440,12 @@ def convert(path, bpm_override=None, assume_mode=None, bake_tempo=False, grace_p
         for origin,length,key,tone,staff,voice in sustained:
             expected.append({"tone":tone,"at":str(origin*60/bpm),"duration":str(length*60/bpm),"key":key,"instrument":name,"techniques":[],"part":pid,"staff":staff,"voice":voice})
     header=f"BPM{bpm};4R{grid};"+(global_key+";" if global_key else "")+("U("+",".join(instruments)+");" if instruments else "")
-    if grace_records:header+="T(grace);"
+    if grace_records:header+="T("+grace_id+");"
     source=header+"\n"+(part_strings[0] if len(part_strings)==1 else "[\n"+"\n".join(part_strings)+"\n]")+"\n"
     report={"profile":"explicit-nominal","bpm":str(bpm),"grid_per_quarter":grid,"written_measures":len(lengths),"performed_measures":len(order),"notes":len(expected),"duration":str(sum((lengths[i] for i in order),F(0))*60/bpm),"warnings":sorted(warnings),"measures":measures_report,"expected_notes":expected}
     report["grace_profile"]=grace_profile;report["grace_resolutions"]=grace_records
+    report["repertoire_version"]=repertoire["version"]
+    report["profile"]="ornamental-realization" if grace_records else "explicit-nominal"
     if tempo_map is not None:report["original_tempo_map"]=[{"at_written_quarters":str(a),"bpm":str(v)} for a,v in tempo_map]
     return source,report
 

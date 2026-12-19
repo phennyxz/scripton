@@ -13,6 +13,13 @@ cases=[
  ('unsupported_previous',note('C')+note('D','<grace steal-time-previous="25"/>','','eighth')+note('E'),False,[],'graphical'),
  ('unsupported_make_time',note('D','<grace make-time="1"/>','','eighth')+note('E'),False,[],'graphical'),
  ('ordinary',note('E'),True,[('e4','0','1/2')],'graphical')]
+cases += [
+ ('donor_chord',note('D','<grace/>','','16th')+note('E')+note('G','<chord/>'),True,[('d4','0','1/32'),('e4','1/32','15/32'),('g4','1/32','15/32')],'graphical'),
+ ('grace_chord',note('D','<grace/>','','16th')+note('F','<grace/><chord/>','','16th')+note('E'),True,[('d4','0','1/32'),('f4','0','1/32'),('e4','1/32','15/32')],'graphical'),
+ ('unequal_donor',note('D','<grace/>','','16th')+note('E')+note('G','<chord/>','<duration>2</duration>'),False,[],'graphical'),
+ ('incompatible_grace_chord',note('D','<grace/>','','16th')+note('F','<grace/><chord/>','','eighth')+note('E'),False,[],'graphical'),
+ ('incoming_tie',note('D','<grace/>','','16th')+note('E','<tie type="stop"/>'),False,[],'graphical'),
+ ('outgoing_tie',note('D','<grace/>','','16th')+note('E','<tie type="start"/>')+note('E','<tie type="stop"/>'),True,[('d4','0','1/32'),('e4','1/32','31/32')],'graphical')]
 failed=0
 for name,notes,ok,expected,profile in cases:
  with tempfile.TemporaryDirectory() as td:
@@ -21,13 +28,14 @@ for name,notes,ok,expected,profile in cases:
   passed=(r.returncode==0)==ok; detail=r.stderr
   if ok and r.returncode==0:
    j=json.loads(report.read_text());actual=[(n['tone'],n['at'],n['duration']) for n in j['expected_notes']]
-   passed &= actual==expected and j['duration']=='1/2'
-   js="import fs from 'node:fs';import {resolve} from './implementations/javascript/src/index.js';const r=resolve(fs.readFileSync(process.argv[1],'utf8'));console.log(JSON.stringify(r.events.filter(e=>e.pitches.length).map(e=>[e.tones[0],e.at,e.duration,e.techniques])));"
+   passed &= actual==expected and j['duration']==('1' if name=='outgoing_tie' else '1/2')
+   js="import fs from 'node:fs';import {resolve} from './implementations/javascript/src/index.js';const r=resolve(fs.readFileSync(process.argv[1],'utf8'));console.log(JSON.stringify(r.events.filter(e=>e.pitches.length).flatMap(e=>e.tones.map(t=>[t,e.at,e.duration,e.techniques]))));"
    rr=subprocess.run(['node','--input-type=module','-e',js,str(out)],cwd=ROOT,capture_output=True,text=True)
    if rr.returncode:passed=False;detail+=rr.stderr
    else:
     resolved=json.loads(rr.stdout);passed &= [tuple(v[:3]) for v in resolved]==expected
-    if name not in ('ordinary',):passed &= all('grace' in v[3] for v in resolved[:-1]) and 'grace' not in resolved[-1][3]
+    passed &= all(('grace' in v[3]) == (v[0] in ('d4','f4') and name!='ordinary') for v in resolved)
+    passed &= j['repertoire_version']=='0.1.0'
     detail+=str(resolved)
   print('GRACE_TEST '+json.dumps(dict(name=name,passed=bool(passed),detail=detail)),flush=True);failed+=not passed
 sys.exit(bool(failed))
