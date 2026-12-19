@@ -1,6 +1,6 @@
 # CORE-09 — Normalização multiplicativa
 
-Estado: primeira versão algorítmica, sujeita a revisão de conformidade; derivada da [especificação fixada](https://github.com/phennyxz/scripton/blob/aa7f5942d8aad83bec33ef5a0a28406b267f0b36/README.md). Não constitui gramática concorrente.
+Estado: primeira versão algorítmica, sujeita a revisão de conformidade; derivada da [especificação fixada](https://github.com/phennyxz/scripton/blob/aa34e36369906bcaa0641ba5c9d371bfec6834f5/README.md). Não constitui gramática concorrente.
 
 ## Contrato
 
@@ -50,3 +50,7 @@ Durações 1/8,1/8,1/16,1/16 → MDUM=1/16 s; P=960; BPM120 preservado, R8; magn
 ## Critérios de conformidade
 
 Zeros não entram no MDC; grade mais fina é válida, porém não é a maior unidade comum; não arredondar.
+
+## Revisão de contexto local — 19/12/2026
+
+Manter figura e cada contexto local K/k na normalização multiplicativa; a alteração da razão não muda a duração métrica calculada quando B e figura são preservados.

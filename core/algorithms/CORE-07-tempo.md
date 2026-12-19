@@ -1,6 +1,6 @@
 # CORE-07 — Resolução temporal e posicional
 
-Estado: primeira versão algorítmica, sujeita a revisão de conformidade; derivada da [especificação fixada](https://github.com/phennyxz/scripton/blob/aa7f5942d8aad83bec33ef5a0a28406b267f0b36/README.md). Não constitui gramática concorrente.
+Estado: primeira versão algorítmica, sujeita a revisão de conformidade; derivada da [especificação fixada](https://github.com/phennyxz/scripton/blob/aa34e36369906bcaa0641ba5c9d371bfec6834f5/README.md). Não constitui gramática concorrente.
 
 ## Contrato
 
@@ -54,3 +54,11 @@ BPM120;4R-1;tS{4e4 4g4} 4a4 → 0, 1/8, 1/4 s; total 3/8 s. {[4c4 8e4] 4g4} → 
 ## Critérios de conformidade
 
 Posição nominal não é ataque acústico; não inventar frequência em Hz ou curva; expansão de repetições pode ser simbólica, sem truncamento.
+
+## Extensão U/u
+
+Aplicar a designação instrumental opcional da [especificação vigente](../../README.md#designação-instrumental-opcional--uu). Preservar seleção, ausência e supressão sem modificar alturas, tempos ou relações; metadados externos não são obrigatórios. Emitir designação efetiva nas ocorrências tonais e objetos relacionais; pausas não acionam instrumento.
+
+## Revisão de contexto local — 19/12/2026
+
+Emitir K/k efetivo (`key`) e comprimento de compasso (`measure`) por ocorrência, inclusive pausas, e relação. Quando K/k, figura v e B disponíveis, measure=(N/d)/v × 60/B em segundos racionais; caso contrário AUSENTE. Não inferir origem de barra nem preencher compassos. K/k não altera eventos nominais.

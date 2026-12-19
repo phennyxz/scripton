@@ -1,6 +1,6 @@
 # Scripton Core — coleção algorítmica independente de linguagem
 
-Primeira edição de trabalho. Fonte normativa única: [Scripton v0.1-alpha fixado em aa7f594](https://github.com/phennyxz/scripton/blob/aa7f5942d8aad83bec33ef5a0a28406b267f0b36/README.md). Core descreve procedimentos, não redefine a linguagem. Nenhuma implementação JS, Python ou outra é autoridade normativa. Uma implementação de exemplo poderá receber o nome scripton.js.
+Primeira edição de trabalho. Fonte normativa única: [Scripton v0.1-alpha fixado em aa34e36](https://github.com/phennyxz/scripton/blob/aa34e36369906bcaa0641ba5c9d371bfec6834f5/README.md). Core descreve procedimentos, não redefine a linguagem. Nenhuma implementação JS, Python ou outra é autoridade normativa. Uma implementação de exemplo poderá receber o nome scripton.js.
 
 ## Módulos
 

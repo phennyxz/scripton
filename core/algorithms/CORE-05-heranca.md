@@ -1,6 +1,6 @@
 # CORE-05 — Distribuição de atributos
 
-Estado: primeira versão algorítmica, sujeita a revisão de conformidade; derivada da [especificação fixada](https://github.com/phennyxz/scripton/blob/aa7f5942d8aad83bec33ef5a0a28406b267f0b36/README.md). Não constitui gramática concorrente.
+Estado: primeira versão algorítmica, sujeita a revisão de conformidade; derivada da [especificação fixada](https://github.com/phennyxz/scripton/blob/aa34e36369906bcaa0641ba5c9d371bfec6834f5/README.md). Não constitui gramática concorrente.
 
 ## Contrato
 
@@ -49,3 +49,7 @@ BPM120 R1 4(c -(d e) f)4 → +4c4, -4d4, -4e4, +4f4. 4(ceg-1ce0 d)4 → acorde C
 ## Critérios de conformidade
 
 Sem oitava suficiente não inventar; não herdar oitava de um irmão; sinais são absolutos.
+
+## Revisão de contexto local — 19/12/2026
+
+O contexto carrega K/k efetivo, inicialmente global ou AUSENTE; se o nó tiver descritor local, substituí-lo em sua cópia de contexto. Propagar inclusive a pausas, relações, S e iterações, restaurando imediatamente o superior. A aplicação não modifica domínio, magnitude, oitava ou tons.
