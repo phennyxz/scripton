@@ -11,4 +11,6 @@ Objeto congelado: db00623af65fb08c507d661e6d948946788e9ad0. Protocolo SCRIPTON-P
 | C0 | [C0](../EXP-001-C0.json) | [50538090239](https://github.com/phennyxz/scripton/actions/runs/50538090239) | [6 PASS, 1 INCONCLUSIVE](EXP-001-C0.json) |
 | C0B | [C0B](../EXP-001-C0B.json) | [50539552814](https://github.com/phennyxz/scripton/actions/runs/50539552814) | [4 PASS, 4 EXPLORATORY](EXP-001-C0B.json) |
 
+| C1 | [C1](../EXP-001-C1.json) | [50540167339](https://github.com/phennyxz/scripton/actions/runs/50540167339) | [6 INCONCLUSIVE: 1 comparado, 5 recusas](EXP-001-C1.json) |
+
 Os JSON preservam registros extraídos dos logs, não substituem o conjunto completo de artefatos temporários do CI. Resultados exploratórios anteriores não são confirmatórios. Não houve revisão independente.
