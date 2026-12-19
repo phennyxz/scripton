@@ -1,0 +1,27 @@
+name: SCRIPTON EXP-001 C0B
+on:
+  push:
+    paths:
+      - 'docs/research/EXP-001-C0B.json'
+      - 'tools/exp001-c0b.py'
+      - '.github/workflows/exp001-c0b.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  calibration:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.8'
+      - run: sudo apt-get update && sudo apt-get install -y musescore3 xvfb xauth
+      - run: pip install mido==1.3.3
+      - run: python tools/exp001-c0b.py docs/research/EXP-001-C0B.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exp001-c0b
+          path: calibration-c0b/
+          retention-days: 90

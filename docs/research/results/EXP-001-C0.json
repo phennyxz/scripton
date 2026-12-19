@@ -1,0 +1,362 @@
+{
+  "group": "C0",
+  "run": 50538090239,
+  "conclusion": "failure",
+  "rows": [
+    {
+      "id": "midi",
+      "status": "PASS",
+      "observed": [
+        [
+          60,
+          "0",
+          "1/2"
+        ],
+        [
+          60,
+          "1/4",
+          "5/4"
+        ]
+      ],
+      "reject_unclosed": true
+    },
+    {
+      "id": "matching",
+      "status": "PASS",
+      "observed": {
+        "0": 0,
+        "1": 0,
+        "2": 1,
+        "5": 1,
+        "10": 1,
+        "20": 1,
+        "50": 1
+      },
+      "mir_eval": {
+        "precision": 0.3333333333333333,
+        "recall": 1,
+        "f1": 0.5
+      }
+    },
+    {
+      "id": "audio",
+      "status": "PASS",
+      "same": {
+        "pcm_equal": true,
+        "sample_rate": 22050,
+        "channels": 2,
+        "samples": 154496,
+        "max_error": 0,
+        "rmse": 0,
+        "pcm_sha_a": "b161fa8e948dd28c5ea57274923fbd77890f9c0f50b050d44f0101245194aa86",
+        "pcm_sha_b": "b161fa8e948dd28c5ea57274923fbd77890f9c0f50b050d44f0101245194aa86"
+      },
+      "different": {
+        "pcm_equal": false,
+        "sample_rate": 22050,
+        "channels": 2,
+        "samples": 154496,
+        "max_error": 2639,
+        "rmse": 317.8813421961813,
+        "pcm_sha_a": "b161fa8e948dd28c5ea57274923fbd77890f9c0f50b050d44f0101245194aa86",
+        "pcm_sha_b": "019f86ca635fb7ece7746b5de4133638d395132d556a960e7bf5fef620328055"
+      }
+    },
+    {
+      "id": "music21",
+      "status": "PASS",
+      "observed": [
+        [
+          48,
+          "0",
+          "2"
+        ],
+        [
+          60,
+          "0",
+          "1/2"
+        ],
+        [
+          62,
+          "1",
+          "1"
+        ],
+        [
+          64,
+          "0",
+          "1/2"
+        ],
+        [
+          67,
+          "1/2",
+          "1/4"
+        ]
+      ],
+      "comparison": {
+        "status": "rendered",
+        "notes": 5,
+        "matched": 5,
+        "only_reference": 0,
+        "only_scripton": 0,
+        "tolerance_matches": {
+          "0": 5,
+          "1": 5,
+          "2": 5,
+          "5": 5,
+          "10": 5,
+          "20": 5,
+          "50": 5
+        },
+        "audio": {
+          "pcm_equal": true,
+          "sample_rate": 22050,
+          "channels": 2,
+          "samples": 198912,
+          "max_error": 0,
+          "rmse": 0,
+          "pcm_sha_a": "33c46bb60cf696cc7bf5452ee729e25660fe88ccb9468084c94918b4215434b9",
+          "pcm_sha_b": "33c46bb60cf696cc7bf5452ee729e25660fe88ccb9468084c94918b4215434b9"
+        }
+      }
+    },
+    {
+      "id": "musescore",
+      "status": "INCONCLUSIVE",
+      "observed": [
+        [
+          48,
+          "0",
+          "1919/960"
+        ],
+        [
+          60,
+          "0",
+          "479/960"
+        ],
+        [
+          62,
+          "1",
+          "959/960"
+        ],
+        [
+          64,
+          "0",
+          "479/960"
+        ],
+        [
+          67,
+          "1/2",
+          "239/960"
+        ]
+      ],
+      "comparison": {
+        "status": "rendered",
+        "notes": 5,
+        "matched": 0,
+        "only_reference": 5,
+        "only_scripton": 5,
+        "tolerance_matches": {
+          "0": 0,
+          "1": 0,
+          "2": 5,
+          "5": 5,
+          "10": 5,
+          "20": 5,
+          "50": 5
+        },
+        "audio": {
+          "pcm_equal": false,
+          "sample_rate": 22050,
+          "channels": 2,
+          "samples": 198912,
+          "max_error": 60,
+          "rmse": 1.999710906551547,
+          "pcm_sha_a": "435dba8ce9635ba4d9de790ec5e88febbe4da567ab0dfd027efdd21ab3d9b745",
+          "pcm_sha_b": "33c46bb60cf696cc7bf5452ee729e25660fe88ccb9468084c94918b4215434b9"
+        }
+      }
+    },
+    {
+      "id": "verovio",
+      "status": "PASS",
+      "observed": [
+        [
+          48,
+          "0",
+          "2"
+        ],
+        [
+          60,
+          "0",
+          "1/2"
+        ],
+        [
+          62,
+          "1",
+          "1"
+        ],
+        [
+          64,
+          "0",
+          "1/2"
+        ],
+        [
+          67,
+          "1/2",
+          "1/4"
+        ]
+      ],
+      "comparison": {
+        "status": "rendered",
+        "notes": 5,
+        "matched": 5,
+        "only_reference": 0,
+        "only_scripton": 0,
+        "tolerance_matches": {
+          "0": 5,
+          "1": 5,
+          "2": 5,
+          "5": 5,
+          "10": 5,
+          "20": 5,
+          "50": 5
+        },
+        "audio": {
+          "pcm_equal": true,
+          "sample_rate": 22050,
+          "channels": 2,
+          "samples": 198912,
+          "max_error": 0,
+          "rmse": 0,
+          "pcm_sha_a": "33c46bb60cf696cc7bf5452ee729e25660fe88ccb9468084c94918b4215434b9",
+          "pcm_sha_b": "33c46bb60cf696cc7bf5452ee729e25660fe88ccb9468084c94918b4215434b9"
+        }
+      }
+    },
+    {
+      "id": "scripton",
+      "status": "PASS",
+      "comparison": {
+        "name": "control",
+        "external_engines": {
+          "music21": {
+            "status": "rendered",
+            "notes": 5,
+            "matched": 5,
+            "only_reference": 0,
+            "only_scripton": 0,
+            "tolerance_matches": {
+              "0": 5,
+              "1": 5,
+              "2": 5,
+              "5": 5,
+              "10": 5,
+              "20": 5,
+              "50": 5
+            },
+            "audio": {
+              "pcm_equal": true,
+              "sample_rate": 22050,
+              "channels": 2,
+              "samples": 198912,
+              "max_error": 0,
+              "rmse": 0,
+              "pcm_sha_a": "33c46bb60cf696cc7bf5452ee729e25660fe88ccb9468084c94918b4215434b9",
+              "pcm_sha_b": "33c46bb60cf696cc7bf5452ee729e25660fe88ccb9468084c94918b4215434b9"
+            }
+          },
+          "musescore": {
+            "status": "rendered",
+            "notes": 5,
+            "matched": 0,
+            "only_reference": 5,
+            "only_scripton": 5,
+            "tolerance_matches": {
+              "0": 0,
+              "1": 0,
+              "2": 5,
+              "5": 5,
+              "10": 5,
+              "20": 5,
+              "50": 5
+            },
+            "audio": {
+              "pcm_equal": false,
+              "sample_rate": 22050,
+              "channels": 2,
+              "samples": 198912,
+              "max_error": 60,
+              "rmse": 1.999710906551547,
+              "pcm_sha_a": "435dba8ce9635ba4d9de790ec5e88febbe4da567ab0dfd027efdd21ab3d9b745",
+              "pcm_sha_b": "33c46bb60cf696cc7bf5452ee729e25660fe88ccb9468084c94918b4215434b9"
+            }
+          },
+          "verovio": {
+            "status": "rendered",
+            "notes": 5,
+            "matched": 5,
+            "only_reference": 0,
+            "only_scripton": 0,
+            "tolerance_matches": {
+              "0": 5,
+              "1": 5,
+              "2": 5,
+              "5": 5,
+              "10": 5,
+              "20": 5,
+              "50": 5
+            },
+            "audio": {
+              "pcm_equal": true,
+              "sample_rate": 22050,
+              "channels": 2,
+              "samples": 198912,
+              "max_error": 0,
+              "rmse": 0,
+              "pcm_sha_a": "33c46bb60cf696cc7bf5452ee729e25660fe88ccb9468084c94918b4215434b9",
+              "pcm_sha_b": "33c46bb60cf696cc7bf5452ee729e25660fe88ccb9468084c94918b4215434b9"
+            }
+          }
+        },
+        "reference_notes": 5,
+        "scripton_notes": 5,
+        "events_equal": true,
+        "only_reference": 0,
+        "only_scripton": 0,
+        "status": "compared",
+        "pcm_equal": true,
+        "sample_rate": 22050,
+        "channels": 2,
+        "samples": 198912,
+        "max_error": 0,
+        "rmse": 0,
+        "pcm_sha_a": "33c46bb60cf696cc7bf5452ee729e25660fe88ccb9468084c94918b4215434b9",
+        "pcm_sha_b": "33c46bb60cf696cc7bf5452ee729e25660fe88ccb9468084c94918b4215434b9",
+        "pairwise": {
+          "music21 vs verovio": {
+            "matched": 5,
+            "only_a": 0,
+            "only_b": 0
+          },
+          "musescore vs music21": {
+            "matched": 0,
+            "only_a": 5,
+            "only_b": 5
+          },
+          "musescore vs verovio": {
+            "matched": 0,
+            "only_a": 5,
+            "only_b": 5
+          }
+        },
+        "consensus": {
+          "notes": 5,
+          "matched_scripton": 5,
+          "only_consensus": 0,
+          "only_scripton": 0,
+          "unanimous": 0
+        }
+      }
+    }
+  ]
+}

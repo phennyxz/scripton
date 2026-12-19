@@ -1,0 +1,26 @@
+{
+  "id": "SCRIPTON-EXP-001-C0B",
+  "protocol": "SCRIPTON-PAE-001 v0.1",
+  "targetCommit": "db00623af65fb08c507d661e6d948946788e9ad0",
+  "priorRun": 50538090239,
+  "hypothesis": "MuseScore exports nominal unarticulated notes with note-off one MIDI tick early, independently of tempo and note duration.",
+  "scope": "New calibration controls only. No correction applied to original results or compositions. Articulated notes are exploratory negative controls; no general correction authorized.",
+  "bpm": [
+    60,
+    90,
+    120,
+    180
+  ],
+  "durationQuarters": [
+    1,
+    2,
+    0.5
+  ],
+  "expectedTicks": "onset exact; off tick = nominal end minus one; add one tick only in diagnostic projection of unarticulated calibration notes",
+  "criteria": "Every plain note in all four independent controls must meet tick hypothesis; report raw and projected values separately. Staccato must be reported without correction. No changes to Scripton.",
+  "environment": {
+    "runner": "ubuntu-24.04",
+    "python": "3.12.8",
+    "mido": "1.3.3"
+  }
+}
