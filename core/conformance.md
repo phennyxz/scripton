@@ -28,3 +28,8 @@ Próximas verificações: execução manual cruzada por segundo leitor, compara�
 - Conflito global e descritor local incompleto: rejeitar.
 - Expansão e normalização preservam contexto e instrumentação; diferença métrica ou tonal não é equivalência nominal observável.
 - Suíte local de Scripton Core alpha.2: 17/17; Scripton.js alpha.3: 29/29. Não é homologação integral.
+
+### Interoperabilidade alpha.4
+
+- 31 testes da biblioteca JS e 7 testes de interoperabilidade com MusicXML sintético, com expectativas manuais de tempo, alturas, acordes, técnicas, métrica e instrumentação; 38/38 locais.
+- Minueto: 408 notas e 640/7 s, 64 compassos executados, staccato em 24 ocorrências; comparação nominal histórica e verificador da extração aprovados. Adensamento 2312→1040 caracteres, comparação nominal-observável equivalente. Diagnósticos de ausência de modo/BPM, ties, casas e aninhamento permanecem explícitos. Não é homologação visual/acústica nem completa de MusicXML.
