@@ -1,0 +1,22 @@
+name: Grace profile controls
+on:
+  push:
+    paths:
+      - 'converters/musicxml/convert.py'
+      - 'tools/test-grace-profile.py'
+      - '.github/workflows/grace-profile.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.8'
+      - run: python tools/test-grace-profile.py
