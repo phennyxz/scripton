@@ -1,0 +1,29 @@
+name: SCRIPTON EXP-001 A
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'docs/research/EXP-001-A.json'
+      - 'tools/exp001-a.mjs'
+      - '.github/workflows/exp001-a.yml'
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: db00623af65fb08c507d661e6d948946788e9ad0
+          path: frozen-target
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+      - run: node tools/exp001-a.mjs docs/research/EXP-001-A.json frozen-target
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exp001-a
+          path: experiment-results/
+          retention-days: 90
