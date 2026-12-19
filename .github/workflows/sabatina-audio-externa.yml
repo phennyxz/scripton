@@ -25,4 +25,8 @@ jobs:
             audio-results/report.json
             audio-results/control/*.wav
             audio-results/control/*.mid
+            audio-results/bach/*.wav
+            audio-results/bach/*.mid
+            audio-results/bach/*.scripton
+            audio-results/bach/conversion.json
           retention-days: 7

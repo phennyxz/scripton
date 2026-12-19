@@ -79,6 +79,7 @@ def check(name,xml,mode,bpm):
   args=['python3','converters/musicxml/convert.py',str(x),'--output',str(s),'--report',str(j)]
   if not root.findall('.//sound[@tempo]'):args+=['--bpm',str(bpm)]
   if any(k.find('mode') is None for k in root.findall('.//key')):args+=['--assume-mode',mode];row['assumed_mode']=mode
+  if name=='bach':args+=['--bake-tempo']
   v=subprocess.run(args,capture_output=True,text=True,timeout=150)
   if v.returncode:row.update(status='converter_rejected',reason=v.stderr.strip());return row
   js="""import fs from 'node:fs';import {resolve} from './implementations/javascript/src/index.js';const r=resolve(fs.readFileSync(process.argv[1],'utf8'));console.log(JSON.stringify(r.events.flatMap(e=>e.pitches.map(p=>[p,e.at,e.duration]))));"""
