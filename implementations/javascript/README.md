@@ -1,6 +1,6 @@
 # Scripton.js — manual de utilização e referência da API
 
-**Versão:** 0.1.0-alpha.3 · **Estado:** implementação experimental, ainda não homologada integralmente. **Ambiente:** JavaScript ESM, Node.js 20+ (CI em Node 22) e navegadores modernos com BigInt e módulos ES.
+**Versão:** 0.1.0-alpha.4 · **Estado:** implementação experimental, ainda não homologada integralmente. **Ambiente:** JavaScript ESM, Node.js 20+ (CI em Node 22) e navegadores modernos com BigInt e módulos ES.
 
 Este manual descreve a implementação disponível neste repositório. A [especificação Scripton](../../README.md) define a linguagem; o [Scripton Core](../../core/README.md) documenta seus algoritmos independentes de implementação. Scripton.js não é uma terceira especificação, nem um sintetizador, editor, conversor MIDI ou motor de partitura. Em caso de divergência, a especificação prevalece.
 
@@ -628,7 +628,7 @@ npm test
 - A resolução de referências materializa ocorrências e preserva AST, mas a proveniência detalhada por invocação ainda é incompleta.
 - A comparação não prova universalmente equivalência estrutural, inclusive agrupamentos relacionais, escopos e ordens de alturas simultâneas. Pode ser sensível a diferenças de ordem textual.
 - Explicitação e normalização não chamam automaticamente um verificador completo de equivalência; conserve a fonte. A compactação testa apenas o perfil observável.
-- Não há normalização divisiva universal, adensamento geral, alinhamento métrico obrigatório configurável, AST de intercâmbio versionada, declarações TypeScript, distribuição npm pública ou realização acústica.
+- Não há normalização divisiva universal, adensamento universal, alinhamento métrico obrigatório configurável, AST de intercâmbio versionada, declarações TypeScript, distribuição npm pública ou realização acústica.
 - O modelo não define afinação, fonética, curvas, dinâmica quantitativa, síntese, exportação MIDI/MusicXML ou renderização de partitura.
 
 ### 8.3 Como relatar um problema
@@ -636,5 +636,7 @@ npm test
 Inclua a versão/commit, fonte mínima, função e opções, resultado observado, resultado esperado e regra pertinente da especificação. Distinga falha JavaScript, algoritmo Core, integração ou contradição normativa. Não altere o significado da composição para contornar uma falha de ferramenta.
 
 A suíte alpha.3 passou 29 testes locais, incluindo escopo K/k, preservação em expansão, normalizações e comparação, e U/u. A execução de intenções temporais e alterações objetivas locais de BPM continuam fora do perfil resolvido.
+
+A alpha.4 amplia o adensamento conservador para herança de temporizadores/oitavas e repetições textualmente idênticas dentro de sucessões, inclusive blocos aninhados. Cada candidato precisa ser estritamente menor e passar compare(). Não extrai S automaticamente nem reconstrói vozes arbitrariamente. O conversor MusicXML explícito e seu CLI de verificação e adensamento estão no [manual do conversor](../../converters/musicxml/README.md). O comando npm test na raiz requer também Python 3.10+ e executa 38 testes (31 JS, 7 de interoperabilidade); o pacote local JS permanece sem dependência de Python para execução da biblioteca.
 
 O objetivo deste manual é permitir utilização e experimentação da biblioteca existente. Ele não transforma limitações de implementação em regras do Scripton.

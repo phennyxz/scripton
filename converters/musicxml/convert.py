@@ -1,0 +1,284 @@
+#!/usr/bin/env python3
+"""Strict, explicit score-partwise MusicXML importer; no third-party dependencies."""
+import argparse
+from collections import defaultdict
+from dataclasses import dataclass
+from fractions import Fraction as F
+from math import lcm, gcd
+from pathlib import Path
+import json
+import re
+import sys
+import xml.etree.ElementTree as ET
+
+CHROM = "cCdDefFgGaAb"
+BASE = dict(zip("CDEFGAB", (0, 2, 4, 5, 7, 9, 11)))
+
+class Unsupported(ValueError):
+    pass
+
+def require(condition, message):
+    if not condition:
+        raise Unsupported(message)
+
+def rat(x):
+    return F(x)
+
+def val(node, path, default=None):
+    return node.findtext(path, default)
+
+def duration(node, divisions):
+    require(divisions is not None, "divisions ausente")
+    v = rat(val(node, "duration", "0")) / divisions
+    require(v > 0, "duração ausente ou não positiva")
+    return v
+
+def context(key, meter):
+    if key and meter:
+        mode, tonic = key
+        return f"{'K' if mode == 'major' else 'k'}{meter[0]}{tonic}{meter[1]}"
+    return None
+
+def repeat_order(marks):
+    out, start, opened = [], 0, False
+    for i, (forward, backward) in enumerate(marks):
+        if forward:
+            require(not opened, "repetições aninhadas fora deste perfil")
+            start, opened = i, True
+        out.append(i)
+        if backward:
+            require(2 <= backward <= 32, "quantidade de repetição fora do perfil (2–32)")
+            out.extend(list(range(start, i + 1)) * (backward - 1))
+            start, opened = i + 1, False
+        require(len(out) <= 10000, "limite de expansão de compassos")
+    require(not opened, "repetição sem fechamento")
+    return out
+
+@dataclass
+class Event:
+    at: F
+    length: F
+    tone: str | None
+    staccato: bool
+    staff: str
+    voice: str
+
+@dataclass
+class Measure:
+    events: list
+    length: F
+    key: str | None
+    marks: tuple
+    number: str
+
+def convert(path, bpm_override=None, assume_mode=None):
+    data = Path(path).read_bytes()
+    require(len(data) <= 16_000_000, "limite de tamanho XML")
+    require(not re.search(rb'<!ENTITY\b', data, re.I), "declarações de entidade XML não admitidas")
+    root = ET.fromstring(data)
+    for node in root.iter():
+        node.tag = node.tag.split('}')[-1]
+    require(root.tag == "score-partwise", "somente score-partwise XML não compactado")
+    warnings = set()
+    for tag in ("ending", "tie", "tied", "grace", "transpose", "unpitched", "senza-misura", "measure-repeat", "cue"):
+        require(root.find(".//"+tag) is None, f"{tag}: fora do perfil de conversão; não constitui incapacidade do Scripton")
+    for n in root.findall(".//sound"):
+        require(not any(k in n.attrib for k in ("dacapo","dalsegno","tocoda","fine","segno","coda","forward-repeat")), "navegação musical não suportada")
+    for tag, reason in {
+        "slur":"ligaduras de expressão não traduzidas",
+        "dynamics":"dinâmica não traduzida; não converter em X",
+        "clef":"claves e apresentação não codificadas",
+        "words":"instruções textuais não interpretadas",
+        "lyric":"letra não traduzida",
+        "wedge":"variação de dinâmica não traduzida",
+        "articulations":"apenas staccato é traduzido",
+        "fermata":"fermata não traduzida; tempo nominal preservado",
+        "harmony":"cifras harmônicas não traduzidas",
+        "figured-bass":"baixo cifrado não traduzido",
+        "glissando":"glissando não traduzido",
+        "slide":"slide não traduzido",
+        "arpeggiate":"arpejo não traduzido",
+        "ornaments":"ornamentos não traduzidos",
+        "technical":"indicações instrumentais detalhadas não traduzidas",
+        "time-modification":"quiálteras preservadas apenas por suas durações nominais",
+        "accidental":"grafia enarmônica não preservada",
+        "metronome":"a figura usada é semínima; metronome gráfico não traduzido",
+    }.items():
+        if root.find(".//"+tag) is not None: warnings.add(reason)
+    names = {}
+    instrument_ids = {}
+    for p in root.findall("./part-list/score-part"):
+        ids = p.findall("score-instrument")
+        require(len(ids) <= 1, "múltiplas fontes sonoras por parte ainda não suportadas")
+        instrument_ids[p.attrib["id"]] = {v.get("id") for v in ids}
+        name = val(p, "score-instrument/instrument-name") or val(p,"part-name")
+        if name:
+            if re.search(r"[(),;:\[\]\n]", name): warnings.add("identificador instrumental mantido apenas no relatório")
+            else: names[p.attrib["id"]] = name.strip()
+    parts, tempo_points = [], []
+    for part in root.findall("part"):
+        pid = part.attrib["id"]
+        divs = None; key = meter = None; measures=[]; absolute=F(0)
+        for mi, measure in enumerate(part.findall("measure")):
+            cursor = end = F(0); last = None; events=[]
+            forward=False; backward=0
+            for child in measure:
+                tag=child.tag
+                if tag=="attributes":
+                    if child.find("divisions") is not None:
+                        divs=rat(val(child,"divisions"));require(divs>0,"divisions inválido")
+                    for k in child.findall("key"):
+                        require(cursor==0 and not events and not k.get("number"),"mudança tonal no interior de compasso ou pauta independente não suportada")
+                        fifths=val(k,"fifths"); mode=val(k,"mode")
+                        require(fifths is not None,"tonalidade não tradicional fora do perfil")
+                        if mode is None:
+                            require(assume_mode is not None,"modo tonal ausente: indique --assume-mode major/minor explicitamente")
+                            mode=assume_mode;warnings.add("modo tonal ausente na fonte; hipótese explícita: "+mode)
+                        require(mode in ("major","minor"),"modo fora de K/k")
+                        key=(mode,CHROM[(int(fifths)*7+(9 if mode=="minor" else 0))%12])
+                    for t in child.findall("time"):
+                        require(cursor==0 and not events and not t.get("number"),"mudança métrica no interior de compasso ou pauta independente não suportada")
+                        require(len(t.findall("beats"))==len(t.findall("beat-type"))==1,"métrica composta/aditiva fora do perfil")
+                        b,d=val(t,"beats"),val(t,"beat-type")
+                        require(b and d and b.isdigit() and d.isdigit() and int(b)>0 and int(d)>0,"métrica inválida ou aditiva")
+                        meter=(int(b),int(d))
+                elif tag in ("backup","forward"):
+                    delta=duration(child,divs)
+                    cursor+=delta if tag=="forward" else -delta
+                    require(cursor>=0,"backup anterior à origem do compasso")
+                    end=max(end,cursor);last=None
+                elif tag in ("direction","sound"):
+                    sounds=[child] if tag=="sound" else child.findall("sound")
+                    for sound in sounds:
+                        if "tempo" in sound.attrib:
+                            off=rat(val(child,"offset","0"))/divs if child.find("offset") is not None else F(0)
+                            tempo_points.append((absolute+cursor+off,rat(sound.attrib["tempo"])))
+                    if child.find(".//metronome") is not None and not any("tempo" in n.attrib for n in sounds):
+                        require(bpm_override is not None,"metronome sem sound tempo; informe --bpm")
+                elif tag=="note":
+                    require(all(v.get("id") in instrument_ids.get(pid,set()) for v in child.findall("instrument")),"designação instrumental de nota desconhecida")
+                    require(child.find("play") is None,"instrução play de nota fora do perfil")
+                    d=duration(child,divs);voice=val(child,"voice","1");staff=val(child,"staff","1")
+                    chord=child.find("chord") is not None
+                    if chord:
+                        require(last is not None and last.voice==voice and last.staff==staff,"chord sem nota anterior da mesma voz/pauta")
+                        at=last.at
+                    else: at=cursor;cursor+=d
+                    tone=None
+                    if child.find("rest") is None:
+                        pitch=child.find("pitch");require(pitch is not None,"nota sem pitch")
+                        step=val(pitch,"step");octave=int(val(pitch,"octave"))
+                        alteration=rat(val(pitch,"alter","0"));require(alteration.denominator==1,"microtonalidade fora do alfabeto cromático")
+                        o,c=divmod(BASE[step]+int(alteration),12);tone=CHROM[c]+str(octave+o)
+                    require(not chord or tone is not None,"pausa em chord")
+                    e=Event(at,d,tone,child.find("./notations/articulations/staccato") is not None,staff,voice)
+                    require(not e.staccato or tone is not None,"staccato em pausa")
+                    events.append(e);end=max(end,at+d,cursor);last=e
+                elif tag=="barline":
+                    mark=child.find("repeat")
+                    if mark is not None:
+                        kind=mark.get("direction")
+                        if kind=="forward":
+                            require(child.get("location","left")=="left","repetição não situada no limite inicial");forward=True
+                        elif kind=="backward":
+                            require(child.get("location","right")=="right","repetição não situada no limite final");backward=int(mark.get("times","2"))
+                        else: raise Unsupported("repetição desconhecida")
+                elif tag not in ("print","harmony","figured-bass","grouping","link","bookmark"):
+                    warnings.add("elemento de compasso não traduzido: "+tag)
+            require(end>0,"compasso sem duração determinável")
+            if (key is None)!=(meter is None): warnings.add("contexto tonal/métrico parcial não pode ser escrito em K/k")
+            measures.append(Measure(events,end,context(key,meter),(forward,backward),measure.get("number",str(mi+1))))
+            absolute+=end
+        require(measures,"parte vazia")
+        parts.append((pid,measures))
+    require(parts,"arquivo sem partes")
+    lengths=[m.length for m in parts[0][1]]
+    marks=[m.marks for m in parts[0][1]]
+    for _, ms in parts[1:]:
+        require([m.length for m in ms]==lengths,"partes com compassos desalinhados; requer sincronização explícita")
+        require([m.marks for m in ms]==marks,"repetições diferentes entre partes")
+    tempos={b for _,b in tempo_points}
+    require(len(tempos)<=1,"mudança objetiva de BPM: questão normativa aberta")
+    require(not tempo_points or min(a for a,_ in tempo_points)==0,"andamento inicial não determinado")
+    authored=next(iter(tempos),None)
+    if bpm_override is not None:
+        bpm=rat(bpm_override);require(authored is None or authored==bpm,"--bpm contradiz andamento explícito")
+        if authored is None: warnings.add("BPM fornecido explicitamente pelo operador")
+    else: bpm=authored
+    require(bpm is not None and bpm>0,"BPM ausente/inválido; informe --bpm")
+    order=repeat_order(marks)
+    # Quarter-note grid: denominator LCM of all source boundaries (including explicit rests).
+    grid=1
+    for _,ms in parts:
+        for m in ms:
+            for x in [m.length]+[v for e in m.events for v in (e.at,e.length)]:grid=lcm(grid,x.denominator)
+    require(grid<=1_000_000,"grade acima do limite do conversor")
+    def units(x):
+        n=x*grid;assert n.denominator==1;return str(int(n))
+    first_keys={ms[0].key for _,ms in parts}
+    global_key=next(iter(first_keys)) if len(first_keys)==1 else None
+    if global_key and any(m.key is None for _,ms in parts for m in ms):
+        global_key=None # null context cannot suppress a global K
+    instruments=list(dict.fromkeys(names[pid] for pid,_ in parts if pid in names))
+    def emit_measure(m):
+        # Keep staff/voice separations. Combine only simultaneous equal-length
+        # notes with identical technique in the same voice; allocate overlap lanes.
+        by_voice=defaultdict(list)
+        for e in m.events: by_voice[e.staff,e.voice].append(e)
+        branches=[]
+        for _,es in sorted(by_voice.items()):
+            groups=[]
+            for e in sorted(es,key=lambda x:(x.at,x.length)):
+                same=next((g for g in groups if g[0].at==e.at and g[0].length==e.length and g[0].staccato==e.staccato and e.tone and all(x.tone and x.tone!=e.tone for x in g)),None)
+                if same: same.append(e)
+                else: groups.append([e])
+            lanes=[]
+            for g in groups:
+                e=g[0];lane=next((v for v in lanes if v[0]<=e.at),None)
+                if lane is None:lane=[F(0),[]];lanes.append(lane)
+                if lane[0]<e.at:lane[1].append(units(e.at-lane[0])+"p")
+                token=units(e.length)+("p" if e.tone is None else "".join(x.tone for x in g))
+                if e.staccato:token="ts("+token+")"
+                lane[1].append(token);lane[0]=e.at+e.length
+            branches.extend(lanes)
+        if not branches: branches=[[F(0),[]]]
+        if max(x[0] for x in branches)<m.length:
+            lane=max(branches,key=lambda x:x[0]);lane[1].append(units(m.length-lane[0])+"p");lane[0]=m.length
+        if len(branches)==1: block="("+" ".join(branches[0][1])+")"
+        else: block="["+" ".join("("+ " ".join(v)+")" for _,v in branches)+"]"
+        if m.key and m.key!=global_key: block=m.key+block
+        return block
+    part_strings=[]; expected=[]; measures_report=[]
+    for pid,ms in parts:
+        seq="("+"\n  "+"\n  ".join(emit_measure(ms[i]) for i in order)+"\n)"
+        name=names.get(pid)
+        if name and any(e.tone for m in ms for e in m.events): seq="u"+str(instruments.index(name)+1)+seq
+        part_strings.append(seq);at=F(0)
+        for occurrence,i in enumerate(order):
+            m=ms[i];measures_report.append({"part":pid,"occurrence":occurrence+1,"written_measure":m.number,"at_quarters":str(at),"duration_quarters":str(m.length),"key":m.key})
+            for e in m.events:
+                if e.tone:expected.append({"tone":e.tone,"at":str((at+e.at)*60/bpm),"duration":str(e.length*60/bpm),"key":m.key,"instrument":name,"techniques":["staccato"] if e.staccato else [],"part":pid,"staff":e.staff,"voice":e.voice})
+            at+=m.length
+    header=f"BPM{bpm};4R{grid};"+(global_key+";" if global_key else "")+("U("+",".join(instruments)+");" if instruments else "")
+    source=header+"\n"+(part_strings[0] if len(part_strings)==1 else "[\n"+"\n".join(part_strings)+"\n]")+"\n"
+    report={"profile":"explicit-nominal","bpm":str(bpm),"grid_per_quarter":grid,"written_measures":len(lengths),"performed_measures":len(order),"notes":len(expected),"duration":str(sum((lengths[i] for i in order),F(0))*60/bpm),"warnings":sorted(warnings),"measures":measures_report,"expected_notes":expected}
+    return source,report
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("file");p.add_argument("--output","--saida",required=True);p.add_argument("--report",required=True)
+    p.add_argument("--bpm");p.add_argument("--assume-mode",choices=["major","minor"])
+    a=p.parse_args()
+    try:
+        source,report=convert(a.file,a.bpm,a.assume_mode)
+        require(Path(a.output).resolve()!=Path(a.report).resolve(),"destinos devem ser distintos")
+        require(not Path(a.output).exists() and not Path(a.report).exists(),"destino já existe")
+        with open(a.output,"x",encoding="utf-8") as f:f.write(source)
+        with open(a.report,"x",encoding="utf-8") as f:json.dump(report,f,ensure_ascii=False,indent=2)
+        print(f"{report['notes']} notas; {report['performed_measures']} compassos executados; duração={report['duration']} s")
+        for w in report["warnings"]:print("AVISO:",w,file=sys.stderr)
+    except (ValueError,ZeroDivisionError,KeyError,TypeError,ET.ParseError,OSError) as e:
+        print("Conversão recusada:",e,file=sys.stderr);return 1
+    return 0
+
+if __name__=="__main__":sys.exit(main())

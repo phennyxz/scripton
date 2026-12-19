@@ -70,3 +70,16 @@ test('K local: normalização divisiva, comparação e compactação conservador
  assert.equal(compare(s,KHEAD+'4c4 4d4 4e4').status,'different');
  assert.equal(compare(s,compact(s)).status,'equivalent');assert.equal(compact(s),s);
 });
+
+test('adensamento por escopos: repetições de blocos e herança preservando U/K e técnicas',()=>{
+ const phrase='[K3c4(2c4 2d4 2e4 2f4) (ts(4g3) 4a3)]';
+ const s='BPM120;4R4;K4c4;U(flauta);u1('+Array(4).fill(phrase).join(' ')+')';
+ const c=compact(s);assert.ok(c.length<s.length);assert.ok(c.includes('^4'));assert.equal(compare(s,c).status,'equivalent');assert.equal(resolve(c).events.length,24);
+});
+test('adensamento não confunde repetição e sustentação nem inventa contexto',()=>{
+ const s='BPM120;4R4;4c4 4c4 4c4 4c4';const c=compact(s);
+ assert.equal(compare(s,c).status,'equivalent');assert.equal(resolve(c).events.length,4);
+ assert.equal(compare(s,'BPM120;4R4;16c4').status,'different');
+ const rel='BPM120;4R4;tS{4c4 4d4 4e4}';
+ assert.equal(compare(rel,compact(rel)).status,'equivalent');assert.equal(resolve(compact(rel)).relations[0].states.length,3);
+});

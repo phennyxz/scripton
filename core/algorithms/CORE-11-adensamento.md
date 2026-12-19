@@ -54,3 +54,7 @@ Não confundir redução textual com compressão binária ótima; custo pode ser
 ## Revisão de contexto local — 19/12/2026
 
 Não fundir trechos atravessando fronteiras K/k sem demonstração de equivalência dos contextos e relações; a política inicial pode deixar tais fontes intactas.
+
+## Perfil implementado alpha.4
+
+Gerar candidatos de serialização com herança de magnitude e oitava em sequências de eventos simples e repetições de sublistas textualmente idênticas (até 64 objetos por padrão). Preservar delimitadores, K/k, I/X/T/U, referências e supressões. Não fundir ataques em sustentação nem reorganizar arbitrariamente ramos paralelos. Selecionar somente candidatos estritamente menores com compare() equivalente no perfil nominal-observável. A saída original permanece quando não houver prova no perfil; não é um otimizador global. A extração automática de novas predefinições S ainda não é implementada.
