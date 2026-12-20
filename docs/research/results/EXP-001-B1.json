@@ -1,0 +1,262 @@
+{
+  "group": "B1",
+  "run": 50537181290,
+  "rows": [
+    {
+      "id": "B01",
+      "scope": "nominal_pitch_time",
+      "expected": {
+        "total": "2",
+        "events": [
+          [
+            67,
+            "0",
+            "2"
+          ]
+        ]
+      },
+      "sha256": "238efcbfc1b1a1f63366a4c5650ae05195252584d40cc69facda173e5f847085",
+      "stderr": "AVISO: BPM fornecido explicitamente pelo operador\nAVISO: claves e apresentação não codificadas\nAVISO: letra não traduzida\n",
+      "exit": 0,
+      "observed": {
+        "total": "2",
+        "events": [
+          [
+            67,
+            "0",
+            "2"
+          ]
+        ]
+      },
+      "status": "PASS",
+      "stage": "nominal"
+    },
+    {
+      "id": "B02",
+      "scope": "nominal_pitch_time",
+      "expected": {
+        "total": "5/2",
+        "events": [
+          [
+            72,
+            "0",
+            "1/2"
+          ],
+          [
+            69,
+            "1/2",
+            "2"
+          ],
+          [
+            52,
+            "1/2",
+            "2"
+          ]
+        ]
+      },
+      "sha256": "1a4c740d7b6b026158f2594f00633c31c71c1070ea11f005bdbea9074d9685fe",
+      "stderr": "AVISO: BPM fornecido explicitamente pelo operador\nAVISO: claves e apresentação não codificadas\n",
+      "exit": 0,
+      "observed": {
+        "total": "5/2",
+        "events": [
+          [
+            72,
+            "0",
+            "1/2"
+          ],
+          [
+            69,
+            "1/2",
+            "2"
+          ],
+          [
+            52,
+            "1/2",
+            "2"
+          ]
+        ]
+      },
+      "status": "PASS",
+      "stage": "nominal"
+    },
+    {
+      "id": "B03",
+      "scope": "nominal_pitch_time",
+      "expected": {
+        "total": "4",
+        "events": [
+          [
+            72,
+            "0",
+            "1/2"
+          ],
+          [
+            72,
+            "1/2",
+            "1/2"
+          ],
+          [
+            72,
+            "1",
+            "1/2"
+          ],
+          [
+            72,
+            "3/2",
+            "1/2"
+          ],
+          [
+            72,
+            "2",
+            "1"
+          ],
+          [
+            72,
+            "3",
+            "1"
+          ]
+        ]
+      },
+      "sha256": "9795a6ffef846fc5d38947f3123d9b635d098763600a7bf72e5f10f0ab2fed8d",
+      "stderr": "AVISO: BPM fornecido explicitamente pelo operador\nAVISO: claves e apresentação não codificadas\n",
+      "exit": 0,
+      "observed": {
+        "total": "4",
+        "events": [
+          [
+            72,
+            "0",
+            "1/2"
+          ],
+          [
+            72,
+            "1/2",
+            "1/2"
+          ],
+          [
+            72,
+            "1",
+            "1/2"
+          ],
+          [
+            72,
+            "3/2",
+            "1/2"
+          ],
+          [
+            72,
+            "2",
+            "1"
+          ],
+          [
+            72,
+            "3",
+            "1"
+          ]
+        ]
+      },
+      "status": "PASS",
+      "stage": "nominal"
+    },
+    {
+      "id": "B04",
+      "scope": "nominal_pitch_time",
+      "expected": {
+        "total": "1",
+        "events": [
+          [
+            69,
+            "0",
+            "1/2"
+          ],
+          [
+            65,
+            "0",
+            "1/2"
+          ]
+        ]
+      },
+      "sha256": "c915fc752d4e2e942489e6e499e7c85227a8d939b60957bbd384572fbac078d9",
+      "stderr": "AVISO: BPM fornecido explicitamente pelo operador\nAVISO: claves e apresentação não codificadas\nAVISO: contexto tonal/métrico parcial não pode ser escrito em K/k\n",
+      "exit": 0,
+      "observed": {
+        "total": "1",
+        "events": [
+          [
+            69,
+            "0",
+            "1/2"
+          ],
+          [
+            65,
+            "0",
+            "1/2"
+          ]
+        ]
+      },
+      "status": "PASS",
+      "stage": "nominal"
+    },
+    {
+      "id": "B05",
+      "scope": "nominal_pitch_time",
+      "expected": {
+        "total": "4",
+        "events": [
+          [
+            65,
+            "0",
+            "4"
+          ]
+        ]
+      },
+      "sha256": "748af2952913be4023f6e43993cc92668fb41f9ca4d639a80c284f85c393f70e",
+      "stderr": "AVISO: BPM fornecido explicitamente pelo operador\nAVISO: claves e apresentação não codificadas\nAVISO: modo tonal ausente na fonte; hipótese explícita: major\nAVISO: ties consolidados em ataques únicos; fronteiras gráficas mantidas no relatório\n",
+      "exit": 0,
+      "observed": {
+        "total": "4",
+        "events": [
+          [
+            65,
+            "0",
+            "4"
+          ]
+        ]
+      },
+      "status": "PASS",
+      "stage": "nominal"
+    },
+    {
+      "id": "B06",
+      "scope": "nominal_pitch_time",
+      "expected": {
+        "total": "12",
+        "events": []
+      },
+      "sha256": "7274c51cb5dd284419210aec9c9e1ddd4afc8b15aeedc9447e6cf30828d6c101",
+      "stderr": "AVISO: BPM fornecido explicitamente pelo operador\nAVISO: claves e apresentação não codificadas\n",
+      "exit": 0,
+      "observed": {
+        "total": "12",
+        "events": []
+      },
+      "status": "PASS",
+      "stage": "nominal"
+    },
+    {
+      "id": "B07",
+      "scope": "OUT_OF_SCOPE",
+      "expected": {
+        "total": null,
+        "events": []
+      },
+      "sha256": "1d19f51757677182996d9bc8c58b78c0a91cd031197b75c0273aa6f77de3e65c",
+      "stderr": "Conversão recusada: microtonalidade fora do alfabeto cromático\n",
+      "exit": 1,
+      "guard": "PASS",
+      "status": "OUT_OF_SCOPE"
+    }
+  ],
+  "conclusion": "success"
+}

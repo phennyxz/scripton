@@ -1,0 +1,2203 @@
+{
+  "group": "A",
+  "run": 50536777231,
+  "rows": [
+    {
+      "id": "A01",
+      "source": "BPM120;4R4;4c4 2p 2d4",
+      "checks": {
+        "syntax": true,
+        "expected": true,
+        "determinism": true,
+        "expand": true,
+        "normalize": true,
+        "compact": true
+      },
+      "observed": {
+        "total": "1",
+        "events": [
+          [
+            "0",
+            "1/2",
+            [
+              "c4"
+            ]
+          ],
+          [
+            "1/2",
+            "1/4",
+            []
+          ],
+          [
+            "3/4",
+            "1/4",
+            [
+              "d4"
+            ]
+          ]
+        ],
+        "relations": 0,
+        "instruments": [
+          null,
+          null,
+          null
+        ],
+        "modifiers": [
+          [
+            null,
+            null,
+            []
+          ],
+          [
+            null,
+            null,
+            []
+          ],
+          [
+            null,
+            null,
+            []
+          ]
+        ]
+      },
+      "differences": [],
+      "hashes": [
+        "de731776481b7fb64c06c0fb867fe8ae41b77658f583cc0430f903cad0f00333",
+        "de731776481b7fb64c06c0fb867fe8ae41b77658f583cc0430f903cad0f00333",
+        "de731776481b7fb64c06c0fb867fe8ae41b77658f583cc0430f903cad0f00333",
+        "de731776481b7fb64c06c0fb867fe8ae41b77658f583cc0430f903cad0f00333",
+        "de731776481b7fb64c06c0fb867fe8ae41b77658f583cc0430f903cad0f00333",
+        "de731776481b7fb64c06c0fb867fe8ae41b77658f583cc0430f903cad0f00333",
+        "de731776481b7fb64c06c0fb867fe8ae41b77658f583cc0430f903cad0f00333",
+        "de731776481b7fb64c06c0fb867fe8ae41b77658f583cc0430f903cad0f00333",
+        "de731776481b7fb64c06c0fb867fe8ae41b77658f583cc0430f903cad0f00333",
+        "de731776481b7fb64c06c0fb867fe8ae41b77658f583cc0430f903cad0f00333"
+      ],
+      "expand": {
+        "source": "BPM120;UPM480;4R4;+4c4 +2p +2d4",
+        "observed": {
+          "total": "1",
+          "events": [
+            [
+              "0",
+              "1/2",
+              [
+                "c4"
+              ]
+            ],
+            [
+              "1/2",
+              "1/4",
+              []
+            ],
+            [
+              "3/4",
+              "1/4",
+              [
+                "d4"
+              ]
+            ]
+          ],
+          "relations": 0,
+          "instruments": [
+            null,
+            null,
+            null
+          ],
+          "modifiers": [
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ]
+          ]
+        },
+        "comparison": "equivalent"
+      },
+      "normalize": {
+        "source": "BPM120;UPM240;4R2;+2c4 +1p +1d4",
+        "observed": {
+          "total": "1",
+          "events": [
+            [
+              "0",
+              "1/2",
+              [
+                "c4"
+              ]
+            ],
+            [
+              "1/2",
+              "1/4",
+              []
+            ],
+            [
+              "3/4",
+              "1/4",
+              [
+                "d4"
+              ]
+            ]
+          ],
+          "relations": 0,
+          "instruments": [
+            null,
+            null,
+            null
+          ],
+          "modifiers": [
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ]
+          ]
+        },
+        "comparison": "equivalent"
+      },
+      "compact": {
+        "source": "BPM120;4R4;4c4 2p 2d4",
+        "observed": {
+          "total": "1",
+          "events": [
+            [
+              "0",
+              "1/2",
+              [
+                "c4"
+              ]
+            ],
+            [
+              "1/2",
+              "1/4",
+              []
+            ],
+            [
+              "3/4",
+              "1/4",
+              [
+                "d4"
+              ]
+            ]
+          ],
+          "relations": 0,
+          "instruments": [
+            null,
+            null,
+            null
+          ],
+          "modifiers": [
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ]
+          ]
+        },
+        "comparison": "equivalent"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A02",
+      "source": "BPM120;4R4;[4ceg4 (2a3 2b3)]",
+      "checks": {
+        "syntax": true,
+        "expected": true,
+        "determinism": true,
+        "expand": true,
+        "normalize": true,
+        "compact": true
+      },
+      "observed": {
+        "total": "1/2",
+        "events": [
+          [
+            "0",
+            "1/2",
+            [
+              "c4",
+              "e4",
+              "g4"
+            ]
+          ],
+          [
+            "0",
+            "1/4",
+            [
+              "a3"
+            ]
+          ],
+          [
+            "1/4",
+            "1/4",
+            [
+              "b3"
+            ]
+          ]
+        ],
+        "relations": 0,
+        "instruments": [
+          null,
+          null,
+          null
+        ],
+        "modifiers": [
+          [
+            null,
+            null,
+            []
+          ],
+          [
+            null,
+            null,
+            []
+          ],
+          [
+            null,
+            null,
+            []
+          ]
+        ]
+      },
+      "differences": [],
+      "hashes": [
+        "00f93e393dbf4b80bfcb55e032d6bbe8302c302221a65445e7b9adf4f742fca7",
+        "00f93e393dbf4b80bfcb55e032d6bbe8302c302221a65445e7b9adf4f742fca7",
+        "00f93e393dbf4b80bfcb55e032d6bbe8302c302221a65445e7b9adf4f742fca7",
+        "00f93e393dbf4b80bfcb55e032d6bbe8302c302221a65445e7b9adf4f742fca7",
+        "00f93e393dbf4b80bfcb55e032d6bbe8302c302221a65445e7b9adf4f742fca7",
+        "00f93e393dbf4b80bfcb55e032d6bbe8302c302221a65445e7b9adf4f742fca7",
+        "00f93e393dbf4b80bfcb55e032d6bbe8302c302221a65445e7b9adf4f742fca7",
+        "00f93e393dbf4b80bfcb55e032d6bbe8302c302221a65445e7b9adf4f742fca7",
+        "00f93e393dbf4b80bfcb55e032d6bbe8302c302221a65445e7b9adf4f742fca7",
+        "00f93e393dbf4b80bfcb55e032d6bbe8302c302221a65445e7b9adf4f742fca7"
+      ],
+      "expand": {
+        "source": "BPM120;UPM480;4R4;[+4ceg4 (+2a3 +2b3)]",
+        "observed": {
+          "total": "1/2",
+          "events": [
+            [
+              "0",
+              "1/2",
+              [
+                "c4",
+                "e4",
+                "g4"
+              ]
+            ],
+            [
+              "0",
+              "1/4",
+              [
+                "a3"
+              ]
+            ],
+            [
+              "1/4",
+              "1/4",
+              [
+                "b3"
+              ]
+            ]
+          ],
+          "relations": 0,
+          "instruments": [
+            null,
+            null,
+            null
+          ],
+          "modifiers": [
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ]
+          ]
+        },
+        "comparison": "equivalent"
+      },
+      "normalize": {
+        "source": "BPM120;UPM240;4R2;[+2ceg4 (+1a3 +1b3)]",
+        "observed": {
+          "total": "1/2",
+          "events": [
+            [
+              "0",
+              "1/2",
+              [
+                "c4",
+                "e4",
+                "g4"
+              ]
+            ],
+            [
+              "0",
+              "1/4",
+              [
+                "a3"
+              ]
+            ],
+            [
+              "1/4",
+              "1/4",
+              [
+                "b3"
+              ]
+            ]
+          ],
+          "relations": 0,
+          "instruments": [
+            null,
+            null,
+            null
+          ],
+          "modifiers": [
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ]
+          ]
+        },
+        "comparison": "equivalent"
+      },
+      "compact": {
+        "source": "BPM120;4R4;[4ceg4 (2a3 2b3)]",
+        "observed": {
+          "total": "1/2",
+          "events": [
+            [
+              "0",
+              "1/2",
+              [
+                "c4",
+                "e4",
+                "g4"
+              ]
+            ],
+            [
+              "0",
+              "1/4",
+              [
+                "a3"
+              ]
+            ],
+            [
+              "1/4",
+              "1/4",
+              [
+                "b3"
+              ]
+            ]
+          ],
+          "relations": 0,
+          "instruments": [
+            null,
+            null,
+            null
+          ],
+          "modifiers": [
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ]
+          ]
+        },
+        "comparison": "equivalent"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A03",
+      "source": "BPM120;4R-4;4(c d e)4",
+      "checks": {
+        "syntax": true,
+        "expected": true,
+        "determinism": true,
+        "expand": true,
+        "normalize": true,
+        "compact": true
+      },
+      "observed": {
+        "total": "3/8",
+        "events": [
+          [
+            "0",
+            "1/8",
+            [
+              "c4"
+            ]
+          ],
+          [
+            "1/8",
+            "1/8",
+            [
+              "d4"
+            ]
+          ],
+          [
+            "1/4",
+            "1/8",
+            [
+              "e4"
+            ]
+          ]
+        ],
+        "relations": 0,
+        "instruments": [
+          null,
+          null,
+          null
+        ],
+        "modifiers": [
+          [
+            null,
+            null,
+            []
+          ],
+          [
+            null,
+            null,
+            []
+          ],
+          [
+            null,
+            null,
+            []
+          ]
+        ]
+      },
+      "differences": [],
+      "hashes": [
+        "065f08ba465cc821e98d4bbf73a7579a9acbced49956887fef002766f4ab996c",
+        "065f08ba465cc821e98d4bbf73a7579a9acbced49956887fef002766f4ab996c",
+        "065f08ba465cc821e98d4bbf73a7579a9acbced49956887fef002766f4ab996c",
+        "065f08ba465cc821e98d4bbf73a7579a9acbced49956887fef002766f4ab996c",
+        "065f08ba465cc821e98d4bbf73a7579a9acbced49956887fef002766f4ab996c",
+        "065f08ba465cc821e98d4bbf73a7579a9acbced49956887fef002766f4ab996c",
+        "065f08ba465cc821e98d4bbf73a7579a9acbced49956887fef002766f4ab996c",
+        "065f08ba465cc821e98d4bbf73a7579a9acbced49956887fef002766f4ab996c",
+        "065f08ba465cc821e98d4bbf73a7579a9acbced49956887fef002766f4ab996c",
+        "065f08ba465cc821e98d4bbf73a7579a9acbced49956887fef002766f4ab996c"
+      ],
+      "expand": {
+        "source": "BPM120;UPM480;4R-4;(-4c4 -4d4 -4e4)",
+        "observed": {
+          "total": "3/8",
+          "events": [
+            [
+              "0",
+              "1/8",
+              [
+                "c4"
+              ]
+            ],
+            [
+              "1/8",
+              "1/8",
+              [
+                "d4"
+              ]
+            ],
+            [
+              "1/4",
+              "1/8",
+              [
+                "e4"
+              ]
+            ]
+          ],
+          "relations": 0,
+          "instruments": [
+            null,
+            null,
+            null
+          ],
+          "modifiers": [
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ]
+          ]
+        },
+        "comparison": "equivalent"
+      },
+      "normalize": {
+        "source": "BPM120;UPM480;4R4;(+1c4 +1d4 +1e4)",
+        "observed": {
+          "total": "3/8",
+          "events": [
+            [
+              "0",
+              "1/8",
+              [
+                "c4"
+              ]
+            ],
+            [
+              "1/8",
+              "1/8",
+              [
+                "d4"
+              ]
+            ],
+            [
+              "1/4",
+              "1/8",
+              [
+                "e4"
+              ]
+            ]
+          ],
+          "relations": 0,
+          "instruments": [
+            null,
+            null,
+            null
+          ],
+          "modifiers": [
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ]
+          ]
+        },
+        "comparison": "equivalent"
+      },
+      "compact": {
+        "source": "BPM120;4R-4;4(c d e)4",
+        "observed": {
+          "total": "3/8",
+          "events": [
+            [
+              "0",
+              "1/8",
+              [
+                "c4"
+              ]
+            ],
+            [
+              "1/8",
+              "1/8",
+              [
+                "d4"
+              ]
+            ],
+            [
+              "1/4",
+              "1/8",
+              [
+                "e4"
+              ]
+            ]
+          ],
+          "relations": 0,
+          "instruments": [
+            null,
+            null,
+            null
+          ],
+          "modifiers": [
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ]
+          ]
+        },
+        "comparison": "equivalent"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A04",
+      "source": "BPM120;4R4;2c4^3",
+      "checks": {
+        "syntax": true,
+        "expected": true,
+        "determinism": true,
+        "expand": true,
+        "normalize": true,
+        "compact": true
+      },
+      "observed": {
+        "total": "3/4",
+        "events": [
+          [
+            "0",
+            "1/4",
+            [
+              "c4"
+            ]
+          ],
+          [
+            "1/4",
+            "1/4",
+            [
+              "c4"
+            ]
+          ],
+          [
+            "1/2",
+            "1/4",
+            [
+              "c4"
+            ]
+          ]
+        ],
+        "relations": 0,
+        "instruments": [
+          null,
+          null,
+          null
+        ],
+        "modifiers": [
+          [
+            null,
+            null,
+            []
+          ],
+          [
+            null,
+            null,
+            []
+          ],
+          [
+            null,
+            null,
+            []
+          ]
+        ]
+      },
+      "differences": [],
+      "hashes": [
+        "b0b83dfe8633a2c34833a7f8a57ea5a11c09f191b3b1a06996972f99ad7c7b0d",
+        "b0b83dfe8633a2c34833a7f8a57ea5a11c09f191b3b1a06996972f99ad7c7b0d",
+        "b0b83dfe8633a2c34833a7f8a57ea5a11c09f191b3b1a06996972f99ad7c7b0d",
+        "b0b83dfe8633a2c34833a7f8a57ea5a11c09f191b3b1a06996972f99ad7c7b0d",
+        "b0b83dfe8633a2c34833a7f8a57ea5a11c09f191b3b1a06996972f99ad7c7b0d",
+        "b0b83dfe8633a2c34833a7f8a57ea5a11c09f191b3b1a06996972f99ad7c7b0d",
+        "b0b83dfe8633a2c34833a7f8a57ea5a11c09f191b3b1a06996972f99ad7c7b0d",
+        "b0b83dfe8633a2c34833a7f8a57ea5a11c09f191b3b1a06996972f99ad7c7b0d",
+        "b0b83dfe8633a2c34833a7f8a57ea5a11c09f191b3b1a06996972f99ad7c7b0d",
+        "b0b83dfe8633a2c34833a7f8a57ea5a11c09f191b3b1a06996972f99ad7c7b0d"
+      ],
+      "expand": {
+        "source": "BPM120;UPM480;4R4;(+2c4 +2c4 +2c4)",
+        "observed": {
+          "total": "3/4",
+          "events": [
+            [
+              "0",
+              "1/4",
+              [
+                "c4"
+              ]
+            ],
+            [
+              "1/4",
+              "1/4",
+              [
+                "c4"
+              ]
+            ],
+            [
+              "1/2",
+              "1/4",
+              [
+                "c4"
+              ]
+            ]
+          ],
+          "relations": 0,
+          "instruments": [
+            null,
+            null,
+            null
+          ],
+          "modifiers": [
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ]
+          ]
+        },
+        "comparison": "equivalent"
+      },
+      "normalize": {
+        "source": "BPM120;UPM240;4R2;(+1c4 +1c4 +1c4)",
+        "observed": {
+          "total": "3/4",
+          "events": [
+            [
+              "0",
+              "1/4",
+              [
+                "c4"
+              ]
+            ],
+            [
+              "1/4",
+              "1/4",
+              [
+                "c4"
+              ]
+            ],
+            [
+              "1/2",
+              "1/4",
+              [
+                "c4"
+              ]
+            ]
+          ],
+          "relations": 0,
+          "instruments": [
+            null,
+            null,
+            null
+          ],
+          "modifiers": [
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ]
+          ]
+        },
+        "comparison": "equivalent"
+      },
+      "compact": {
+        "source": "BPM120;4R4;2c4^3",
+        "observed": {
+          "total": "3/4",
+          "events": [
+            [
+              "0",
+              "1/4",
+              [
+                "c4"
+              ]
+            ],
+            [
+              "1/4",
+              "1/4",
+              [
+                "c4"
+              ]
+            ],
+            [
+              "1/2",
+              "1/4",
+              [
+                "c4"
+              ]
+            ]
+          ],
+          "relations": 0,
+          "instruments": [
+            null,
+            null,
+            null
+          ],
+          "modifiers": [
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ]
+          ]
+        },
+        "comparison": "equivalent"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A05",
+      "source": "BPM120;4R4;6c4",
+      "checks": {
+        "syntax": true,
+        "expected": true,
+        "determinism": true,
+        "expand": true,
+        "normalize": true,
+        "compact": true
+      },
+      "observed": {
+        "total": "3/4",
+        "events": [
+          [
+            "0",
+            "3/4",
+            [
+              "c4"
+            ]
+          ]
+        ],
+        "relations": 0,
+        "instruments": [
+          null
+        ],
+        "modifiers": [
+          [
+            null,
+            null,
+            []
+          ]
+        ]
+      },
+      "differences": [],
+      "hashes": [
+        "367f1ed0616f3551e45c8b845ec248ff35f56f1c644d97cd8df5d8068514d98b",
+        "367f1ed0616f3551e45c8b845ec248ff35f56f1c644d97cd8df5d8068514d98b",
+        "367f1ed0616f3551e45c8b845ec248ff35f56f1c644d97cd8df5d8068514d98b",
+        "367f1ed0616f3551e45c8b845ec248ff35f56f1c644d97cd8df5d8068514d98b",
+        "367f1ed0616f3551e45c8b845ec248ff35f56f1c644d97cd8df5d8068514d98b",
+        "367f1ed0616f3551e45c8b845ec248ff35f56f1c644d97cd8df5d8068514d98b",
+        "367f1ed0616f3551e45c8b845ec248ff35f56f1c644d97cd8df5d8068514d98b",
+        "367f1ed0616f3551e45c8b845ec248ff35f56f1c644d97cd8df5d8068514d98b",
+        "367f1ed0616f3551e45c8b845ec248ff35f56f1c644d97cd8df5d8068514d98b",
+        "367f1ed0616f3551e45c8b845ec248ff35f56f1c644d97cd8df5d8068514d98b"
+      ],
+      "expand": {
+        "source": "BPM120;UPM480;4R4;+6c4",
+        "observed": {
+          "total": "3/4",
+          "events": [
+            [
+              "0",
+              "3/4",
+              [
+                "c4"
+              ]
+            ]
+          ],
+          "relations": 0,
+          "instruments": [
+            null
+          ],
+          "modifiers": [
+            [
+              null,
+              null,
+              []
+            ]
+          ]
+        },
+        "comparison": "equivalent"
+      },
+      "normalize": {
+        "source": "BPM120;UPM80;4R2/3;+1c4",
+        "observed": {
+          "total": "3/4",
+          "events": [
+            [
+              "0",
+              "3/4",
+              [
+                "c4"
+              ]
+            ]
+          ],
+          "relations": 0,
+          "instruments": [
+            null
+          ],
+          "modifiers": [
+            [
+              null,
+              null,
+              []
+            ]
+          ]
+        },
+        "comparison": "equivalent"
+      },
+      "compact": {
+        "source": "BPM120;4R4;6c4",
+        "observed": {
+          "total": "3/4",
+          "events": [
+            [
+              "0",
+              "3/4",
+              [
+                "c4"
+              ]
+            ]
+          ],
+          "relations": 0,
+          "instruments": [
+            null
+          ],
+          "modifiers": [
+            [
+              null,
+              null,
+              []
+            ]
+          ]
+        },
+        "comparison": "equivalent"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A06",
+      "source": "BPM120;4R4;S(2(c d)4);s1^2",
+      "checks": {
+        "syntax": true,
+        "expected": true,
+        "determinism": true,
+        "expand": true,
+        "normalize": true,
+        "compact": true
+      },
+      "observed": {
+        "total": "1",
+        "events": [
+          [
+            "0",
+            "1/4",
+            [
+              "c4"
+            ]
+          ],
+          [
+            "1/4",
+            "1/4",
+            [
+              "d4"
+            ]
+          ],
+          [
+            "1/2",
+            "1/4",
+            [
+              "c4"
+            ]
+          ],
+          [
+            "3/4",
+            "1/4",
+            [
+              "d4"
+            ]
+          ]
+        ],
+        "relations": 0,
+        "instruments": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "modifiers": [
+          [
+            null,
+            null,
+            []
+          ],
+          [
+            null,
+            null,
+            []
+          ],
+          [
+            null,
+            null,
+            []
+          ],
+          [
+            null,
+            null,
+            []
+          ]
+        ]
+      },
+      "differences": [],
+      "hashes": [
+        "395c6bd56048885dd71699144cbffa64221874ac50495407743d11b70f531781",
+        "395c6bd56048885dd71699144cbffa64221874ac50495407743d11b70f531781",
+        "395c6bd56048885dd71699144cbffa64221874ac50495407743d11b70f531781",
+        "395c6bd56048885dd71699144cbffa64221874ac50495407743d11b70f531781",
+        "395c6bd56048885dd71699144cbffa64221874ac50495407743d11b70f531781",
+        "395c6bd56048885dd71699144cbffa64221874ac50495407743d11b70f531781",
+        "395c6bd56048885dd71699144cbffa64221874ac50495407743d11b70f531781",
+        "395c6bd56048885dd71699144cbffa64221874ac50495407743d11b70f531781",
+        "395c6bd56048885dd71699144cbffa64221874ac50495407743d11b70f531781",
+        "395c6bd56048885dd71699144cbffa64221874ac50495407743d11b70f531781"
+      ],
+      "expand": {
+        "source": "BPM120;UPM480;4R4;(((+2c4 +2d4)) ((+2c4 +2d4)))",
+        "observed": {
+          "total": "1",
+          "events": [
+            [
+              "0",
+              "1/4",
+              [
+                "c4"
+              ]
+            ],
+            [
+              "1/4",
+              "1/4",
+              [
+                "d4"
+              ]
+            ],
+            [
+              "1/2",
+              "1/4",
+              [
+                "c4"
+              ]
+            ],
+            [
+              "3/4",
+              "1/4",
+              [
+                "d4"
+              ]
+            ]
+          ],
+          "relations": 0,
+          "instruments": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "modifiers": [
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ]
+          ]
+        },
+        "comparison": "equivalent"
+      },
+      "normalize": {
+        "source": "BPM120;UPM240;4R2;(((+1c4 +1d4)) ((+1c4 +1d4)))",
+        "observed": {
+          "total": "1",
+          "events": [
+            [
+              "0",
+              "1/4",
+              [
+                "c4"
+              ]
+            ],
+            [
+              "1/4",
+              "1/4",
+              [
+                "d4"
+              ]
+            ],
+            [
+              "1/2",
+              "1/4",
+              [
+                "c4"
+              ]
+            ],
+            [
+              "3/4",
+              "1/4",
+              [
+                "d4"
+              ]
+            ]
+          ],
+          "relations": 0,
+          "instruments": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "modifiers": [
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ]
+          ]
+        },
+        "comparison": "equivalent"
+      },
+      "compact": {
+        "source": "BPM120;4R4;S(2(c d)4);s1^2",
+        "observed": {
+          "total": "1",
+          "events": [
+            [
+              "0",
+              "1/4",
+              [
+                "c4"
+              ]
+            ],
+            [
+              "1/4",
+              "1/4",
+              [
+                "d4"
+              ]
+            ],
+            [
+              "1/2",
+              "1/4",
+              [
+                "c4"
+              ]
+            ],
+            [
+              "3/4",
+              "1/4",
+              [
+                "d4"
+              ]
+            ]
+          ],
+          "relations": 0,
+          "instruments": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "modifiers": [
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ]
+          ]
+        },
+        "comparison": "equivalent"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A07",
+      "source": "BPM120;4R4;tS{4e4 4g4}",
+      "checks": {
+        "syntax": true,
+        "expected": true,
+        "determinism": true,
+        "expand": true,
+        "normalize": true,
+        "compact": true
+      },
+      "observed": {
+        "total": "1",
+        "events": [
+          [
+            "0",
+            "1/2",
+            [
+              "e4"
+            ]
+          ],
+          [
+            "1/2",
+            "1/2",
+            [
+              "g4"
+            ]
+          ]
+        ],
+        "relations": 1,
+        "instruments": [
+          null,
+          null
+        ],
+        "modifiers": [
+          [
+            null,
+            null,
+            [
+              "slide"
+            ]
+          ],
+          [
+            null,
+            null,
+            [
+              "slide"
+            ]
+          ]
+        ]
+      },
+      "differences": [],
+      "hashes": [
+        "f397acdc1af9e604cc627bab42ea7cf78952d8954a30fe4ad31e547a943f5d31",
+        "f397acdc1af9e604cc627bab42ea7cf78952d8954a30fe4ad31e547a943f5d31",
+        "f397acdc1af9e604cc627bab42ea7cf78952d8954a30fe4ad31e547a943f5d31",
+        "f397acdc1af9e604cc627bab42ea7cf78952d8954a30fe4ad31e547a943f5d31",
+        "f397acdc1af9e604cc627bab42ea7cf78952d8954a30fe4ad31e547a943f5d31",
+        "f397acdc1af9e604cc627bab42ea7cf78952d8954a30fe4ad31e547a943f5d31",
+        "f397acdc1af9e604cc627bab42ea7cf78952d8954a30fe4ad31e547a943f5d31",
+        "f397acdc1af9e604cc627bab42ea7cf78952d8954a30fe4ad31e547a943f5d31",
+        "f397acdc1af9e604cc627bab42ea7cf78952d8954a30fe4ad31e547a943f5d31",
+        "f397acdc1af9e604cc627bab42ea7cf78952d8954a30fe4ad31e547a943f5d31"
+      ],
+      "expand": {
+        "source": "BPM120;UPM480;4R4;tS{+4e4 +4g4}",
+        "observed": {
+          "total": "1",
+          "events": [
+            [
+              "0",
+              "1/2",
+              [
+                "e4"
+              ]
+            ],
+            [
+              "1/2",
+              "1/2",
+              [
+                "g4"
+              ]
+            ]
+          ],
+          "relations": 1,
+          "instruments": [
+            null,
+            null
+          ],
+          "modifiers": [
+            [
+              null,
+              null,
+              [
+                "slide"
+              ]
+            ],
+            [
+              null,
+              null,
+              [
+                "slide"
+              ]
+            ]
+          ]
+        },
+        "comparison": "equivalent"
+      },
+      "normalize": {
+        "source": "BPM120;UPM120;4R1;tS{+1e4 +1g4}",
+        "observed": {
+          "total": "1",
+          "events": [
+            [
+              "0",
+              "1/2",
+              [
+                "e4"
+              ]
+            ],
+            [
+              "1/2",
+              "1/2",
+              [
+                "g4"
+              ]
+            ]
+          ],
+          "relations": 1,
+          "instruments": [
+            null,
+            null
+          ],
+          "modifiers": [
+            [
+              null,
+              null,
+              [
+                "slide"
+              ]
+            ],
+            [
+              null,
+              null,
+              [
+                "slide"
+              ]
+            ]
+          ]
+        },
+        "comparison": "equivalent"
+      },
+      "compact": {
+        "source": "BPM120;4R4;tS{4e4 4g4}",
+        "observed": {
+          "total": "1",
+          "events": [
+            [
+              "0",
+              "1/2",
+              [
+                "e4"
+              ]
+            ],
+            [
+              "1/2",
+              "1/2",
+              [
+                "g4"
+              ]
+            ]
+          ],
+          "relations": 1,
+          "instruments": [
+            null,
+            null
+          ],
+          "modifiers": [
+            [
+              null,
+              null,
+              [
+                "slide"
+              ]
+            ],
+            [
+              null,
+              null,
+              [
+                "slide"
+              ]
+            ]
+          ]
+        },
+        "comparison": "equivalent"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A08",
+      "source": "BPM120;4R4;U(a,b);u1(4c4 u0(4d4) u2(4e4) 4f4)",
+      "checks": {
+        "syntax": true,
+        "expected": true,
+        "determinism": true,
+        "expand": true,
+        "normalize": true,
+        "compact": true
+      },
+      "observed": {
+        "total": "2",
+        "events": [
+          [
+            "0",
+            "1/2",
+            [
+              "c4"
+            ]
+          ],
+          [
+            "1/2",
+            "1/2",
+            [
+              "d4"
+            ]
+          ],
+          [
+            "1",
+            "1/2",
+            [
+              "e4"
+            ]
+          ],
+          [
+            "3/2",
+            "1/2",
+            [
+              "f4"
+            ]
+          ]
+        ],
+        "relations": 0,
+        "instruments": [
+          "a",
+          null,
+          "b",
+          "a"
+        ],
+        "modifiers": [
+          [
+            null,
+            null,
+            []
+          ],
+          [
+            null,
+            null,
+            []
+          ],
+          [
+            null,
+            null,
+            []
+          ],
+          [
+            null,
+            null,
+            []
+          ]
+        ]
+      },
+      "differences": [],
+      "hashes": [
+        "5139c4e0d041272b00f5809c1ef9c3f34498101a172d9d631fd77aa1201de006",
+        "5139c4e0d041272b00f5809c1ef9c3f34498101a172d9d631fd77aa1201de006",
+        "5139c4e0d041272b00f5809c1ef9c3f34498101a172d9d631fd77aa1201de006",
+        "5139c4e0d041272b00f5809c1ef9c3f34498101a172d9d631fd77aa1201de006",
+        "5139c4e0d041272b00f5809c1ef9c3f34498101a172d9d631fd77aa1201de006",
+        "5139c4e0d041272b00f5809c1ef9c3f34498101a172d9d631fd77aa1201de006",
+        "5139c4e0d041272b00f5809c1ef9c3f34498101a172d9d631fd77aa1201de006",
+        "5139c4e0d041272b00f5809c1ef9c3f34498101a172d9d631fd77aa1201de006",
+        "5139c4e0d041272b00f5809c1ef9c3f34498101a172d9d631fd77aa1201de006",
+        "5139c4e0d041272b00f5809c1ef9c3f34498101a172d9d631fd77aa1201de006"
+      ],
+      "expand": {
+        "source": "BPM120;UPM480;4R4;U(a,b);u1 (+4c4 u0 (+4d4) u2 (+4e4) +4f4)",
+        "observed": {
+          "total": "2",
+          "events": [
+            [
+              "0",
+              "1/2",
+              [
+                "c4"
+              ]
+            ],
+            [
+              "1/2",
+              "1/2",
+              [
+                "d4"
+              ]
+            ],
+            [
+              "1",
+              "1/2",
+              [
+                "e4"
+              ]
+            ],
+            [
+              "3/2",
+              "1/2",
+              [
+                "f4"
+              ]
+            ]
+          ],
+          "relations": 0,
+          "instruments": [
+            "a",
+            null,
+            "b",
+            "a"
+          ],
+          "modifiers": [
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ]
+          ]
+        },
+        "comparison": "equivalent"
+      },
+      "normalize": {
+        "source": "BPM120;UPM120;4R1;U(a,b);u1 (+1c4 u0 (+1d4) u2 (+1e4) +1f4)",
+        "observed": {
+          "total": "2",
+          "events": [
+            [
+              "0",
+              "1/2",
+              [
+                "c4"
+              ]
+            ],
+            [
+              "1/2",
+              "1/2",
+              [
+                "d4"
+              ]
+            ],
+            [
+              "1",
+              "1/2",
+              [
+                "e4"
+              ]
+            ],
+            [
+              "3/2",
+              "1/2",
+              [
+                "f4"
+              ]
+            ]
+          ],
+          "relations": 0,
+          "instruments": [
+            "a",
+            null,
+            "b",
+            "a"
+          ],
+          "modifiers": [
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ]
+          ]
+        },
+        "comparison": "equivalent"
+      },
+      "compact": {
+        "source": "BPM120;4R4;U(a,b);u1(4c4 u0(4d4) u2(4e4) 4f4)",
+        "observed": {
+          "total": "2",
+          "events": [
+            [
+              "0",
+              "1/2",
+              [
+                "c4"
+              ]
+            ],
+            [
+              "1/2",
+              "1/2",
+              [
+                "d4"
+              ]
+            ],
+            [
+              "1",
+              "1/2",
+              [
+                "e4"
+              ]
+            ],
+            [
+              "3/2",
+              "1/2",
+              [
+                "f4"
+              ]
+            ]
+          ],
+          "relations": 0,
+          "instruments": [
+            "a",
+            null,
+            "b",
+            "a"
+          ],
+          "modifiers": [
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ],
+            [
+              null,
+              null,
+              []
+            ]
+          ]
+        },
+        "comparison": "equivalent"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A09",
+      "source": "BPM120;4R4;I(suave);X(alegre);ix1 ts(4c4) 4d4",
+      "checks": {
+        "syntax": true,
+        "expected": true,
+        "determinism": true,
+        "expand": true,
+        "normalize": true,
+        "compact": true
+      },
+      "observed": {
+        "total": "1",
+        "events": [
+          [
+            "0",
+            "1/2",
+            [
+              "c4"
+            ]
+          ],
+          [
+            "1/2",
+            "1/2",
+            [
+              "d4"
+            ]
+          ]
+        ],
+        "relations": 0,
+        "instruments": [
+          null,
+          null
+        ],
+        "modifiers": [
+          [
+            "suave",
+            "alegre",
+            [
+              "staccato"
+            ]
+          ],
+          [
+            null,
+            null,
+            []
+          ]
+        ]
+      },
+      "differences": [],
+      "hashes": [
+        "df57c67d22e4dac1f8216d0be25ea6ec307301d329ea4a3e9e348ee8aff1b5d9",
+        "df57c67d22e4dac1f8216d0be25ea6ec307301d329ea4a3e9e348ee8aff1b5d9",
+        "df57c67d22e4dac1f8216d0be25ea6ec307301d329ea4a3e9e348ee8aff1b5d9",
+        "df57c67d22e4dac1f8216d0be25ea6ec307301d329ea4a3e9e348ee8aff1b5d9",
+        "df57c67d22e4dac1f8216d0be25ea6ec307301d329ea4a3e9e348ee8aff1b5d9",
+        "df57c67d22e4dac1f8216d0be25ea6ec307301d329ea4a3e9e348ee8aff1b5d9",
+        "df57c67d22e4dac1f8216d0be25ea6ec307301d329ea4a3e9e348ee8aff1b5d9",
+        "df57c67d22e4dac1f8216d0be25ea6ec307301d329ea4a3e9e348ee8aff1b5d9",
+        "df57c67d22e4dac1f8216d0be25ea6ec307301d329ea4a3e9e348ee8aff1b5d9",
+        "df57c67d22e4dac1f8216d0be25ea6ec307301d329ea4a3e9e348ee8aff1b5d9"
+      ],
+      "expand": {
+        "source": "BPM120;UPM480;4R4;I(suave);X(alegre);i1 x1 ts(+4c4) +4d4",
+        "observed": {
+          "total": "1",
+          "events": [
+            [
+              "0",
+              "1/2",
+              [
+                "c4"
+              ]
+            ],
+            [
+              "1/2",
+              "1/2",
+              [
+                "d4"
+              ]
+            ]
+          ],
+          "relations": 0,
+          "instruments": [
+            null,
+            null
+          ],
+          "modifiers": [
+            [
+              "suave",
+              "alegre",
+              [
+                "staccato"
+              ]
+            ],
+            [
+              null,
+              null,
+              []
+            ]
+          ]
+        },
+        "comparison": "equivalent"
+      },
+      "normalize": {
+        "source": "BPM120;UPM120;4R1;I(suave);X(alegre);i1 x1 ts(+1c4) +1d4",
+        "observed": {
+          "total": "1",
+          "events": [
+            [
+              "0",
+              "1/2",
+              [
+                "c4"
+              ]
+            ],
+            [
+              "1/2",
+              "1/2",
+              [
+                "d4"
+              ]
+            ]
+          ],
+          "relations": 0,
+          "instruments": [
+            null,
+            null
+          ],
+          "modifiers": [
+            [
+              "suave",
+              "alegre",
+              [
+                "staccato"
+              ]
+            ],
+            [
+              null,
+              null,
+              []
+            ]
+          ]
+        },
+        "comparison": "equivalent"
+      },
+      "compact": {
+        "source": "BPM120;4R4;I(suave);X(alegre);ix1 ts(4c4) 4d4",
+        "observed": {
+          "total": "1",
+          "events": [
+            [
+              "0",
+              "1/2",
+              [
+                "c4"
+              ]
+            ],
+            [
+              "1/2",
+              "1/2",
+              [
+                "d4"
+              ]
+            ]
+          ],
+          "relations": 0,
+          "instruments": [
+            null,
+            null
+          ],
+          "modifiers": [
+            [
+              "suave",
+              "alegre",
+              [
+                "staccato"
+              ]
+            ],
+            [
+              null,
+              null,
+              []
+            ]
+          ]
+        },
+        "comparison": "equivalent"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A10",
+      "source": "BPM120;4R4;4c-1",
+      "checks": {
+        "syntax": true,
+        "expected": true,
+        "determinism": true,
+        "expand": true,
+        "normalize": true,
+        "compact": true
+      },
+      "observed": {
+        "total": "1/2",
+        "events": [
+          [
+            "0",
+            "1/2",
+            [
+              "c-1"
+            ]
+          ]
+        ],
+        "relations": 0,
+        "instruments": [
+          null
+        ],
+        "modifiers": [
+          [
+            null,
+            null,
+            []
+          ]
+        ]
+      },
+      "differences": [],
+      "hashes": [
+        "aee3a64c309b97e81771171b81e0ab358a3028f4ced4cf0e860ff288c5a53078",
+        "aee3a64c309b97e81771171b81e0ab358a3028f4ced4cf0e860ff288c5a53078",
+        "aee3a64c309b97e81771171b81e0ab358a3028f4ced4cf0e860ff288c5a53078",
+        "aee3a64c309b97e81771171b81e0ab358a3028f4ced4cf0e860ff288c5a53078",
+        "aee3a64c309b97e81771171b81e0ab358a3028f4ced4cf0e860ff288c5a53078",
+        "aee3a64c309b97e81771171b81e0ab358a3028f4ced4cf0e860ff288c5a53078",
+        "aee3a64c309b97e81771171b81e0ab358a3028f4ced4cf0e860ff288c5a53078",
+        "aee3a64c309b97e81771171b81e0ab358a3028f4ced4cf0e860ff288c5a53078",
+        "aee3a64c309b97e81771171b81e0ab358a3028f4ced4cf0e860ff288c5a53078",
+        "aee3a64c309b97e81771171b81e0ab358a3028f4ced4cf0e860ff288c5a53078"
+      ],
+      "expand": {
+        "source": "BPM120;UPM480;4R4;+4c-1",
+        "observed": {
+          "total": "1/2",
+          "events": [
+            [
+              "0",
+              "1/2",
+              [
+                "c-1"
+              ]
+            ]
+          ],
+          "relations": 0,
+          "instruments": [
+            null
+          ],
+          "modifiers": [
+            [
+              null,
+              null,
+              []
+            ]
+          ]
+        },
+        "comparison": "equivalent"
+      },
+      "normalize": {
+        "source": "BPM120;UPM120;4R1;+1c-1",
+        "observed": {
+          "total": "1/2",
+          "events": [
+            [
+              "0",
+              "1/2",
+              [
+                "c-1"
+              ]
+            ]
+          ],
+          "relations": 0,
+          "instruments": [
+            null
+          ],
+          "modifiers": [
+            [
+              null,
+              null,
+              []
+            ]
+          ]
+        },
+        "comparison": "equivalent"
+      },
+      "compact": {
+        "source": "BPM120;4R4;4c-1",
+        "observed": {
+          "total": "1/2",
+          "events": [
+            [
+              "0",
+              "1/2",
+              [
+                "c-1"
+              ]
+            ]
+          ],
+          "relations": 0,
+          "instruments": [
+            null
+          ],
+          "modifiers": [
+            [
+              null,
+              null,
+              []
+            ]
+          ]
+        },
+        "comparison": "equivalent"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A11",
+      "source": "BPM120;4R4;0c4",
+      "checks": {
+        "syntax": true
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A12",
+      "source": "BPM120;4R4;4c4^0",
+      "checks": {
+        "syntax": true
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A13",
+      "source": "BPM120;4R4;s0",
+      "checks": {
+        "syntax": true
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A14",
+      "source": "BPM120;4R4;U(a,b);u(4c4)",
+      "checks": {
+        "syntax": true
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A15",
+      "source": "BPM120;4R4;4(c d",
+      "checks": {
+        "syntax": true
+      },
+      "status": "PASS"
+    }
+  ],
+  "conclusion": "success"
+}

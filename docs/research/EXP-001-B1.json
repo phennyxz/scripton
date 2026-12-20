@@ -1,0 +1,187 @@
+{
+  "id": "SCRIPTON-EXP-001-B1",
+  "protocol": "SCRIPTON-PAE-001 v0.1",
+  "targetCommit": "db00623af65fb08c507d661e6d948946788e9ad0",
+  "corpus": {
+    "repo": "w3c-cg/musicxmlTestSuite",
+    "commit": "0618bdee1bfcb965ffdd9f4e52271c909d744fd1"
+  },
+  "environment": {
+    "runner": "ubuntu-24.04",
+    "node": "22.14.0",
+    "python": "3.12.8"
+  },
+  "scope": "Primeira subamostra B, sete arquivos lidos antes da execução. Perfil nominal de alturas MIDI, ataques, durações, duração total; não testa fidelidade visual, letras, identidade de voz, tonalidade, métrica ou metadados. Não constitui avaliação integral do domínio comum.",
+  "selection": "Amostra intencional de casos pequenos com expectativas manuais auditáveis; não aleatória. BPM120 introduzido explicitamente por ausência de andamento; modo maior apenas onde necessário. Microtons fora do escopo, recusa avaliada separadamente.",
+  "criteria": "Igualdade de multiconjunto de eventos e total racional. Recusa de caso no escopo = FAIL de importação; microtons = OUT_OF_SCOPE com guarda de recusa PASS/FAIL. Erro de infraestrutura = BLOCKED. Sem mudança pós-execução.",
+  "cases": [
+    {
+      "id": "B01",
+      "path": "xmlFiles/01c-Pitches-NoVoiceElement.musicxml",
+      "blob": "09bc9ab07c5bd621697a63ff3122c179a3a4dd85",
+      "total": "2",
+      "events": [
+        [
+          67,
+          "0",
+          "2"
+        ]
+      ],
+      "reason": "G4 inteira; voz omitida; letra fora do perfil nominal",
+      "scope": "nominal_pitch_time",
+      "expected": "exact",
+      "assumptions": {
+        "bpm": 120,
+        "mode": "major"
+      }
+    },
+    {
+      "id": "B02",
+      "path": "xmlFiles/02e-Rests-NoType.musicxml",
+      "blob": "84516961c24ebb53c97db1bb4d07ec5d8d04d47d",
+      "total": "5/2",
+      "events": [
+        [
+          72,
+          "0",
+          "1/2"
+        ],
+        [
+          69,
+          "1/2",
+          "2"
+        ],
+        [
+          52,
+          "1/2",
+          "2"
+        ]
+      ],
+      "reason": "anacruse de uma semínima, pausa na segunda voz, duas semibreves",
+      "scope": "nominal_pitch_time",
+      "expected": "exact",
+      "assumptions": {
+        "bpm": 120,
+        "mode": "major"
+      }
+    },
+    {
+      "id": "B03",
+      "path": "xmlFiles/03c-Rhythm-DivisionChange.musicxml",
+      "blob": "587ff1c66af1fccbd1e3426141b4cc7470fac6a0",
+      "total": "4",
+      "events": [
+        [
+          72,
+          "0",
+          "1/2"
+        ],
+        [
+          72,
+          "1/2",
+          "1/2"
+        ],
+        [
+          72,
+          "1",
+          "1/2"
+        ],
+        [
+          72,
+          "3/2",
+          "1/2"
+        ],
+        [
+          72,
+          "2",
+          "1"
+        ],
+        [
+          72,
+          "3",
+          "1"
+        ]
+      ],
+      "reason": "quatro semínimas e duas mínimas apesar das divisões 1,8,38",
+      "scope": "nominal_pitch_time",
+      "expected": "exact",
+      "assumptions": {
+        "bpm": 120,
+        "mode": "major"
+      }
+    },
+    {
+      "id": "B04",
+      "path": "xmlFiles/21a-Chord-Basic.musicxml",
+      "blob": "03fcf58e1b8d3fdf36834614b886d7f712dd9c30",
+      "total": "1",
+      "events": [
+        [
+          69,
+          "0",
+          "1/2"
+        ],
+        [
+          65,
+          "0",
+          "1/2"
+        ]
+      ],
+      "reason": "duas notas simultâneas seguidas de pausa; duração escrita, sem preenchimento implícito",
+      "scope": "nominal_pitch_time",
+      "expected": "exact",
+      "assumptions": {
+        "bpm": 120,
+        "mode": "major"
+      }
+    },
+    {
+      "id": "B05",
+      "path": "xmlFiles/33b-Spanners-Tie.musicxml",
+      "blob": "eb792f2c81c9b94edc87b1dfd723f92485c8a254",
+      "total": "4",
+      "events": [
+        [
+          65,
+          "0",
+          "4"
+        ]
+      ],
+      "reason": "duas semibreves F4 ligadas; modo maior assumido",
+      "scope": "nominal_pitch_time",
+      "expected": "exact",
+      "assumptions": {
+        "bpm": 120,
+        "mode": "major"
+      }
+    },
+    {
+      "id": "B06",
+      "path": "xmlFiles/45a-SimpleRepeat.musicxml",
+      "blob": "464477f007376585eb3d112f2c088c5950ddc850",
+      "total": "12",
+      "events": [],
+      "reason": "cinco execuções do primeiro compasso de pausa mais um compasso final",
+      "scope": "nominal_pitch_time",
+      "expected": "exact",
+      "assumptions": {
+        "bpm": 120,
+        "mode": "major"
+      }
+    },
+    {
+      "id": "B07",
+      "path": "xmlFiles/01d-Pitches-Microtones.musicxml",
+      "blob": "fa152ae918fc477467ba7fdd82a0eeb3d45d7bac",
+      "total": null,
+      "events": [],
+      "reason": "microtons fora do alfabeto cromático; exigir recusa explícita",
+      "scope": "OUT_OF_SCOPE",
+      "expected": "reject_microtones",
+      "assumptions": {
+        "bpm": 120,
+        "mode": "major"
+      }
+    }
+  ]
+}

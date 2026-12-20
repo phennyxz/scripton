@@ -1,0 +1,37 @@
+name: SCRIPTON EXP-001 B2
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'docs/research/EXP-001-B2.json'
+      - 'tools/exp001-b2.mjs'
+      - '.github/workflows/exp001-b2.yml'
+permissions:
+  contents: read
+jobs:
+  external-controls:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: db00623af65fb08c507d661e6d948946788e9ad0
+          path: frozen-target
+      - uses: actions/checkout@v4
+        with:
+          repository: w3c-cg/musicxmlTestSuite
+          ref: 0618bdee1bfcb965ffdd9f4e52271c909d744fd1
+          path: frozen-corpus
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.8'
+      - run: node tools/exp001-b2.mjs docs/research/EXP-001-B2.json frozen-target frozen-corpus
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exp001-b2
+          path: experiment-results/exp001-b2.json
+          retention-days: 90

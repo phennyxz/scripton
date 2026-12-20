@@ -1,0 +1,33 @@
+name: Referencia acustica externa
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y fluidsynth fluid-soundfont-gm musescore3 xvfb xauth
+      - run: pip install music21==9.7.1 mido==1.3.3 numpy==2.2.6 verovio==4.5.1
+      - run: python tools/sabatina-audio-externa.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: external-audio-results
+          path: |
+            audio-results/report.json
+            audio-results/control/*.wav
+            audio-results/control/*.mid
+            audio-results/bach/*.wav
+            audio-results/bach/*.mid
+            audio-results/bach/*.scripton
+            audio-results/bach/conversion.json
+          retention-days: 7

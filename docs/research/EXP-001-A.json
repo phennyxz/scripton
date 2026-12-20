@@ -1,0 +1,336 @@
+{
+  "id": "SCRIPTON-EXP-001",
+  "phase": "A — controles analíticos, rodada 1",
+  "protocol": "SCRIPTON-PAE-001 v0.1",
+  "protocolCommit": "db00623af65fb08c507d661e6d948946788e9ad0",
+  "protocolBlob": "b2ebe0db9b69a92c679cfa5be491c88d3979689f",
+  "targetCommit": "db00623af65fb08c507d661e6d948946788e9ad0",
+  "targetVersion": "0.1.0-alpha.4",
+  "approval": "Usuário aprovou aplicação da metodologia nesta conversa.",
+  "environment": {
+    "runner": "ubuntu-24.04",
+    "node": "22.14.0"
+  },
+  "repetitions": 10,
+  "criteria": {
+    "valid": "total, eventos e propriedades explicitamente previstas iguais; dez resoluções idênticas; transformações testadas contra expectativas e comparação semântica",
+    "invalid": "validate.ok === false",
+    "noPostHocChanges": true
+  },
+  "scope": "E1/E2/E3/E4/E6 parcial; apenas controles A01–A15. B,C,D e E5/E7/E8/E9 pendentes de manifesto próprio e calibração. Não constitui homologação integral.",
+  "cases": [
+    {
+      "id": "A01",
+      "source": "BPM120;4R4;4c4 2p 2d4",
+      "total": "1",
+      "events": [
+        [
+          "0",
+          "1/2",
+          [
+            "c4"
+          ]
+        ],
+        [
+          "1/2",
+          "1/4",
+          []
+        ],
+        [
+          "3/4",
+          "1/4",
+          [
+            "d4"
+          ]
+        ]
+      ],
+      "reason": "UPM480; 1 unidade = 1/8 s"
+    },
+    {
+      "id": "A02",
+      "source": "BPM120;4R4;[4ceg4 (2a3 2b3)]",
+      "total": "1/2",
+      "events": [
+        [
+          "0",
+          "1/2",
+          [
+            "c4",
+            "e4",
+            "g4"
+          ]
+        ],
+        [
+          "0",
+          "1/4",
+          [
+            "a3"
+          ]
+        ],
+        [
+          "1/4",
+          "1/4",
+          [
+            "b3"
+          ]
+        ]
+      ],
+      "reason": "máximo das duas pistas"
+    },
+    {
+      "id": "A03",
+      "source": "BPM120;4R-4;4(c d e)4",
+      "total": "3/8",
+      "events": [
+        [
+          "0",
+          "1/8",
+          [
+            "c4"
+          ]
+        ],
+        [
+          "1/8",
+          "1/8",
+          [
+            "d4"
+          ]
+        ],
+        [
+          "1/4",
+          "1/8",
+          [
+            "e4"
+          ]
+        ]
+      ],
+      "reason": "60/(120*4)=1/8 s"
+    },
+    {
+      "id": "A04",
+      "source": "BPM120;4R4;2c4^3",
+      "total": "3/4",
+      "events": [
+        [
+          "0",
+          "1/4",
+          [
+            "c4"
+          ]
+        ],
+        [
+          "1/4",
+          "1/4",
+          [
+            "c4"
+          ]
+        ],
+        [
+          "1/2",
+          "1/4",
+          [
+            "c4"
+          ]
+        ]
+      ],
+      "reason": "três ataques, não sustentação"
+    },
+    {
+      "id": "A05",
+      "source": "BPM120;4R4;6c4",
+      "total": "3/4",
+      "events": [
+        [
+          "0",
+          "3/4",
+          [
+            "c4"
+          ]
+        ]
+      ],
+      "reason": "um ataque sustentado"
+    },
+    {
+      "id": "A06",
+      "source": "BPM120;4R4;S(2(c d)4);s1^2",
+      "total": "1",
+      "events": [
+        [
+          "0",
+          "1/4",
+          [
+            "c4"
+          ]
+        ],
+        [
+          "1/4",
+          "1/4",
+          [
+            "d4"
+          ]
+        ],
+        [
+          "1/2",
+          "1/4",
+          [
+            "c4"
+          ]
+        ],
+        [
+          "3/4",
+          "1/4",
+          [
+            "d4"
+          ]
+        ]
+      ],
+      "reason": "referência expandida duas vezes"
+    },
+    {
+      "id": "A07",
+      "source": "BPM120;4R4;tS{4e4 4g4}",
+      "total": "1",
+      "events": [
+        [
+          "0",
+          "1/2",
+          [
+            "e4"
+          ]
+        ],
+        [
+          "1/2",
+          "1/2",
+          [
+            "g4"
+          ]
+        ]
+      ],
+      "relations": 1,
+      "reason": "transição de dois estados"
+    },
+    {
+      "id": "A08",
+      "source": "BPM120;4R4;U(a,b);u1(4c4 u0(4d4) u2(4e4) 4f4)",
+      "total": "2",
+      "events": [
+        [
+          "0",
+          "1/2",
+          [
+            "c4"
+          ]
+        ],
+        [
+          "1/2",
+          "1/2",
+          [
+            "d4"
+          ]
+        ],
+        [
+          "1",
+          "1/2",
+          [
+            "e4"
+          ]
+        ],
+        [
+          "3/2",
+          "1/2",
+          [
+            "f4"
+          ]
+        ]
+      ],
+      "instruments": [
+        "a",
+        null,
+        "b",
+        "a"
+      ],
+      "reason": "escopo U e supressão"
+    },
+    {
+      "id": "A09",
+      "source": "BPM120;4R4;I(suave);X(alegre);ix1 ts(4c4) 4d4",
+      "total": "1",
+      "events": [
+        [
+          "0",
+          "1/2",
+          [
+            "c4"
+          ]
+        ],
+        [
+          "1/2",
+          "1/2",
+          [
+            "d4"
+          ]
+        ]
+      ],
+      "modifiers": [
+        [
+          "suave",
+          "alegre",
+          [
+            "staccato"
+          ]
+        ],
+        [
+          null,
+          null,
+          []
+        ]
+      ],
+      "reason": "seletores locais independentes"
+    },
+    {
+      "id": "A10",
+      "source": "BPM120;4R4;4c-1",
+      "total": "1/2",
+      "events": [
+        [
+          "0",
+          "1/2",
+          [
+            "c-1"
+          ]
+        ]
+      ],
+      "reason": "oitava negativa"
+    },
+    {
+      "id": "A11",
+      "source": "BPM120;4R4;0c4",
+      "invalid": true,
+      "reason": "magnitude/repetição/referência/seletor/delimitador inválido"
+    },
+    {
+      "id": "A12",
+      "source": "BPM120;4R4;4c4^0",
+      "invalid": true,
+      "reason": "magnitude/repetição/referência/seletor/delimitador inválido"
+    },
+    {
+      "id": "A13",
+      "source": "BPM120;4R4;s0",
+      "invalid": true,
+      "reason": "magnitude/repetição/referência/seletor/delimitador inválido"
+    },
+    {
+      "id": "A14",
+      "source": "BPM120;4R4;U(a,b);u(4c4)",
+      "invalid": true,
+      "reason": "magnitude/repetição/referência/seletor/delimitador inválido"
+    },
+    {
+      "id": "A15",
+      "source": "BPM120;4R4;4(c d",
+      "invalid": true,
+      "reason": "magnitude/repetição/referência/seletor/delimitador inválido"
+    }
+  ]
+}
