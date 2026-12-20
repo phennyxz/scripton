@@ -14,3 +14,5 @@ jobs:
       - run: npm test
       - run: node tools/test-repertoire.mjs
       - run: python tools/test-grace-profile.py
+
+      - run: node tools/test-examples.mjs

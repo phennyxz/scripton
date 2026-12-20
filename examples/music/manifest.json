@@ -1,0 +1,44 @@
+[
+  {
+    "file": "bach-bwv846.scriptn",
+    "title": "Johann Sebastian Bach, Prelúdio I, BWV 846",
+    "repository": "musetrainer/library",
+    "input_revision": "9128876f6164d96997c877a2be843349a32bdabb",
+    "input_path": "scores/Prelude_I_in_C_major_BWV_846_-_Well_Tempered_Clavier_First_Book.mxl",
+    "xml_sha256": "bbfc09788339bacf17ad793c8e90551baa7506700d83474f8320511379f0d236",
+    "notes": 533,
+    "total": "31453/264",
+    "provenance": "EXP-001-C1 bach: regenerado da entrada congelada; comparação acústica inconclusiva",
+    "rights": "Coleção identifica-se como domínio público; identificação XML individual sem indicação de direitos. Obra original em domínio público.",
+    "converter_revision": "db00623af65fb08c507d661e6d948946788e9ad0",
+    "source_sha256": "4cacfcc3b9b6d3f93539e4c89b95c023425ac15a75fd65bf582ba9f14f700915"
+  },
+  {
+    "file": "petzold-minueto-sol.scriptn",
+    "title": "Christian Petzold, Minueto em Sol, BWV Anh. 114",
+    "repository": "musetrainer/library",
+    "input_revision": "9128876f6164d96997c877a2be843349a32bdabb",
+    "input_path": "scores/Bach_Minuet_in_G_Major_BWV_Anh._114.mxl",
+    "xml_sha256": "ded31aa50a2122143f7e362d2d7161b5b8aa218148cab09c9bdca2c4248a5abd",
+    "notes": 408,
+    "total": "640/7",
+    "provenance": "Regeneração com os mesmos números do relatório de interoperabilidade; identidade de bytes da entrada histórica não comprovada",
+    "rights": "Public Domain (PianoXML typeset), conforme identificação XML.",
+    "converter_revision": "db00623af65fb08c507d661e6d948946788e9ad0",
+    "source_sha256": "1e4c50d48c9bc7c527cc4f43da6879f42c1c6d3f9ab7798c3cdc3f8b5aeabab4"
+  },
+  {
+    "file": "petzold-minueto-sol-adensado.scriptn",
+    "title": "Christian Petzold, Minueto em Sol, BWV Anh. 114",
+    "repository": "musetrainer/library",
+    "input_revision": "9128876f6164d96997c877a2be843349a32bdabb",
+    "input_path": "scores/Bach_Minuet_in_G_Major_BWV_Anh._114.mxl",
+    "xml_sha256": "ded31aa50a2122143f7e362d2d7161b5b8aa218148cab09c9bdca2c4248a5abd",
+    "notes": 408,
+    "total": "640/7",
+    "provenance": "Adensamento regenerado, equivalência nominal-observável e verificação da extração",
+    "rights": "Public Domain (PianoXML typeset), conforme identificação XML.",
+    "converter_revision": "db00623af65fb08c507d661e6d948946788e9ad0",
+    "source_sha256": "1bb0baa3a29e622a3eb8b2838952718cd70950747bedbcdb705854254313dd71"
+  }
+]
