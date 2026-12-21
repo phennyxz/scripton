@@ -10,6 +10,10 @@ Scripton (de **script de tons**, anteriormente NOTAM) é uma linguagem formal de
 
 **Proveniência:** consolidação da [especificação de 17/12/2026](https://github.com/phennyxz/notam/blob/73869eabfffc67e12f4520403ff6045069b9162b/docs/especificacao-v0.1.md), da base anterior [7bc54ff](https://github.com/phennyxz/notam/commit/7bc54ff0883535e28d8c29271374ea6c87227961), da revisão de homologação [73869ea](https://github.com/phennyxz/notam/commit/73869eabfffc67e12f4520403ff6045069b9162b) e dos esclarecimentos autorais subsequentes sobre t0, famílias I/X/T e delimitadores. Documentos históricos permanecem consultáveis por commit, não como fontes normativas concorrentes.
 
+## Arquivo de fonte musical STON
+
+A extensão oficial de intercâmbio da fonte textual Scripton é `.ston` (UTF-8 sem BOM). A extensão não altera léxico, semântica, interpretação ou representação temporal. `.scriptn` e `.scripton` (e `.notam` em executores históricos) são aliases legados de entrada; a validade depende da fonte, não da extensão. Novas saídas usam `.ston` e os exemplos versionados passam a usar esse nome, sem alteração dos bytes. Pacotes de projeto `.pston` não são fonte Scripton; o formato de projeto e recursos pertence aos consumidores, fora desta especificação. O parser não conhece projeto, contêiner ou SDP.
+
 ## Guia de leitura
 1. Núcleo, acordes, blocos, herança e repetição.
 2. Dualidade temporal, métrica, cabeçalhos e declarações.

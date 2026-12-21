@@ -1,6 +1,6 @@
 [
   {
-    "file": "bach-bwv846.scriptn",
+    "file": "bach-bwv846.ston",
     "title": "Johann Sebastian Bach, Prelúdio I, BWV 846",
     "repository": "musetrainer/library",
     "input_revision": "9128876f6164d96997c877a2be843349a32bdabb",
@@ -14,7 +14,7 @@
     "source_sha256": "4cacfcc3b9b6d3f93539e4c89b95c023425ac15a75fd65bf582ba9f14f700915"
   },
   {
-    "file": "petzold-minueto-sol.scriptn",
+    "file": "petzold-minueto-sol.ston",
     "title": "Christian Petzold, Minueto em Sol, BWV Anh. 114",
     "repository": "musetrainer/library",
     "input_revision": "9128876f6164d96997c877a2be843349a32bdabb",
@@ -28,7 +28,7 @@
     "source_sha256": "1e4c50d48c9bc7c527cc4f43da6879f42c1c6d3f9ab7798c3cdc3f8b5aeabab4"
   },
   {
-    "file": "petzold-minueto-sol-adensado.scriptn",
+    "file": "petzold-minueto-sol-adensado.ston",
     "title": "Christian Petzold, Minueto em Sol, BWV Anh. 114",
     "repository": "musetrainer/library",
     "input_revision": "9128876f6164d96997c877a2be843349a32bdabb",

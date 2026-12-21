@@ -1,14 +1,14 @@
 # Exemplos em Scripton
 
-Arquivos de texto **`.scriptn`** com a fonte musical, sem envelope JSON. Os JSON históricos continuam sendo manifestos e resultados de testes, não o formato da música. A extensão adotada aqui é `.scriptn`; os executores históricos também usaram `.scripton`, mas o conteúdo é o mesmo.
+Arquivos de texto **`.ston`** com a fonte musical, sem envelope JSON. `.scriptn` e `.scripton` são extensões históricas equivalentes de entrada; novas saídas usam `.ston`. Os JSON continuam sendo manifestos e resultados de testes, não o formato da música.
 
 ## Música completa
 
 | Arquivo | Notas | Duração nominal | Origem |
 |---|---:|---:|---|
-| [Bach — Prelúdio I BWV 846](music/bach-bwv846.scriptn) | 533 | 31453/264 s | EXP-001-C1, fonte regenerada com o conversor congelado |
-| [Petzold — Minueto em Sol](music/petzold-minueto-sol.scriptn) | 408 | 640/7 s | Regeneração a partir da edição PianoXML de domínio público |
-| [Minueto — adensado](music/petzold-minueto-sol-adensado.scriptn) | 408 | 640/7 s | Adensamento nominalmente equivalente |
+| [Bach — Prelúdio I BWV 846](music/bach-bwv846.ston) | 533 | 31453/264 s | EXP-001-C1, fonte regenerada com o conversor congelado |
+| [Petzold — Minueto em Sol](music/petzold-minueto-sol.ston) | 408 | 640/7 s | Regeneração a partir da edição PianoXML de domínio público |
+| [Minueto — adensado](music/petzold-minueto-sol-adensado.ston) | 408 | 640/7 s | Adensamento nominalmente equivalente |
 
 [Proveniência, revisões, direitos e hashes](music/manifest.json). O Bach foi regenerado da entrada com o mesmo SHA-256 usado em C1; não se alega recuperação dos bytes do artefato histórico. A obra de Bach é de domínio público e a coleção se apresenta como tal, embora o XML individual não declare direitos; não se redistribui o XML ou a edição gráfica. A fonte do Minueto apresenta os mesmos números registrados no [relatório original](../reports/interoperabilidade-minueto-alpha4.md), sem prova de identidade do arquivo histórico. O relatório de C1 permanece inconclusivo quanto à comparação acústica externa.
 

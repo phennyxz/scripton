@@ -13,7 +13,7 @@ export function verify(source, report){
 }
 if(import.meta.url===new URL(process.argv[1], 'file:').href){
  try{
-  if(process.argv.length!==4)throw Error('Uso: node tools/verificar-importacao.mjs fonte.scripton relatorio.json');
+  if(process.argv.length!==4)throw Error('Uso: node tools/verificar-importacao.mjs fonte.ston relatorio.json');
   console.log(JSON.stringify(verify(fs.readFileSync(process.argv[2],'utf8'),JSON.parse(fs.readFileSync(process.argv[3],'utf8')))));
  }catch(e){console.error(e.message);process.exitCode=1;}
 }
