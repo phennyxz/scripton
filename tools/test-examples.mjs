@@ -11,7 +11,7 @@ let count=0;
 function projection(r){return {total:r.total,events:r.events.map(e=>[e.at,e.duration,e.tones]),relations:r.relations.length,instruments:r.events.map(e=>e.instrument),modifiers:r.events.map(e=>[e.intention,e.expression,e.techniques])};}
 for(const c of A.cases){
   const dir='examples/experiments/A/';
-  const source=read(dir+(c.invalid?'invalid/':'')+c.id+'.scriptn');
+  const source=read(dir+(c.invalid?'invalid/':'')+c.id+'.ston');
   assert.equal(source,c.source,c.id+' source');
   const v=validate(source);
   assert.equal(v.ok,!c.invalid,c.id);
@@ -20,7 +20,7 @@ for(const c of A.cases){
   const record=AR.rows.find(r=>r.id===c.id);
   assert.deepEqual(projection(v.result),record.observed,c.id);
   for(const kind of ['expand','normalize','compact']){
-    const s=read(dir+'transformations/'+c.id+'-'+kind+'.scriptn');
+    const s=read(dir+'transformations/'+c.id+'-'+kind+'.ston');
     assert.equal(s,record[kind].source);
     assert.deepEqual(projection(resolve(s)),record[kind].observed);
     assert.equal(compare(source,s).status,'equivalent');
@@ -31,7 +31,7 @@ const sig=items=>items.map(x=>JSON.stringify(x)).sort();
 for(const group of ['B1','B2']){
   for(const r of json('docs/research/results/EXP-001-'+group+'.json').rows){
     if(r.status!=='PASS')continue;
-    const v=resolve(read('examples/experiments/B/'+r.id+'.scriptn'));
+    const v=resolve(read('examples/experiments/B/'+r.id+'.ston'));
     assert.equal(v.total,r.observed.total,r.id);
     assert.deepEqual(sig(v.events.flatMap(e=>e.pitches.map(p=>[p,e.at,e.duration]))),sig(r.observed.events),r.id);
     count++;
@@ -45,5 +45,5 @@ for(const r of json('examples/music/manifest.json')){
   assert.equal(v.events.reduce((n,e)=>n+e.tones.length,0),r.notes,r.file);
   count++;
 }
-assert.equal(compare(read('examples/music/petzold-minueto-sol.scriptn'),read('examples/music/petzold-minueto-sol-adensado.scriptn')).status,'equivalent');
-console.log('PASS: '+count+' standalone .scriptn files (including intentional invalid fixtures)');
+assert.equal(compare(read('examples/music/petzold-minueto-sol.ston'),read('examples/music/petzold-minueto-sol-adensado.ston')).status,'equivalent');
+console.log('PASS: '+count+' standalone .ston files (including intentional invalid fixtures)');

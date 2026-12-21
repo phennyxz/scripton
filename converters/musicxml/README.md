@@ -3,10 +3,10 @@
 Parte do repositório Scripton, não da especificação normativa. Requer Python 3.10+ (biblioteca padrão) e, para verificação/adensamento, Node 20+ com Scripton.js alpha.4. Executar na raiz do repositório:
 
 ```sh
-python3 converters/musicxml/convert.py entrada.musicxml --output explicito.scripton --report conversao.json
-node tools/verificar-importacao.mjs explicito.scripton conversao.json
-node tools/adensar.mjs explicito.scripton --output adensado.scripton
-node tools/verificar-importacao.mjs adensado.scripton conversao.json
+python3 converters/musicxml/convert.py entrada.musicxml --output explicito.ston --report conversao.json
+node tools/verificar-importacao.mjs explicito.ston conversao.json
+node tools/adensar.mjs explicito.ston --output adensado.ston
+node tools/verificar-importacao.mjs adensado.ston conversao.json
 npm test
 ```
 

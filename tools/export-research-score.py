@@ -53,7 +53,7 @@ def main():
             f.write_bytes(subprocess.check_output(["git", "-C", str(ROOT), "show", revision + ":" + p]))
         xml = temp / "input.musicxml"
         xml.write_bytes(data)
-        score, report = temp / (a.case + ".scriptn"), temp / (a.case + ".conversion.json")
+        score, report = temp / (a.case + ".ston"), temp / (a.case + ".conversion.json")
         args = [sys.executable, str(temp / paths[0]), str(xml), "--output", str(score), "--report", str(report)]
         if not root.findall(".//sound[@tempo]"):
             args += ["--bpm", str(case["bpm"])]
