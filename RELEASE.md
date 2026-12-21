@@ -22,3 +22,9 @@ O experimento externo registrou 26 PASS, 12 INCONCLUSIVE e 1 OUT_OF_SCOPE em 39 
 Consumir a fachada modular exportada pelo pacote raiz, não implementar outro parser. Atril, Caixa, Capela e Batuta ainda precisam adaptar-se à API apropriada e declarar suas capacidades de interpretação. Não confundir validade estrutural com suporte de renderização ou síntese.
 
 Próxima evolução: ampliar cobertura de importação e resolver diagnósticos documentados, mantendo a regressão desta baseline.
+
+## Motor único para STON/PSTON
+
+A implementação de referência vigente é **scripton.js 0.1.0-alpha.4**, distribuída em `implementations/javascript/dist/scripton-core.mjs` com seu `engine-lock.json`. O bundle não modifica a semântica: é gerado da fachada modular via `esbuild@0.28.2 implementations/javascript/src/index.js --bundle --format=esm --minify --outfile=implementations/javascript/dist/scripton-core.mjs`. A revisão de origem `ba02e2880d75d99c4a9318338c8d0c7b8f007035` contém os mesmos 14 módulos que a revisão b1af3f1021e6ef35c480b1957218e99b85623125. O script `node tools/verify-engine.mjs [bundle-consumidor] [lock-consumidor]` verifica a identidade dos módulos, o SHA-256 do bundle, a versão e a equivalência dos resultados em todo o corpus STON, inclusive casos inválidos.
+
+**Regra de integração:** nenhum software que declare suporte a STON ou PSTON pode validar, resolver ou reinterpretar Scripton com parsers históricos, implementações locais divergentes ou fallback para versões antigas. Integre o bundle/lock oficial ou a própria fachada modular idêntica. Ao atualizar o motor, execute a regressão completa do Scripton, gere o lock/bundle novamente e atualize os consumidores; CI deve impedir divergências com a referência vigente. Um carimbo histórico de arquivo não seleciona o motor. Capacidade de edição/síntese é uma verificação independente da validade musical. A adoção como baseline operacional não implica certificação acústica ou norma estável.

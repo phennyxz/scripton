@@ -22,7 +22,7 @@ Este manual descreve a implementação disponível neste repositório. A [especi
 Não há dependências de execução externas nem pacote publicado no npm. Para experimentar esta edição, use a branch de implementação:
 
 ```sh
-git clone --branch implementation/scripton-js https://github.com/phennyxz/scripton.git
+git clone --branch main https://github.com/phennyxz/scripton.git
 cd scripton
 npm test
 ```
@@ -53,7 +53,7 @@ Resultado esperado: duração 3/8 s, UPM normalizada 960; eventos E4, F4, D4 e A
 Na raiz de um projeto com package.json, instale diretamente do Git, selecionando a branch experimental (fixe um commit para reproduzir uma edição):
 
 ```sh
-npm install "git+https://github.com/phennyxz/scripton.git#implementation/scripton-js"
+npm install "git+https://github.com/phennyxz/scripton.git#ba02e2880d75d99c4a9318338c8d0c7b8f007035"
 ```
 
 Em um arquivo .mjs ou projeto com type: module:
@@ -92,7 +92,7 @@ Na raiz clonada, salve o seguinte como `exemplo.html` e sirva a raiz por HTTP lo
 </html>
 ```
 
-O processamento ocorre no navegador; a biblioteca não solicita rede para resolver música. O carregamento dos módulos é realizado pelo navegador a partir do servidor que hospeda os arquivos. Preserve a estrutura de src/ ao copiar a biblioteca. Não existe bundle único, CDN oficial ou versão UMD. A demonstração HTML não inclui áudio.
+O processamento ocorre no navegador; a biblioteca não solicita rede para resolver música. O carregamento dos módulos é realizado pelo navegador a partir do servidor que hospeda os arquivos. Preserve a estrutura de src/ ao copiar a biblioteca. O bundle ESM oficial está em `dist/scripton-core.mjs` com `dist/engine-lock.json`; verifique com `node tools/verify-engine.mjs` na raiz. Não há CDN oficial ou versão UMD. A demonstração HTML não inclui áudio.
 
 ## 2. Escolha da função
 

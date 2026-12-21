@@ -1,0 +1,25 @@
+{
+  "implementation": "scripton.js",
+  "implementationVersion": "0.1.0-alpha.4",
+  "languageVersion": "0.1-alpha",
+  "sourceRevision": "ba02e2880d75d99c4a9318338c8d0c7b8f007035",
+  "bundle": "scripton-core.mjs",
+  "sha256": "031a96f3c4e804032b7b899253a9d24e2366afc3725c7f8d84c2c8e44d7b8968",
+  "generator": "esbuild@0.28.2",
+  "sourceGitBlobs": {
+    "implementations/javascript/src/01-lexer.js": "9fd0198f5ca1d950ab887129fce6f8eada4baf5b",
+    "implementations/javascript/src/02-parser.js": "22317683a76d7e6b09a14fd871c62b8b8d7cddbc",
+    "implementations/javascript/src/03-declarations.js": "a10d2c800687a5f770dc2e48d87fa43841d23441",
+    "implementations/javascript/src/04-references.js": "c661174ad1d732c8e23ebee564f5732838701aa1",
+    "implementations/javascript/src/05-inheritance.js": "3fa83b7fbcaf8f1e238cef110f36c794dbfc1658",
+    "implementations/javascript/src/06-modifiers.js": "acc793ebdbb71c73dcca4b6b9cf758a8624f8707",
+    "implementations/javascript/src/07-time.js": "883e61f2d0b53010c35fa36d8442d5fe3bc7c15f",
+    "implementations/javascript/src/08-explicit.js": "76df3ba1f38f528f69afcd249097de1e2ecfaa1b",
+    "implementations/javascript/src/09-multiplicative.js": "04c2482db723c9a115b3722c4762b1b48978a32e",
+    "implementations/javascript/src/10-divisive.js": "dff6b8ff09e93a55143381e8061fc4d5a109a488",
+    "implementations/javascript/src/11-compact.js": "e7f8fea2be5d43bfa7b99e675b2f0bd360c1d394",
+    "implementations/javascript/src/12-compare.js": "2accd48fb93e202548b022f8390c155fe8b453f9",
+    "implementations/javascript/src/index.js": "8f69f339b2e4cc407412f42884d1fa02fea9c03b",
+    "implementations/javascript/src/rational.js": "ddace09340f290092f775dd5bdeac149061bba50"
+  }
+}
