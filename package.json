@@ -1,1 +1,11 @@
-{"name":"scripton.js","version":"0.1.0-alpha.4","private":true,"type":"module","exports":"./implementations/javascript/src/index.js","scripts":{"test":"node --test implementations/javascript/tests/*.test.js tests/interoperability/*.test.js","test:interoperability":"node --test tests/interoperability/*.test.js"}}
+{
+  "name": "scripton.js",
+  "version": "0.1.0-alpha.4",
+  "private": true,
+  "type": "module",
+  "exports": "./implementations/javascript/src/index.js",
+  "scripts": {
+    "test": "node --test implementations/javascript/tests/*.test.js tests/interoperability/*.test.js && node tools/verify-engine.mjs",
+    "test:interoperability": "node --test tests/interoperability/*.test.js"
+  }
+}
